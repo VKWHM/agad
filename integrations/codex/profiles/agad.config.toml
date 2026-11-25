@@ -1,7 +1,7 @@
 # AGAD Profile for Codex CLI (~/.codex/agad.config.toml)
 # Layered when running: codex -p agad
 
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 
 # Points to the AGAD Architect instructions

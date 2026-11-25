@@ -1,7 +1,7 @@
 ---
 name: agad-architect
 description: AGAD architect role
-model: openai-codex/gpt-6.1-sol
+model: openai-codex/gpt-6.2-sol
 thinking-level: high
 tools: read, grep, glob, find, web_search, bash, write, wait
 spawns: []

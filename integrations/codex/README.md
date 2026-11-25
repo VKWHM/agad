@@ -21,13 +21,13 @@ The Architect role definition is the authoritative workflow loaded by the entry 
 
 | Role | Agent Config | Model ID | Effort | Sandbox | Focus |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Architect** | `architect.toml` | `gpt-6.1-sol` | `high` | `read-only` | Dialogue, contract, coordination, delegation briefs. |
-| **Implementer** | `implementer.toml` | `gpt-6.1-sol` | `medium` | `workspace-write` | Approved outcomes in approved production paths; local verification. |
-| **Business Reviewer** | `business-reviewer.toml` | `gpt-6.1-sol` | `medium` | `read-only` | Scenario-first business review; not code review. |
+| **Architect** | `architect.toml` | `gpt-6.2-sol` | `high` | `read-only` | Dialogue, contract, coordination, delegation briefs. |
+| **Implementer** | `implementer.toml` | `gpt-6.2-sol` | `medium` | `workspace-write` | Approved outcomes in approved production paths; local verification. |
+| **Business Reviewer** | `business-reviewer.toml` | `gpt-6.2-sol` | `medium` | `read-only` | Scenario-first business review; not code review. |
 | **Documentation Steward** | `documentation-steward.toml` | `gpt-6-luna` | `medium` | `workspace-write` | Autonomous documentation reconciliation after implementation; prefreeze Rustdoc only. |
 | **Test Engineer** | `test-engineer.toml` | `gpt-6.1-terra` | `high` | `workspace-write` | Independent tests in approved test paths after the gate. |
 | **Scout** | `scout.toml` | `gpt-6-luna` | `low` | `read-only` | Read-only evidence. |
-| **Decision Partner** | `decision-partner.toml` | `gpt-6.1-sol` | `high` | `read-only` | Advisory only. |
+| **Decision Partner** | `decision-partner.toml` | `gpt-6.2-sol` | `high` | `read-only` | Advisory only. |
 
 ---
 
@@ -117,7 +117,7 @@ If you prefer opening Codex directly into AGAD mode without typing `@architect`:
    ```
 3. Usage:
    - **`codex`**: Standard, unconstrained Codex for quick questions, scratchpad work, and casual edits.
-   - **`codex-agad`**: Launches directly into the AGAD Architect persona with `gpt-6.1-sol` (High effort) and the AGAD workflow.
+   - **`codex-agad`**: Launches directly into the AGAD Architect persona with `gpt-6.2-sol` (High effort) and the AGAD workflow.
 
 ---
 

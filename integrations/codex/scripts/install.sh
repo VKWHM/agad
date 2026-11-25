@@ -33,7 +33,7 @@ elif [ "${TARGET}" = "profile" ]; then
     mkdir -p "${HOME}/.codex/agents"
     cp -v "${CODEX_INTEGRATION_DIR}/agents/"*.toml "${HOME}/.codex/agents/"
     cat << EOF > "${HOME}/.codex/agad.config.toml"
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 model_instructions_file = "${CODEX_INTEGRATION_DIR}/AGENTS.md"
 EOF

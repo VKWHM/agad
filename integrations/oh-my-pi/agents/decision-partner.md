@@ -1,7 +1,7 @@
 ---
 name: agad-decision-partner
 description: AGAD decision-partner role
-model: openai-codex/gpt-6.1-sol
+model: openai-codex/gpt-6.2-sol
 thinking-level: medium
 tools: read, grep, glob, web_search, agad_research
 spawns: []

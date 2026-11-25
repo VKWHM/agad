@@ -1,7 +1,7 @@
 ---
 name: agad-business-reviewer
 description: AGAD business-reviewer role
-model: openai-codex/gpt-6.1-sol
+model: openai-codex/gpt-6.2-sol
 thinking-level: medium
 tools: all native tools (shell, edit, write, web search, delegation)
 spawns: "*"

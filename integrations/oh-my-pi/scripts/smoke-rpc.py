@@ -13,6 +13,6 @@ serialized=json.dumps(frames)
 if result.returncode or 'agad-status' not in serialized or 'agad-question' not in serialized:
     print(result.stdout[-6000:]);print(result.stderr[-4000:]);raise SystemExit('OMP RPC plugin smoke check failed')
 state=next((frame.get('data',{}) for frame in frames if frame.get('command')=='get_state'),{})
-assert state.get('model',{}).get('id') == 'gpt-6.1-sol', state
+assert state.get('model',{}).get('id') == 'gpt-6.2-sol', state
 assert state.get('thinkingLevel') == 'high', state
 print('Installed OMP loaded the plugin, mapped Architect to Sol High, and registered both commands. No model prompt was sent.')

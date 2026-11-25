@@ -21,13 +21,13 @@ class CodexAgentsConfigTests(unittest.TestCase):
         found_roles = set()
 
         expected_models = {
-            "architect": ("gpt-6.1-sol", "high"),
-            "implementer": ("gpt-6.1-sol", "medium"),
-            "business-reviewer": ("gpt-6.1-sol", "medium"),
+            "architect": ("gpt-6.2-sol", "high"),
+            "implementer": ("gpt-6.2-sol", "medium"),
+            "business-reviewer": ("gpt-6.2-sol", "medium"),
             "test-engineer": ("gpt-6.1-terra", "high"),
-            "documentation-steward": ("gpt-6-luna", "medium"),
+            "documentation-steward": ("gpt-6-luna", "high"),
             "scout": ("gpt-6-luna", "low"),
-            "decision-partner": ("gpt-6.1-sol", "high"),
+            "decision-partner": ("gpt-6.2-sol", "high"),
         }
 
         for f in files:

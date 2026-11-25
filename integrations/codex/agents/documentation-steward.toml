@@ -1,7 +1,7 @@
 name = "documentation-steward"
 description = "AGAD Documentation Steward: reconciles existing documentation with approved behavior without duplicating domain contracts."
 model = "gpt-6-luna"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
 
 developer_instructions = """

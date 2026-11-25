@@ -27,7 +27,7 @@ async function workspace() {
 }
 test("exact source model and effort mapping, including user-selected partner", () => {
   expect(JSON.parse(JSON.stringify(profiles.architect))).toEqual({
-    id: "gpt-6.1-sol",
+    id: "gpt-6.2-sol",
     effort: "high",
   });
   expect(String(profiles.implementer.effort)).toBe("medium");
@@ -43,16 +43,16 @@ test("exact source model and effort mapping, including user-selected partner", (
 test("strict identity rejects fallback, wrong provider and effort downgrade", () => {
   expect(() =>
     assertIdentity(
-      { provider: "openai-codex", id: "gpt-6.1-sol" },
+      { provider: "openai-codex", id: "gpt-6.2-sol" },
       "high",
       "openai-codex",
       "architect",
     ),
   ).not.toThrow();
   for (const [id, provider, effort] of [
-    ["gpt-6-sol", "openai-codex", "high"],
-    ["gpt-6.1-sol", "other", "high"],
-    ["gpt-6.1-sol", "openai-codex", "medium"],
+    ["gpt-6.2-sol", "openai-codex", "high"],
+    ["gpt-6.2-sol", "other", "high"],
+    ["gpt-6.2-sol", "openai-codex", "medium"],
   ])
     expect(() =>
       assertIdentity({ id, provider }, effort, "openai-codex", "architect"),
@@ -342,7 +342,7 @@ test("final acceptance detects changed test artifacts after passing report", asy
 test("identity guard aborts explicitly because OMP isolates hook exceptions", () => {
   let aborted = false;
   const ctx = {
-    model: { provider: "openai-codex", id: "gpt-6-sol" },
+    model: { provider: "openai-codex", id: "gpt-6.2-sol" },
     abort() {
       aborted = true;
     },
@@ -444,7 +444,7 @@ test("architect tool guard permits xd:// dispatches for architect tools, agent I
   expect(toolCallHandler).toBeDefined();
 
   const ctx = {
-    model: { provider: "openai-codex", id: "gpt-6.1-sol" },
+    model: { provider: "openai-codex", id: "gpt-6.2-sol" },
   };
 
   // xd://agad_question is permitted

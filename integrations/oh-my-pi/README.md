@@ -26,13 +26,13 @@ The two short text rows use OMP's native word wrapping at narrow widths. No ques
 
 | Role | Model ID | Effort | Capabilities |
 | --- | --- | --- | --- |
-| Architect | `gpt-6.1-sol` | high | Interactive coordination, read/research, governed handoffs |
-| Implementer | `gpt-6.1-sol` | medium | Read/research; edit/write approved production paths |
-| Business Reviewer | `gpt-6.1-sol` | medium; high for critical contracts | Read/research; business scenario discovery |
+| Architect | `gpt-6.2-sol` | high | Interactive coordination, read/research, governed handoffs |
+| Implementer | `gpt-6.2-sol` | medium | Read/research; edit/write approved production paths |
+| Business Reviewer | `gpt-6.2-sol` | medium; high for critical contracts | Read/research; business scenario discovery |
 | Documentation Steward | `gpt-6-luna` | medium | Autonomous Markdown edits after implementation; optional prefreeze Rustdoc-only pass; no shell/MCP/delegation |
 | Test Engineer | `gpt-6.1-terra` | high | Early read-only planning; after approval, approved test paths and exact check IDs |
 | Scout | `gpt-6-luna` | low | Read-only repository/web research; no delegation |
-| Decision Partner | `gpt-6.1-sol` | medium | Read-only discussion/research; may spawn only research Scouts |
+| Decision Partner | `gpt-6.2-sol` | medium | Read-only discussion/research; may spawn only research Scouts |
 
 The Developer is the human authority, not another model. Role definitions live in [agents](agents/); [roles.ts](src/roles.ts) is the enforced model/effort map. No fuzzy selectors, role aliases, prewalk switches, SDK fallback or automatic retry fallback are used in helper sessions. The Architect is checked before every provider request and tool call. Identity mismatch explicitly aborts the session because OMP isolates hook exceptions; a manual model/effort change outside its mapping stops AGAD execution. Generic native `task`/`eval` delegation is blocked so it cannot bypass the adapter.
 

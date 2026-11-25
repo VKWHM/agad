@@ -1,6 +1,6 @@
 name = "business-reviewer"
 description = "AGAD Business Reviewer: Explores domain scenarios, edge cases, and business alignment."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
 

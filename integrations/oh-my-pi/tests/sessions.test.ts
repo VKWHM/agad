@@ -183,7 +183,7 @@ test("partner can delegate research only to read-only mapped Scout sessions", as
     "agad-decision-partner",
     "agad-scout",
   ]);
-  expect(h.sessionOptions[0].model?.id).toBe("gpt-6.1-sol");
+  expect(h.sessionOptions[0].model?.id).toBe("gpt-6.2-sol");
   expect(h.sessionOptions[0].thinkingLevel).toBe("medium");
   expect(h.sessionOptions[1].model?.id).toBe("gpt-6-luna");
   expect(h.sessionOptions[1].thinkingLevel).toBe("low");
@@ -439,7 +439,7 @@ test("Implementer keeps the full native tool set, OMP features, and persistent s
   expect(options.taskDepth).toBe(1);
   expect(options.appendSystemPrompt).toBeDefined();
   expect(options.systemPrompt).toBeUndefined();
-  expect(options.model?.id).toBe("gpt-6.1-sol");
+  expect(options.model?.id).toBe("gpt-6.2-sol");
   expect(h.disposed).toHaveLength(0);
 
   // Follow-up reuses the same live session without creating a new one
@@ -542,7 +542,7 @@ test("Implementer extension allows child subagent spawning and does not abort ch
         },
       },
     ),
-  ).toThrow("AGAD implementer requires exactly openai-codex/gpt-6.1-sol:medium");
+  ).toThrow("AGAD implementer requires exactly openai-codex/gpt-6.2-sol:medium");
   expect(implementerAborted).toBe(true);
   await resetWorkerSessions();
 });
