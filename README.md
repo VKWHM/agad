@@ -1,10 +1,10 @@
 # AGAD — Architecture-Governed Agentic Development
 
-**Let AI write the code without letting it decide what your software should become.**
+**Guide AI coding agents as you develop, not only before you develop.**
 
 AGAD is a developer-led way to build software with AI coding agents. It separates understanding a problem, designing a solution, implementing it, reviewing business behavior and verifying results.
 
-You remain responsible for the decisions that shape your software. Agents help you explore, implement and validate those decisions.
+You do not need to know or document every requirement before starting. AGAD helps you discover what needs to be decided, make those decisions together with an Architect agent, and guide implementation as your understanding evolves. You retain authority over business behavior and architecture.
 
 [Why AGAD?](#1-what-problem-does-agad-solve) · [Evidence](#2-why-guide-coding-agents) · [How it works](#3-how-does-agad-work) · [Get started](#5-how-do-i-use-agad)
 
@@ -23,6 +23,8 @@ The problem becomes harder as a codebase grows:
 - **Verification becomes circular.** Tests written around the implementation can confirm the agent's assumptions rather than the intended behavior.
 - **Review becomes expensive.** The developer discovers consequential decisions only after reading a large diff.
 
+Prewritten instructions and skills help when the right guidance is already known. But new features often involve decisions that have not been made yet, and important questions may only become apparent during implementation or review.
+
 AGAD addresses these problems before, during and after implementation. It is intended for developers who want to delegate execution while retaining control over business behavior and architecture, especially in long-lived or business-critical systems.
 
 ## 2. Why guide coding agents?
@@ -38,7 +40,23 @@ In a [November 2026 case study published by Chrome for Developers](https://devel
 
 The study also exposed a problem: generic guidance could lead agents to replace established internal UI components. The team introduced a priority order in its repository instructions to preserve existing components while adopting modern standards where appropriate.
 
-This is relevant to AGAD for two reasons: agents benefit from explicit guidance, and guidance must respect the architecture and decisions of the project in which they operate. The study evaluated Modern Web Guidance, **not AGAD**; its results are motivation, not an AGAD performance benchmark.
+### From predefined guidance to continuous guidance
+
+The study demonstrates the value of giving agents guidance that already exists. But what if the guidance itself has yet to be developed?
+
+Not every business rule, architectural decision or exceptional scenario can be anticipated and documented upfront. This is especially true when developing new functionality or evolving an existing system.
+
+AGAD takes a different approach: **guidance is an ongoing part of development, not just an input prepared beforehand.**
+
+| Predefined guidance | AGAD's continuous guidance |
+| --- | --- |
+| Supplies existing rules and engineering knowledge | Also helps discover the rules that are missing |
+| Assumes relevant decisions have already been defined | Brings unresolved decisions to the developer as they arise |
+| Guides the agent using prepared instructions | Evolves task-specific guidance through dialogue and evidence |
+
+The two approaches complement each other. AGAD uses existing instructions, skills and architectural conventions wherever applicable, while maintaining a real-time feedback loop between the developer and the agents for decisions that cannot be predefined.
+
+The study evaluated Modern Web Guidance, **not AGAD**. It motivates the value of guidance; it does not establish the effectiveness of AGAD's continuous-guidance approach.
 
 ## 3. How does AGAD work?
 
@@ -56,7 +74,9 @@ Instead of asking one agent to take a feature from prompt to completion, AGAD as
 
 The central artifact is the **Living Domain Contract**: a compact, versioned description of what a change should do, why, the vocabulary it uses, its invariants and architecture, and the boundaries of authorized work. It distinguishes developer-confirmed requirements, verified existing behavior, explicitly delegated decisions and unresolved questions.
 
-The contract evolves through feedback rather than trying to specify everything in advance.
+The contract evolves through feedback rather than trying to specify everything in advance. The Architect keeps the guidance current: when a material question emerges during implementation, review or testing, it returns to the developer through dialogue. The resulting decision is recorded in the contract, approved when it changes the agreed scope or meaning, and passed to the relevant agents before dependent work continues. Routine technical choices remain delegated within approved boundaries.
+
+This is how AGAD provides continuous guidance without requiring the developer to supervise every line of code.
 
 ```mermaid
 flowchart TD
