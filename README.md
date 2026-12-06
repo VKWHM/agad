@@ -6,7 +6,7 @@ AGAD is a developer-led way to build software with AI coding agents. It separate
 
 You do not need to know or document every requirement before starting. AGAD helps you discover what needs to be decided, make those decisions together with an Architect agent, and guide implementation as your understanding evolves. You retain authority over business behavior and architecture.
 
-[Why AGAD?](#1-what-problem-does-agad-solve) · [Evidence](#2-why-guide-coding-agents) · [How it works](#3-how-does-agad-work) · [Get started](#5-how-do-i-use-agad)
+[Why AGAD?](#1-what-problem-does-agad-solve) · [Evidence](#2-why-guide-coding-agents) · [How it works](#3-how-does-agad-work) · [Get started](#5-how-do-i-use-agad) · [Contributing](#contributing)
 
 > **Status:** 0.1.0 draft specification. The core is independent of coding tools, models and providers. Integrations are available with different levels of runtime enforcement.
 
@@ -165,6 +165,26 @@ python3 -m unittest discover -s tests -v
 ```
 
 Python is used for reference validation, not a requirement for software built with AGAD.
+
+## Contributing
+
+AGAD is open to contributions from developers who want to improve how humans and AI coding agents work together. There are two ways to contribute:
+
+### Extend AGAD to other coding harnesses — open a pull request
+
+Use a coding tool that AGAD does not support yet? You are welcome to contribute an integration directly through a [pull request](https://github.com/VKWHM/agad/pulls), without opening an issue first.
+
+- Keep harness-specific instructions, model preferences, APIs and execution mechanics under `integrations/<harness>/`.
+- Preserve the core methodology, role boundaries and human approval gates.
+- Document setup, usage, supported capabilities, enforcement limitations and relevant verification.
+
+### Improve the methodology — open an issue first
+
+Have an idea for improving AGAD itself? Start with an [issue](https://github.com/VKWHM/agad/issues/new) rather than a pull request. Explain the problem you encountered, your proposed improvement and its trade-offs. Concrete examples and experience from real projects are especially welcome.
+
+Methodology changes should be discussed and agreed upon before implementation because they affect every integration. If an integration requires a change to the core methodology, discuss that change in an issue first.
+
+You do not need to have a complete solution to start a discussion. Questions, counterexamples and reports of where the workflow breaks down are valuable contributions too.
 
 ## Further reading
 
