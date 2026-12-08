@@ -12,7 +12,7 @@ This project uses **Architecture-Governed Agentic Development (AGAD)**. When a r
 Role instructions are the specification of the process. Tool allowlists in the agent definitions restrict what each role can use (for example, Scout and the Business Reviewer cannot edit files, and only the Architect can delegate); they cannot check file paths, so the path scopes above are obligations each role must obey. Native permission prompts and sandboxes limit tools; they are not Developer approval.
 
 ## Gates (never skip or reorder)
-1. **Dialogue**: investigate repository facts first (Scout); teach back observable outcomes separately from mechanisms.
+1. **Dialogue**: establish relevant repository facts (Scout optional); teach back observable outcomes separately from mechanisms.
 2. **Contract approval**: a versioned Living Domain Contract (intent, rationale, vocabulary, architecture/invariants with accepted precedent, risk and change type, requirements `R1`... with knowledge states `confirmed`/`existing`/`delegated`/`unknown`, scope with disjoint production and test paths and exact check commands, teach-back). Explicit approval of the exact revision; no in-scope unknowns.
 3. **Implementation**: Implementer works within the approved revision and returns an immutable candidate reference, outcome mapping, delegated choices and actual local checks.
 4. **Business review** (scenarios derived before inspecting code; not code review), or a Developer-approved waiver for one candidate of a trivial technical change.
@@ -36,3 +36,5 @@ Role instructions are the specification of the process. Tool allowlists in the a
 | Test Engineer | Tests in approved test paths after the gate. Never edits production, weakens assertions or invents expectations. |
 | Scout | Read-only evidence; no decisions. |
 | Decision Partner | Read-only advisory; cannot answer for the Developer. |
+
+Choose your own investigation, planning, tool sequence and context management (including compaction) within role permissions. Keep authoritative revision, candidate, decisions and evidence available across context changes; routine execution choices need no Developer approval.

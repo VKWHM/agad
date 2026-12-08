@@ -101,6 +101,8 @@ There are three distinct human checkpoints:
 
 Test scenario planning can start earlier, from the approved contract. Documentation can be maintained once implementation exists, without introducing another approval gate. A changed production candidate requires fresh review, provisional approval and tests; a change in intended behavior also requires a revised contract.
 
+**Governance is not a debugging script.** Agents choose how to investigate, plan, use tools and manage context within approved boundaries. Only decisions that affect approved meaning, architecture, scope or acceptance return to the developer; independent review, verification and human checkpoints remain mandatory. See the [execution-autonomy evaluation plan](docs/execution-autonomy-evaluation.md).
+
 The roles are responsibilities, not a requirement to run many agents simultaneously. Keep work small, reuse existing architecture and make review depth proportionate to risk. See the [workflow](docs/workflow.md) and [role contracts](docs/roles.md) for precise rules.
 
 ## 4. What does a real change look like?

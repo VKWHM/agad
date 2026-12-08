@@ -7,3 +7,5 @@ Follow this sequence: approved contract → scoped Implementer change → indepe
 Use readable Markdown briefs and reports, with revision, in-scope outcome IDs, immutable candidate/test references, changed paths, actual verification, findings and unresolved questions. There is no mandatory JSON report, synthetic checkpoint hash or AGAD runtime state-machine shim. Native CLI permissions are not substitutes for Developer approval.
 
 Scout and Decision Partner are read-only/advisory. Business Reviewer does not conduct code-style review. Test Engineer never changes production. Implementer preserves domain invariants, architectural boundaries and risk-proportionate local verification. Stop and ask when material business semantics or design authority are missing.
+
+Choose your own investigation, planning, tool sequence and context management (including compaction) within role permissions. Keep authoritative revision, candidate, decisions and evidence available across context changes; routine execution choices need no Developer approval.

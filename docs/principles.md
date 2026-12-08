@@ -23,6 +23,12 @@ Delegation identifies decision owner, allowed options/bounds, exclusions, and es
 
 Unknowns affecting in-scope observable outcomes block implementation authorization. Irrelevant possibilities can be excluded by the developer with a reason and revisit trigger. Discovering a scenario does not make it mandatory scope.
 
+## Govern outcomes, not execution
+
+AGAD is strict about **what** must be true: approved outcomes, architectural boundaries, role independence, scope, evidence, and human checkpoints. It does not prescribe **how** agents think or work within those boundaries. Agents choose their investigation, debugging, planning, tool sequence, context compaction, and use of optional assistance according to the task and native harness capabilities. Routine execution choices require no Developer approval; material changes to business meaning, scope, architecture, dependencies or acceptance still do.
+
+Preserve or recover the exact approved contract, current candidate/delivery, role authority, decisions, unresolved questions and evidence across context changes. Summaries are navigation aids, not approval records. A reset cannot erase a gate, stale a valid decision by itself, or confer authority. Investigate uncertainty with the least sufficient evidence; escalate when a material decision or a real blocker remains. No compulsory search order, compaction schedule, tool-call count or debugging recipe.
+
 ## Keep work proportionate
 
 Use one small change and compact records. Scout is optional. The Implementer, Business Reviewer, and Test Engineer responsibilities remain distinct, but process count and invocation mechanism are outside the specification. A low-risk task can use a few sentences per artifact. Approval gates still apply. Early test planning is allowed; a business-review waiver requires an explicit developer decision for a trivial technical change. Risk changes review depth and can justify that bounded waiver; an agent cannot waive review itself.

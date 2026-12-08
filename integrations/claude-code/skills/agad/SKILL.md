@@ -30,3 +30,5 @@ Silence, a permission prompt, an agent's message, or passing checks are never ap
 Subagent reports are advisory Markdown that cite the exact revision, candidate or delivery reference, actual checks and unresolved questions.
 
 The Steward can correct authorized Markdown as soon as implementation exists. Coordinate doc-comment-only Rustdoc edits before candidate submission; frozen source corrections go through Implementer and refresh the candidate. No extra approval gate.
+
+Choose your own investigation, planning, tool sequence and context management (including compaction) within role permissions. Keep authoritative revision, candidate, decisions and evidence available across context changes; routine execution choices need no Developer approval.

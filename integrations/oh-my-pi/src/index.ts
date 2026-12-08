@@ -322,7 +322,7 @@ export default function agad(pi: ExtensionAPI) {
     name: "agad_delegate",
     label: "Delegate governed task",
     description:
-      "Run scout, implementer, business_reviewer, test_engineer or documentation_steward on the exact assigned model/effort. The Steward maintains scoped Markdown from the implemented candidate without provisional approval; a scoped Rustdoc pass can run before the candidate is frozen. No new core state. Phase gates: implementer needs 'authorized'; business_reviewer 'implemented'; test_engineer 'test_authorized'. Implementer, Business Reviewer and Test Engineer sessions stay alive across follow-up calls (registered as `agad-implementer`, `agad-business-reviewer`, `agad-test-engineer` on OMP IRC); pass `fresh: true` only when you want to discard the existing worker session and spawn a clean one.",
+      "Run scout, implementer, business_reviewer, test_engineer or documentation_steward on the exact assigned model/effort. The Steward maintains scoped Markdown from the implemented candidate without provisional approval; a scoped Rustdoc pass can run before the candidate is frozen. No new core state. Phase gates: implementer needs 'authorized'; business_reviewer 'implemented'; test_engineer 'test_authorized'. Implementer, Business Reviewer and Test Engineer sessions stay alive across follow-up calls (registered as `agad-implementer`, `agad-business-reviewer`, `agad-test-engineer` on OMP IRC); choose `fresh: true` when a clean worker session is more useful; the host binds current authority and context.",
     approval: "exec",
     parameters: z.object({
       role: z.enum([

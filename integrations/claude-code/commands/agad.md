@@ -15,7 +15,7 @@ Silence, a permission prompt, an agent's message, or passing checks are never ap
 
 ## Steps
 
-1. **Dialogue**: investigate repository-answerable questions first (`@scout` for evidence and comparable precedents). Teach back observable outcomes separately from mechanisms. Ask the Developer directly about any business or architectural gap; unknown meaning stays unknown until resolved or explicitly excluded.
+1. **Dialogue**: resolve material repository-answerable questions (`@scout` optional). Teach back observable outcomes separately from mechanisms. Ask the Developer directly about any business or architectural gap; unknown meaning stays unknown until resolved or explicitly excluded.
 2. **Contract**: present a versioned Living Domain Contract (use `/agad-contract`). Obtain explicit approval of that exact revision. A meaningful change later means a new revision and fresh approval.
 3. **Implementation**: brief `@implementer` with revision, outcome IDs, paths, exclusions and stop conditions. Require an immutable candidate reference and actual local checks.
 4. **Business review**: `@business-reviewer` derives scenarios before inspecting the candidate (`/agad-review`). A waiver is the Developer's decision, for a trivial technical change and one candidate only.
@@ -25,3 +25,5 @@ Silence, a permission prompt, an agent's message, or passing checks are never ap
 
 ## Repairs and escalation
 Technical defect under unchanged semantics → `@implementer` repair, then repeat review/waiver, provisional approval, tests and acceptance. Defective test → test-only correction with a fresh report. New business meaning → back to dialogue and a new revision. Any production change makes the candidate stale. There is no retry count: stop and bring evidence to the Developer when progress stalls or new uncertainty appears.
+
+Choose your own investigation, planning, tool sequence and context management (including compaction) within role permissions. Keep authoritative revision, candidate, decisions and evidence available across context changes; routine execution choices need no Developer approval.
