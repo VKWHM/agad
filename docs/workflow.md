@@ -40,7 +40,7 @@ A waiver applies only to one candidate of a trivial technical change. It records
 
 Unknown business meaning → Architect ↔ Developer, with scenario, evidence, options and trade-offs. Known technical defect → Architect → Implementer under the unchanged approved contract. Permission failures, unavailable evidence or tools, and contradictory repository facts block the affected work with an owner and next action. Never fabricate execution results or silently substitute behavior.
 
-There is **no numeric retry default**. Escalate to Developer when progress stalls, the same failure recurs without new evidence, or new uncertainty appears. Present attempted fixes, evidence and the decision needed; stop dependent retries pending the answer. The reference checker does not assess progress semantically; future runtimes must provide evidence and enforce the stop.
+There is **no numeric retry default**. Agents choose their debugging and recovery approach; escalate to Developer when progress stalls, the same failure recurs without new evidence, or material uncertainty appears. Present relevant attempts, evidence and the decision needed; stop dependent retries pending the answer. Native context compaction or a session refresh needs no approval if the same role, authorization and authoritative bindings are preserved. The reference checker does not assess progress semantically; future runtimes must provide evidence and enforce the stop.
 
 Ask material policy questions directly in the active conversation. Record answers afterward. No response, elapsed time, or a question left in a repository file is approval.
 

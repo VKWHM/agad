@@ -200,6 +200,8 @@ test("partner can delegate research only to read-only mapped Scout sessions", as
     expect(options.bindProcessState).toBe(false);
     expect(h.settingsOverrides[index]?.["retry.enabled"]).toBe(false);
     expect(h.settingsOverrides[index]?.["retry.fallbackChains"]).toEqual({});
+    // Context management inherits native settings; tool and role restrictions still apply.
+    expect(h.settingsOverrides[index]?.["compaction.enabled"]).toBeUndefined();
     expect(options.contextFiles).toEqual([]);
   }
   expect(h.sessionOptions[0].customTools?.map((tool) => tool.name)).toEqual([

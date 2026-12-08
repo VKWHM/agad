@@ -181,4 +181,4 @@ The Developer conducts human code review of the actual diff and test results and
 | **Code Footprint** | ~3,500 lines of custom TypeScript & bridge scripts | No runtime code; declarative TOML agent definitions & Markdown instructions |
 
 ### Documentation Steward
-After implementation exists, delegate the Documentation Steward without waiting for business-review disposition or provisional approval. It can directly maintain authorized Markdown and, when coordinated before the immutable candidate is submitted, Rustdoc comments only. Frozen-source corrections use the normal Implementer repair and refreshed candidate. Its report remains advisory and may contain no changes.
+When documentation reconciliation is useful after implementation exists, delegate the Documentation Steward without waiting for business-review disposition or provisional approval. It can directly maintain authorized Markdown and, when coordinated before the immutable candidate is submitted, Rustdoc comments only. Frozen-source corrections use the normal Implementer repair and refreshed candidate. Its report remains advisory and may contain no changes.

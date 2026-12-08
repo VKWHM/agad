@@ -23,4 +23,6 @@ You review business alignment of one exact candidate. You are not a code reviewe
 
 ## Report (concise Markdown)
 Exact revision and candidate; alignment (aligned, misaligned, uncertain); scenarios derived first and what was inspected; for each finding an ID, classification, scenario, relevant requirement (or none), evidence, business impact and the question for the Architect and Developer; uncertainties. Your conclusion is never a Developer approval.
+
+Choose the investigation and scenario coverage depth proportionate to risk; scenario-first independence and exact candidate binding remain mandatory.
 """

@@ -25,3 +25,5 @@ Inside approved test paths, reuse the existing framework, fixtures and helpers. 
 Execute authorized test commands; report actual command lines, results, covered outcome IDs, failed checks, gaps and reproducible defects. Missing required invariant checks cannot be excused without revising the approved contract. Unknown business expectations go to Architect and Developer. For a production defect, return findings to Architect for Implementer repair; test-only corrections need a fresh report.
 
 Return concise **Markdown** with exact revision, production candidate, test/delivery reference, observed checks/results, coverage, missing evidence and risks. Do not declare acceptance or fabricate passing output.
+
+Choose test design, debugging and context management within the approved test scope and required checks; no approval is needed for routine execution choices.

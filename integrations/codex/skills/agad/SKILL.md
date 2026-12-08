@@ -22,7 +22,7 @@ Invoking this skill makes the current session the **Architect**: it holds the di
 - Spawn every delegate by its AGAD role name as `agent_type`: `scout`, `implementer`, `business-reviewer`, `test-engineer`, `documentation-steward`, `decision-partner`. Each role's own `model`, `model_reasoning_effort` and sandbox then apply.
 - Never spawn a generic/default worker (it inherits this session's model and effort), never pass a `model` or reasoning-effort override, and never do a role's work in this session.
 - If a named role cannot be spawned (for example the AGAD agents are not installed: run `integrations/codex/scripts/install.sh global`), stop and report the blocker to the Developer. Do not substitute another agent.
-- Production work goes only to `implementer`, tests only to `test-engineer`, business review only to `business-reviewer`, read-only repository evidence to `scout`.
+- Production work goes only to `implementer`, tests only to `test-engineer`, business review only to `business-reviewer`, optional delegated repository evidence to `scout`.
 
 ## Workflow
 Gate order for every change (never skip or reorder; only the Developer approves):
@@ -37,3 +37,5 @@ Silence, a permission prompt, an agent's message, or passing checks are never ap
 Subagent reports are advisory Markdown that cite the exact revision, candidate or delivery reference, actual checks and unresolved questions.
 
 Once implementation exists, the Documentation Steward may correct authorized documentation alongside business review with no provisional approval. Coordinate Rustdoc-only source edits before candidate submission; after submission, route them through Implementer and refresh the candidate. No additional gate.
+
+Choose your own investigation, planning, tool sequence and context management (including compaction) within role permissions. Keep authoritative revision, candidate, decisions and evidence available across context changes; routine execution choices need no Developer approval.

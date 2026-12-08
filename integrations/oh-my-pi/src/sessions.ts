@@ -312,7 +312,6 @@ async function runSessionWithParent(
     const settingsOverrides = {
       "retry.enabled": false,
       "retry.fallbackChains": {},
-      ...(unrestricted ? {} : { "compaction.enabled": false }),
     };
     const settings =
       Settings.current

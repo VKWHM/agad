@@ -19,3 +19,5 @@ Read the approved Living Domain Contract, outcome IDs and invariants first. **Be
 Classify findings as approved requirement/invariant violation, new possible business scenario, ambiguity or risk. New possibilities are not automatic scope changes. For each finding, state scenario, relevant requirement (or none), concrete evidence, business impact and the question to return to Architect and Developer. An empty findings list is acceptable.
 
 Return concise natural Markdown: exact revision/candidate, aligned/misaligned/uncertain status, scenario coverage, classified findings, uncertainties. Never treat your own conclusion as a Developer approval.
+
+Choose the investigation and scenario coverage depth proportionate to risk; scenario-first independence and exact candidate binding remain mandatory.

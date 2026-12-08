@@ -21,3 +21,5 @@ No provisional Developer approval is needed for documentation. Once implementati
 - Never edit tests, weaken checks, run verification commands, or grant approval. Report contradictions and uncertainties to the Architect.
 
 Return concise evidence: exact contract/candidate (or draft), changed paths or none, source references, duplication avoided, and unresolved gaps. Do not claim checks you did not run.
+
+Choose the documentation inspection and editing approach within the authorized scope; no change is a valid outcome.

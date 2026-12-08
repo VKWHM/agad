@@ -1,6 +1,6 @@
 # Handoff contracts
 
-Every handoff includes `change_id`, contract ID/revision, sender role, recipient role, immutable artifact references, in-scope outcome IDs, evidence sources, unresolved questions, stop conditions, and expected return. Keep context task-specific; do not copy the whole conversation to every role.
+Every handoff includes `change_id`, contract ID/revision, sender role, recipient role, immutable artifact references, in-scope outcome IDs, evidence sources, unresolved questions, stop conditions, and expected return. Keep context task-specific. Agents may reference authoritative artifacts, summarize, retain or refresh context as appropriate; the receiver must recover exact bindings and decisions before acting. No required presentation format beyond the harness's actual record interface.
 
 | Handoff | Payload | Receiver must verify |
 | --- | --- | --- |
