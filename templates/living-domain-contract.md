@@ -30,3 +30,5 @@ Decision ID, developer statement/source, rationale, affected IDs, revisit trigge
 ## Authorization
 
 Developer decision reference, exact revision, approved scope and timestamp. Approval does not imply acceptance of implementation.
+
+Optional standing policy: policy ID and approval source; category, exact allowed paths/checks, protected/architecture impact assessment and behavior-preservation evidence. No policy authority for unresolved outcomes.

@@ -93,7 +93,7 @@ flowchart TD
   R -->|Final acceptance| F["Accepted"]
 ```
 
-There are three distinct human checkpoints:
+By default there are three distinct human checkpoints:
 
 1. **Contract approval** — authorization to implement the agreed change.
 2. **Provisional approval** — authorization to test writing and execution on the specific production candidate after business review or an explicit waiver.
@@ -101,7 +101,7 @@ There are three distinct human checkpoints:
 
 Test scenario planning can start earlier, from the approved contract. Documentation can be maintained once implementation exists, without introducing another approval gate. A changed production candidate requires fresh review (or an eligible explicit candidate-specific waiver), provisional approval, mandatory verification and final acceptance. Repeated review depth is proportionate to the actual change; prior review evidence can inform, but not replace, the fresh review. A change in intended behavior also requires a revised contract.
 
-**Governance is not a debugging script.** Agents choose how to investigate, plan, use tools and manage context within approved boundaries. Only decisions that affect approved meaning, architecture, scope or acceptance return to the developer; independent review, verification and human checkpoints remain mandatory. See the [execution-autonomy evaluation plan](docs/execution-autonomy-evaluation.md).
+**Governance is not a debugging script.** Agents choose how to investigate, plan, use tools and manage context within approved boundaries. Only decisions that affect approved meaning, architecture, scope or acceptance return to the developer; independent review and verification remain mandatory; only eligible standing policy replaces individual human checkpoints. See the [execution-autonomy evaluation plan](docs/execution-autonomy-evaluation.md).
 
 Exploratory research and advisory exchanges need only task-relevant context; formal handoffs and approval records retain exact bindings and evidence. The roles are responsibilities, not a requirement to run many agents simultaneously. Keep work small, reuse existing architecture and make review depth proportionate to risk. See the [workflow](docs/workflow.md) and [role contracts](docs/roles.md) for precise rules.
 
@@ -177,7 +177,7 @@ AGAD is open to contributions from developers who want to improve how humans and
 Use a coding tool that AGAD does not support yet? You are welcome to contribute an integration directly through a [pull request](https://github.com/VKWHM/agad/pulls), without opening an issue first.
 
 - Keep harness-specific instructions, model preferences, APIs and execution mechanics under `integrations/<harness>/`.
-- Preserve the core methodology, role boundaries and human approval gates.
+- Preserve the core methodology, role boundaries and developer authority, including bounded standing policy.
 - Document setup, usage, supported capabilities, enforcement limitations and relevant verification.
 
 ### Improve the methodology — open an issue first
@@ -195,3 +195,7 @@ You do not need to have a complete solution to start a discussion. Questions, co
 - [Machine-readable worked example](examples/accepted.json)
 
 The core specifies responsibilities, workflow, contracts, escalation and governance. Tool-specific prompts, APIs, models and delegation mechanics belong in the integration directories.
+
+### Risk-based approval (opt-in)
+
+A Developer-approved project policy may authorize narrowly scoped technical work and clean non-critical testing without repeated human interruptions. Default human gates, independent review, protected financial/security/architectural decisions, and domain final acceptance remain. See [risk-based approval and evaluation](docs/risk-policy.md).

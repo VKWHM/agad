@@ -28,10 +28,78 @@ def fields(value, keys):
 ROLES = {'developer', 'architect', 'scout', 'implementer', 'business_reviewer', 'test_engineer'}
 
 
+# Standing authority is a developer-approved, externally authenticated snapshot.
+# These checks establish consistency, not semantic equivalence or source identity.
+CATEGORIES = {'documentation', 'formatting', 'mechanical', 'domain', 'technical'}
+POLICY_EVENTS = {
+    'authorize_under_policy': 'approve_contract',
+    'authorize_tests_under_policy': 'provisionally_approve',
+    'accept_under_policy': 'accept',
+}
+
+
+def path_ok(path):
+    return text(path) and not path.startswith('/') and all(
+        part not in ('', '.', '..') for part in path.split('/')
+    ) and '\\' not in path
+
+
+def overlaps(a, b):
+    return a == b or a.startswith(b + '/') or b.startswith(a + '/')
+
+
+def validate_policy(policy):
+    require(fields(policy, ('id', 'decision', 'source', 'project')), 'Policy needs attributable developer authority and project')
+    require(strings(policy.get('protected_invariants')) and policy['protected_invariants'], 'Policy must identify protected invariants')
+    require(strings(policy.get('protected_paths')) and all(path_ok(p) for p in policy['protected_paths']), 'Invalid protected paths')
+    rules = policy.get('rules')
+    require(isinstance(rules, dict) and rules and set(rules) <= CATEGORIES, 'Invalid policy categories')
+    for category, rule in rules.items():
+        require(isinstance(rule, dict), 'Invalid policy rule')
+        require(strings(rule.get('paths')) and rule['paths'] and all(path_ok(p) for p in rule['paths']), 'Policy needs explicit allowed paths')
+        require(not any(overlaps(a, b) for a in rule['paths'] for b in policy['protected_paths']), 'Policy paths overlap protected paths')
+        commands = rule.get('checks')
+        require(isinstance(commands, dict) and commands and all(text(k) and isinstance(v, list) and v and all(text(x) for x in v) for k, v in commands.items()), 'Policy needs exact required check commands')
+        for gate in ('contract', 'testing', 'acceptance'):
+            require(type(rule.get(gate)) is bool, 'Policy gates require explicit booleans')
+        require(category not in ('domain', 'technical') or not (rule['contract'] or rule['acceptance']), 'Domain and other non-critical work may only use policy testing')
+    return policy
+
+
+def policy_authority(policy, contract, event, gate):
+    require(policy is not None and event.get('policy_id') == policy['id'], 'No matching developer-approved policy')
+    assessment = contract.get('policy_assessment')
+    require(isinstance(assessment, dict) and fields(assessment, ('category', 'evidence')), 'Policy requires evidenced risk classification')
+    category = assessment['category']
+    rule = policy['rules'].get(category)
+    require(rule is not None and rule[gate], 'Policy does not authorize this gate')
+    require(contract['risk'] != 'critical' and assessment.get('protected_impact') is False and assessment.get('architecture_change') is False, 'Critical, protected or architectural work requires Developer')
+    require(category in ('domain', 'technical') or (contract['change_type'] == 'technical' and contract['risk'] in ('trivial', 'routine') and assessment.get('preserves_behavior') is True), 'Automation requires low-risk behavior-preserving technical work')
+    require(category != 'domain' or contract['change_type'] == 'business', 'Domain policy must match business contract')
+    require(category != 'technical' or contract['change_type'] == 'technical', 'Technical policy must match technical contract')
+    paths = assessment.get('paths')
+    require(strings(paths) and paths and all(path_ok(p) and p in rule['paths'] for p in paths), 'Policy scope outside allowed paths')
+    require(not any(any(part.lower() in ('agents.md', 'claude.md', '.git', '.github', '.codex', '.omp') or part.lower().startswith('.env') for part in p.split('/')) for p in paths), 'Governance or credential paths require Developer')
+    require(not any(overlaps(a, b) for a in paths for b in policy['protected_paths']), 'Policy scope overlaps protected paths')
+    require(assessment.get('checks') == rule['checks'] and set(rule['checks']) == set(contract['required_checks']), 'Policy requires exact mandatory checks')
+    require(text(event.get('evidence')), 'Policy application needs fresh evidence')
+    if gate != 'contract':
+        require(event.get('protected_impact') is False and event.get('architecture_change') is False, 'Reassess actual candidate protection and architectural impact')
+        require(category in ('domain', 'technical') or event.get('preserves_behavior') is True, 'Candidate needs fresh behavior preservation assessment')
+    if gate == 'contract':
+        require(all(r['in_scope'] and r['kind'] == 'existing' for r in contract['requirements']), 'Standing contract authority cannot decide or exclude requirements')
+    if gate == 'acceptance':
+        require(text(event.get('equivalence_evidence')), 'Automatic acceptance requires non-semantic equivalence evidence')
+    return category
+
+
 def validate(record):
     require(isinstance(record, dict), 'Record must be an object')
     require(type(record.get('schema_version')) is int and record['schema_version'] == 2, 'Unsupported schema version; expected 2')
     require(text(record.get('change_id')), 'Missing change ID')
+    policy = record.get('policy')
+    if policy is not None:
+        validate_policy(policy)
     contracts = record.get('contracts')
     require(isinstance(contracts, list) and contracts, 'Contracts must be a nonempty list')
     versions = {}
@@ -70,6 +138,8 @@ def validate(record):
     require(isinstance(events, list), 'Events must be a list')
     state, current, candidate, delivery, report = 'dialogue', None, None, None, None
     findings, gap_approvals = {}, {}
+    review_aligned = False
+    full_coverage = False
     candidates, decisions, seen_deliveries, seen_reports = set(), set(), set(), set()
     maximum_revision = 0
     active, invariants, checks = set(), set(), set()
@@ -86,6 +156,10 @@ def validate(record):
     for index, event in enumerate(events):
         require(isinstance(event, dict), f'Event {index} must be an object')
         kind, actor = event.get('type'), event.get('actor')
+        policy_event = kind in POLICY_EVENTS if isinstance(kind, str) else False
+        if policy_event:
+            require(actor == 'architect' and 'decision' not in event and 'source' not in event, 'Policy application requires Architect, not fabricated human approval')
+            kind = POLICY_EVENTS[kind]
         require(text(kind) and text(actor) and actor in ROLES, 'Unknown event/actor role')
         require(state not in ('accepted', 'cancelled'), 'Terminal run cannot be changed')
         # A role label is a declaration, not authentication. The runtime must verify source.
@@ -101,6 +175,7 @@ def validate(record):
                 require(event.get('changes_business_semantics') is False, 'New expected behavior requires dialogue')
                 require(strings(event.get('outcomes')) and event['outcomes'] and set(event['outcomes']) <= active and text(event.get('evidence')), 'Test correction needs evidence linked to approved outcomes')
                 delivery = report = None
+                full_coverage = False
                 state = 'test_authorized'
                 continue
             if kind == 'request_repair':
@@ -121,6 +196,7 @@ def validate(record):
                 state = 'blocked'
             candidate = delivery = report = None
             findings, gap_approvals = {}, {}
+            review_aligned = full_coverage = False
             continue
         if kind == 'plan_tests':
             require(actor == 'test_engineer' and state in ('authorized', 'implemented', 'reviewed', 'test_authorized'), 'Planning requires approved contract')
@@ -130,9 +206,18 @@ def validate(record):
         require(kind in transitions, 'Unknown event type')
         before, expected_actor, after = transitions[kind]
         require(state == before, f'{kind} requires {before}, found {state}')
-        require(actor == expected_actor, f'{kind} requires {expected_actor}')
+        require(policy_event or actor == expected_actor, f'{kind} requires {expected_actor}')
         revision = event.get('revision')
         require(type(revision) is int and revision in versions, 'Event references missing contract')
+        if policy_event:
+            gate = {'approve_contract': 'contract', 'provisionally_approve': 'testing', 'accept': 'acceptance'}[kind]
+            policy_authority(policy, versions[revision], event, gate)
+            if gate == 'contract':
+                require(maximum_revision == 0, 'Revised/resumed contract requires Developer')
+            if gate != 'contract':
+                require(review_aligned and not findings, 'Policy requires fresh aligned independent review with no findings')
+            if gate == 'acceptance':
+                require(full_coverage and not gap_approvals, 'Automatic acceptance needs full coverage without gaps')
         if kind == 'approve_contract':
             require(revision >= maximum_revision, 'Cannot restore a superseded contract')
             require(event.get('presented_by') == 'architect' and text(event.get('teach_back')), 'Architect teach-back required before contract approval')
@@ -179,6 +264,7 @@ def validate(record):
                 require(strings(item.get('requirements')) and set(item['requirements']) <= active, 'Finding has invalid requirement references')
                 require(item['classification'] != 'violation' or item['requirements'], 'Violation must identify an approved requirement')
                 findings[item['id']] = item
+            review_aligned = event['alignment'] == 'aligned'
             require(event['alignment'] == 'aligned' or findings, 'Misalignment or uncertainty needs explicit findings')
         if kind == 'waive_business_review':
             contract = versions[current]
@@ -186,6 +272,7 @@ def validate(record):
             require(event.get('presented_by') == 'architect' and text(event.get('reason')), 'Developer waiver requires Architect rationale')
             require(event.get('no_business_change') is True and event.get('no_architecture_change') is True, 'Waiver cannot change business meaning or architecture')
             findings = {}
+            review_aligned = False
         if kind == 'provisionally_approve':
             require(event.get('presented_by') == 'architect', 'Architect must present findings to Developer')
             dispositions = event.get('dispositions')
@@ -220,6 +307,7 @@ def validate(record):
             if status == 'pass':
                 require(result_ids == checks and all(x['status'] == 'pass' for x in results), 'PASS requires every mandatory check to pass')
                 covered = set(event['covered'])
+                full_coverage = covered == active
                 require(invariants <= covered, 'Invariant verification cannot be waived')
                 gaps = event.get('gaps', {})
                 require(isinstance(gaps, dict) and set(gaps) == active - covered, 'Every untested outcome needs a gap')
@@ -233,7 +321,8 @@ def validate(record):
                 after = 'blocked'
         if kind == 'accept':
             require(event.get('delivery') == delivery and event.get('report') == report, 'Acceptance needs current tested delivery/report')
-            require(text(event.get('code_review')), 'Human code review required')
+            if not policy_event:
+                require(text(event.get('code_review')), 'Human code review required')
         state = after
     return state
 

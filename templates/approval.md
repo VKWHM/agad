@@ -12,3 +12,5 @@
 - Decision and rationale:
 
 Record the developer's actual decision. Agents may propose or transcribe it, but must never create human authority from their own conclusion or from silence.
+
+For eligible policy application, record the immutable standing policy ID/source, gate, risk/evidence and exact current bindings instead of inventing an individual Developer decision. See docs/risk-policy.md.
