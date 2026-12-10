@@ -21,6 +21,11 @@ Asked: how to handle repeated unsuccessful repairs.
 
 Developer answered: **Do not set a numeric budget; escalate when progress stalls or uncertainty appears.** The earlier assistant-proposed two-cycle default is removed. No agent may continue a stalled loop by silently broadening scope.
 
+## Direct decisions in the harness audit, 2026-12-10
+
+- Developer answered: **“Yes, simplify exploratory handoffs; preserve formal records.”** Read-only research and advisory exchanges need only task-relevant context. Exact records, permissions and checkpoints remain unchanged; informal communications cannot authorize governed work.
+- Developer answered: **“Keep all existing gates; make repeated review depth proportional to the change.”** Every replacement production candidate still requires fresh independent business review (or an existing-policy, candidate-specific Developer waiver), finding dispositions, provisional approval, mandatory verification and final acceptance. Prior review evidence can inform the new review's depth, never replace the new review or carry approval forward. No change to event schema or transition rules.
+
 ## Representation conventions
 
 Specification 0.1.0 is a draft, not a claim of developer final acceptance. Integer immutable contract revisions and distinct production-candidate/delivery references make approval freshness explicit. The JSON reference format is versioned independently. Python is a standard-library reference validator, not a required core implementation language. These are reversible representation choices, not additional business policy.

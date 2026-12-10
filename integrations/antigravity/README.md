@@ -14,7 +14,7 @@ agy --agent agad-architect --model gemini-4-argon-high
 
 Or use `bash /path/to/agad/integrations/antigravity/scripts/launch.sh architect` **from the target project directory** after installation. `launch.sh` also supports `implementer`, `business-reviewer`, `test-engineer` and `scout` for individual direct sessions. In an existing project, **merge** `integrations/antigravity/AGENTS.md` into its current `AGENTS.md` yourself; the installer does not replace it.
 
-Open `/agents` to inspect available agents. The `agad-architect` main agent can delegate via `invoke_subagent` as appropriate. Do not invoke Test Engineer to write/run tests before the Developer's provisional approval; independent early **scenario planning only** is allowed.
+Open `/agents` to inspect available agents. The `agad-architect` main agent can delegate via `invoke_subagent` as appropriate. Implementer, Test Engineer and Business Reviewer may use optional read-only Scout assistance where native nested invocation is supported; they remain responsible for their own role output. Read-only roles retain the no-shell tool boundary because the adapter has no verified read-only shell mode. Do not invoke Test Engineer to write/run tests before the Developer's provisional approval; independent early **scenario planning only** is allowed.
 
 ## Requested model preferences
 
@@ -41,7 +41,7 @@ We interpreted "Gemini Argon 4" as **Gemini 4 Argon High**, "Gemini 3.8 High" as
 6. **Independent tests:** Test Engineer writes and runs tests on approved outcomes, reporting real results and gaps; no production edits.
 7. **Code review and acceptance:** Developer reviews actual diff and evidence, then explicitly accepts or requests a repair/revision.
 
-Technical repairs produce a fresh candidate and repeat downstream review/approval. Changed business intent requires a fresh contract. A failed test doesn't authorize its own expected behavior.
+Technical repairs produce a fresh candidate and repeat downstream review/waiver, provisional approval, mandatory checks and final acceptance. The reviewer may focus on the actual delta and affected business outcomes while preserving scenario-first independence. Exploratory messages need only task-relevant context; formal handoffs retain exact bindings. Changed business intent requires a fresh contract. A failed test doesn't authorize its own expected behavior.
 
 ### Natural-language handoff example
 

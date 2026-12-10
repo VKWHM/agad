@@ -81,6 +81,7 @@ const hostOwned = [
   "report",
   "decision",
   "source",
+  "rustdoc_needed",
 ];
 
 /** Drop host-owned fields and coerce structured evidence into the string the core requires. */
@@ -93,9 +94,14 @@ export function normalizeReport(report: Json): Json {
   return clean;
 }
 
+/** Advisory execution choice, never a core report field or approval. */
+export function shouldRunRustdoc(role: string, report: Json, paths: readonly string[] = []): boolean {
+  return role === "implementer" && paths.length > 0 && report.rustdoc_needed === true;
+}
+
 export const reportSkeletons: Record<string, string> = {
   implementer:
-    '{"outcomes":["R1"],"evidence":"<what changed, with paths>","delegated_choices":{}}',
+    '{"outcomes":["R1"],"evidence":"<what changed, with paths>","delegated_choices":{},"rustdoc_needed":false}',
   business_reviewer:
     '{"alignment":"aligned|misaligned|uncertain","review_order":"scenarios_then_implementation","scenario_basis":"<approved requirement evidence>","evidence":"<non-empty: scenarios derived and files inspected>","findings":[]}',
   test_engineer:

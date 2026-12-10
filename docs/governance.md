@@ -9,7 +9,7 @@
 | G05 | Preserve verified existing behavior within approved scope unless directed otherwise | Versioned provenance and outcome mapping; no redundant preservation approval |
 | G06 | Delegated choices need owner, bounds, escalation and rationale | Contract declaration and implementation choice record |
 | G07 | Review must distinguish approved violations from newly discovered possibilities | Structured findings, classification, business impact and evidence; every finding dispositioned |
-| G08 | Revisions and production fixes invalidate downstream approval | Monotonic revision, fresh candidate, repeated review/waiver and provisional approval |
+| G08 | Revisions and production fixes invalidate downstream approval; repeated review depth is impact-proportionate | Monotonic revision, fresh candidate, repeated review/waiver and provisional approval; review depth is a semantic judgment |
 | G09 | Final acceptance requires actual outcome-linked checks and human code review | Mandatory checks all pass; invariants covered; exact fresh delivery/report; explicit acceptance |
 | G10 | Business Reviewer and Test Engineer cannot alter production semantics | Role policy; filesystem and content enforcement belongs to future runtimes |
 | G11 | Approvals must be attributable, durable and authentic | References/uniqueness checked; identity authentication belongs to future runtimes |
@@ -34,6 +34,6 @@ The change event sequence, readable example and conformance tests specify the fo
 
 A compliant future execution environment must enforce role write scopes, human identity, immutable artifact resolution, append-only decision history, stale approval rejection and stopping on stalled progress or new uncertainty. It must ensure a scenario-plan event really contains planning rather than hidden test execution and that a trivial waiver really meets its declared scope.
 
-Automated reference checks cannot decide whether a scenario is valuable, a business rule is correct, a repair changes semantics, or two different evidence references describe the same stalled attempt. Those judgments remain with Developer–Architect dialogue and actual repository evidence. Record validation never substitutes for final human acceptance.
+Automated reference checks cannot decide whether a scenario is valuable, review depth is sufficient for the actual change, a business rule is correct, a repair changes semantics, or two different evidence references describe the same stalled attempt. Exploratory communication is outside the event schema; no informal message can replace a required validated record. Those judgments remain with Developer–Architect dialogue and actual repository evidence. Record validation never substitutes for final human acceptance.
 
 Malformed or unknown events fail closed. Block only affected work; independent change records retain their own authority. Ask needed choices directly, then record the answer. See the [source invariant audit](invariants.md) for which guarantees are mechanically checked and which remain role/runtime obligations.

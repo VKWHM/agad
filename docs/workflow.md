@@ -36,6 +36,12 @@ Developer authorized early scenario planning and a developer-approved review wai
 
 A waiver applies only to one candidate of a trivial technical change. It records the developer's explicit decision, source and rationale as presented by Architect. Routine features receive lightweight review; new business functionality receives standard review; domain changes and financial/security-critical behavior receive deeper review and explicit resolution of material questions. No universal waiver or agent-selected shortcut exists.
 
+### Impact-proportionate repeated review
+
+A production change always creates a fresh candidate and repeats the existing downstream gates. Review depth, not review authority, adapts to the actual change. Business Reviewer derives scenarios independently from the approved contract before inspecting the new candidate. The reviewer may then use a previous reviewed candidate, its report and the diff as supporting evidence, focusing new investigation on changed behavior, affected invariants, cross-boundary effects and regression risk. A substantiated behavior-preserving edit can justify a very short review; a correctness repair, uncertain impact, missing baseline, concurrency, financial or security-sensitive change requires broader examination as needed. Do not assume equivalence from a small diff or repeat unaffected investigation without reason.
+
+Record fresh alignment, applicable findings and the basis for the chosen depth in the existing review evidence for the exact new candidate. Old reports, waivers, finding dispositions, provisional approvals and passing test results cannot authorize the new candidate. Resolve current findings, obtain fresh provisional approval, run every required check under the existing test policy and obtain fresh final acceptance. Prior developer decisions about unchanged semantics remain valid; do not reopen them merely because a candidate changed. Changed business meaning or architectural authority still requires a revised approved contract. No new gate, waiver, event, mandatory review checklist or report field is introduced.
+
 ## Escalation and direct dialogue
 
 Unknown business meaning → Architect ↔ Developer, with scenario, evidence, options and trade-offs. Known technical defect → Architect → Implementer under the unchanged approved contract. Permission failures, unavailable evidence or tools, and contradictory repository facts block the affected work with an owner and next action. Never fabricate execution results or silently substitute behavior.

@@ -218,6 +218,60 @@ class GovernanceTests(unittest.TestCase):
         self.record['events'] = first + [self.repair()] + second
         self.assertEqual(validate(self.record), 'accepted')
 
+    def impact_review_record(self):
+        # B passed verification, but the Developer requested a technical repair
+        # before acceptance. C gets a concise new review of the actual delta.
+        first = copy.deepcopy(self.record['events'][:5])
+        second = copy.deepcopy(self.record['events'][1:])
+        second[0].update(candidate='production-C', evidence='implementation-report:C:diagnostic-message')
+        second[1].update(
+            candidate='production-C',
+            findings=[],
+            evidence='review:C: compared B and C; scenarios from revision 2; diagnostic-only delta, cancellation state and effects unchanged',
+        )
+        second[2].update(candidate='production-C', decision='D4', source='fictional-dialogue:4', dispositions={})
+        second[3].update(candidate='production-C', delivery='delivery-C', report='test-report:C', evidence='test-execution:C')
+        second[3]['checks'][0]['evidence'] = 'test-execution:C:reservation-behavior'
+        second[4].update(candidate='production-C', delivery='delivery-C', report='test-report:C',
+                         decision='D5', source='fictional-dialogue:5', code_review='review-of-delivery:C')
+        repair = self.repair()
+        repair.update(reason='Diagnostic message repair under unchanged outcomes', evidence='review:B:diagnostic-message')
+        return {**copy.deepcopy(self.record), 'events': first + [repair] + second}
+
+    def test_proportionate_fresh_review_keeps_all_gates(self):
+        record = self.impact_review_record()
+        self.assertEqual(validate(record), 'accepted')
+        # Fresh implementation, business review, provisional approval and
+        # verification are all required. Final acceptance remains explicit.
+        for index in (6, 7, 8, 9):
+            with self.subTest(event=record['events'][index]['type']), self.assertRaises(GovernanceError):
+                broken = copy.deepcopy(record)
+                del broken['events'][index]
+                validate(broken)
+        self.assertEqual(validate({**record, 'events': record['events'][:-1]}), 'tested')
+
+    def test_prior_candidate_records_cannot_authorize_replacement(self):
+        record = self.impact_review_record()
+        # Old review, provisional approval, test report, or acceptance remains
+        # stale even if the repair is behavior-preserving.
+        for old, new in ((2, 7), (3, 8), (4, 9)):
+            with self.subTest(event=record['events'][new]['type']), self.assertRaises(GovernanceError):
+                broken = copy.deepcopy(record)
+                broken['events'][new] = copy.deepcopy(record['events'][old])
+                validate(broken)
+        for index, field, value in (
+            (7, 'review_order', 'implementation_only'),
+            (8, 'decision', 'D2'),
+            (9, 'report', 'test-report:B'),
+            (9, 'checks', []),
+            (10, 'candidate', 'production-B'),
+            (10, 'delivery', 'delivery-B'),
+        ):
+            with self.subTest(index=index, field=field), self.assertRaises(GovernanceError):
+                broken = copy.deepcopy(record)
+                broken['events'][index][field] = value
+                validate(broken)
+
     def test_business_change_cannot_use_technical_repair(self):
         event = self.repair()
         event['changes_business_semantics'] = True

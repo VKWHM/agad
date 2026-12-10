@@ -57,9 +57,9 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
     def test_agents_valid_frontmatter_and_roles(self):
         expected_configs = {
             "architect": ("claude-opus-5-5", "medium"),
-            "implementer": ("claude-sonnet-5-5", "medium"),
+            "implementer": ("claude-sonnet-5-5", "high"),
             "business-reviewer": ("claude-sonnet-5-5", "high"),
-            "test-engineer": ("claude-haiku-5-5", "high"),
+            "test-engineer": ("claude-haiku-5-5", "xhigh"),
             "documentation-steward": ("claude-haiku-5-5", "high"),
             "scout": ("claude-haiku-5-5", "low"),
             "decision-partner": ("claude-opus-5-5", "high"),
