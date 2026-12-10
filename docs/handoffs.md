@@ -1,6 +1,8 @@
 # Handoff contracts
 
-Every handoff includes `change_id`, contract ID/revision, sender role, recipient role, immutable artifact references, in-scope outcome IDs, evidence sources, unresolved questions, stop conditions, and expected return. Keep context task-specific. Agents may reference authoritative artifacts, summarize, retain or refresh context as appropriate; the receiver must recover exact bindings and decisions before acting. No required presentation format beyond the harness's actual record interface.
+Exploratory requests, advisory discussions, and auxiliary research can use any concise format with only the context needed for the task (including applicable read scope, relevant evidence and uncertainty). They need no formal record envelope and may occur before a contract exists. They grant no authority or workflow transition. Record observations and their provenance when they become evidence for a governed decision.
+
+Formal handoffs that communicate authorization for scoped work or submit governed artifacts retain the existing record obligations: `change_id`, contract ID/revision, sender role, recipient role, immutable artifact references, in-scope outcome IDs, evidence sources, unresolved questions, stop conditions and expected return, as applicable to the stage. Approval and checkpoint records remain exact, attributable and durable; an advisory message or summary cannot substitute for them. Agents may reference authoritative artifacts instead of repeating their contents; the receiver must recover exact bindings and decisions before acting. Use the harness's actual record interface; no additional presentation format is required.
 
 | Handoff | Payload | Receiver must verify |
 | --- | --- | --- |
@@ -14,7 +16,7 @@ Every handoff includes `change_id`, contract ID/revision, sender role, recipient
 | Documentation Steward → Architect → Developer | Changed documentation paths or no-change report; evidence, stale/duplicate statements, unresolved gaps | Changes stay within approved paths; no test or production candidate changed |
 | Test Engineer → Architect → Developer | Delivery reference, covered/missing outcome IDs, actual commands/results, defects, gaps and risks | Required checks passed; gaps are explicit; code diff is available for human review |
 
-Business Reviewer first derives scenarios independently from approved requirements and invariants, then inspects the candidate. Reports include alignment, classification and impact; an IDs-only findings list is insufficient in the reference format.
+Business Reviewer first derives scenarios independently from approved requirements and invariants, then inspects the candidate. For a subsequent candidate, prior review and its exact candidate reference/diff may be supporting evidence; proportionate re-examination of affected business behavior, invariants and regression paths is sufficient if behavior outside that impact is substantiated as unchanged. Missing or uncertain evidence requires wider review. Each candidate still requires a fresh review report (or its own explicit trivial-change waiver), current finding dispositions and fresh approvals; historical evidence alone cannot advance a gate. Reports include alignment, classification and impact; an IDs-only findings list is insufficient in the reference format.
 
 Each business finding includes an ID, classification, scenario, relevant requirement (or explicitly none), evidence, business impact, recommended question, and disposition. Dispositions are developer decision references: resolved under current contract, contract revision required, excluded with reason/revisit trigger, or accepted risk. Accepted risk cannot silently negate a mandatory approved outcome; change that contract first.
 

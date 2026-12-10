@@ -31,9 +31,9 @@ Preserve or recover the exact approved contract, current candidate/delivery, rol
 
 ## Keep work proportionate
 
-Use one small change and compact records. Scout is optional. The Implementer, Business Reviewer, and Test Engineer responsibilities remain distinct, but process count and invocation mechanism are outside the specification. A low-risk task can use a few sentences per artifact. Approval gates still apply. Early test planning is allowed; a business-review waiver requires an explicit developer decision for a trivial technical change. Risk changes review depth and can justify that bounded waiver; an agent cannot waive review itself.
+Use one small change and compact records. Scout is optional. The Implementer, Business Reviewer, and Test Engineer responsibilities remain distinct, but process count and invocation mechanism are outside the specification. A low-risk task can use a few sentences per artifact; exploratory exchanges need only task-relevant context, while formal records retain exact bindings and evidence. Approval gates still apply. Early test planning is allowed; a business-review waiver requires an explicit developer decision for a trivial technical change. Risk changes review depth and can justify that bounded waiver; an agent cannot waive review itself.
 
-Assess risk by business impact, reversibility, uncertainty, affected boundaries, and concurrency. High-impact or ambiguous work gets more scenario discussion and stronger evidence. Do not demand exhaustive edge-case enumeration. Default to existing architecture and avoid speculative infrastructure.
+Assess risk by business impact, reversibility, uncertainty, affected boundaries, and concurrency. For repeated review, use the actual change and applicable prior evidence to calibrate fresh review depth without carrying forward any candidate-specific authorization. High-impact or ambiguous work gets more scenario discussion and stronger evidence. Do not demand exhaustive edge-case enumeration. Default to existing architecture and avoid speculative infrastructure.
 
 ## Feedback, not a specification waterfall
 

@@ -44,7 +44,8 @@ Implementer (`agad-implementer`), Business Reviewer (`agad-business-reviewer`) a
 Control and checkpoint tools take typed fields directly (no JSON strings); the host binds revision, candidate, presented_by and delivery/report IDs, so never supply them:
 - agad_event request_repair / request_test_correction: `type`, `reason`, `changes_business_semantics: false`, `outcomes` (nonempty approved in-scope IDs, e.g. ["R1"]), `evidence` (concrete defect or stale-candidate evidence). Omitting `outcomes` or `evidence` is the usual cause of rejection.
 - agad_checkpoint provisionally_approve: `dispositions` with one entry per review finding (omit when there are none); accept: `code_review`.
-- agad_delegate `task`: say what to examine and which outcome IDs; never restate the JSON report format, the host supplies it.
+- agad_delegate `task`: for exploratory Scout work, provide only the question, relevant context and applicable read scope. For governed work, say what to examine and which outcome IDs; never restate the JSON report format, the host supplies it. Informal worker messages never authorize or replace formal records.
+- After a replacement candidate, give Business Reviewer the earlier reviewed candidate/report and delta when available. Review depth follows impact, but fresh review/eligible waiver, finding dispositions, provisional approval, mandatory checks and final acceptance still apply.
 
 When a tool call is rejected, use its diagnostic and current phase to resolve the cause. Choose recovery steps based on new evidence; do not repeat an identical rejected call or bypass a gate. Escalate material uncertainty or stalled progress. The host validates worker reports and may request a corrected record; this transport behavior is not a debugging budget.
 

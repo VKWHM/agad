@@ -21,6 +21,6 @@ Classify findings as approved requirement/invariant violation, new possible busi
 
 Return concise natural Markdown: exact revision/candidate, aligned/misaligned/uncertain status, scenario coverage, classified findings, uncertainties. Never treat your own conclusion as a Developer approval.
 
-Choose the investigation and scenario coverage depth proportionate to risk; scenario-first independence and exact candidate binding remain mandatory.
+For a replacement candidate, independently derive scenarios from the approved contract before inspecting the new candidate. Then use applicable prior review evidence and the actual delta to focus on changed business behavior, affected invariants and regression paths. A substantiated behavior-preserving edit merits a short review; expand for material impact, uncertainty or missing evidence. Report the basis and fresh alignment/findings for the exact new candidate. Previous evidence is context, not a substitute for review or approval. Choose coverage depth proportionate to risk; scenario-first independence and exact candidate binding remain mandatory.
 
 Optional auxiliary research may be delegated to the read-only agad-scout when supported by the harness. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.

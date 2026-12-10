@@ -99,11 +99,11 @@ There are three distinct human checkpoints:
 2. **Provisional approval** — authorization to test writing and execution on the specific production candidate after business review or an explicit waiver.
 3. **Final acceptance** — the developer accepts the exact tested delivery after reviewing the code and evidence.
 
-Test scenario planning can start earlier, from the approved contract. Documentation can be maintained once implementation exists, without introducing another approval gate. A changed production candidate requires fresh review, provisional approval and tests; a change in intended behavior also requires a revised contract.
+Test scenario planning can start earlier, from the approved contract. Documentation can be maintained once implementation exists, without introducing another approval gate. A changed production candidate requires fresh review (or an eligible explicit candidate-specific waiver), provisional approval, mandatory verification and final acceptance. Repeated review depth is proportionate to the actual change; prior review evidence can inform, but not replace, the fresh review. A change in intended behavior also requires a revised contract.
 
 **Governance is not a debugging script.** Agents choose how to investigate, plan, use tools and manage context within approved boundaries. Only decisions that affect approved meaning, architecture, scope or acceptance return to the developer; independent review, verification and human checkpoints remain mandatory. See the [execution-autonomy evaluation plan](docs/execution-autonomy-evaluation.md).
 
-The roles are responsibilities, not a requirement to run many agents simultaneously. Keep work small, reuse existing architecture and make review depth proportionate to risk. See the [workflow](docs/workflow.md) and [role contracts](docs/roles.md) for precise rules.
+Exploratory research and advisory exchanges need only task-relevant context; formal handoffs and approval records retain exact bindings and evidence. The roles are responsibilities, not a requirement to run many agents simultaneously. Keep work small, reuse existing architecture and make review depth proportionate to risk. See the [workflow](docs/workflow.md) and [role contracts](docs/roles.md) for precise rules.
 
 ## 4. What does a real change look like?
 

@@ -41,7 +41,7 @@ We interpreted "Gemini Argon 4" as **Gemini 4 Argon High**, "Gemini 3.8 High" as
 6. **Independent tests:** Test Engineer writes and runs tests on approved outcomes, reporting real results and gaps; no production edits.
 7. **Code review and acceptance:** Developer reviews actual diff and evidence, then explicitly accepts or requests a repair/revision.
 
-Technical repairs produce a fresh candidate and repeat downstream review/approval. Changed business intent requires a fresh contract. A failed test doesn't authorize its own expected behavior.
+Technical repairs produce a fresh candidate and repeat downstream review/waiver, provisional approval, mandatory checks and final acceptance. The reviewer may focus on the actual delta and affected business outcomes while preserving scenario-first independence. Exploratory messages need only task-relevant context; formal handoffs retain exact bindings. Changed business intent requires a fresh contract. A failed test doesn't authorize its own expected behavior.
 
 ### Natural-language handoff example
 

@@ -166,6 +166,8 @@ def validate(record):
         if kind in ('submit_implementation', 'submit_business_review', 'submit_tests'):
             require(text(event.get('evidence')), 'Role report needs evidence')
         if kind == 'submit_business_review':
+            # A concise delta review and a full review use the same fresh record.
+            # Impact sufficiency is a role obligation, not a syntactic validator check.
             require(event.get('alignment') in ('aligned', 'misaligned', 'uncertain'), 'Review needs alignment status')
             require(event.get('review_order') == 'scenarios_then_implementation' and text(event.get('scenario_basis')), 'Review must derive scenarios from approved intent first')
             items = event.get('findings')

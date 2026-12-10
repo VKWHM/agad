@@ -582,7 +582,22 @@ export class Controller {
             : undefined;
     if (expected && phase !== expected)
       throw new Error(`${role} requires ${expected}; found ${phase}`);
-    const contract = role === "scout" ? this.currentOrDraft() : this.current();
+    if (role === "scout") {
+      // Exploratory research is not a formal handoff: the caller supplies the
+      // question, applicable read scope and only the context needed to answer it.
+      return runSession(this.pi, ctx, this.provider, {
+        role,
+        signal,
+        scope: this.state.scope,
+        fresh,
+        prompt: markdownBrief(
+          task,
+          {},
+          "Return concise Markdown with findings, source paths/URLs and explicit uncertainty. Do not invent business decisions.",
+        ),
+      });
+    }
+    const contract = this.current();
     if (role === "business_reviewer" || role === "test_engineer")
       await this.fresh(ctx);
     const checkResults: Json[] = [];
@@ -653,9 +668,7 @@ export class Controller {
         expected && role !== "implementer" ? this.candidate() : undefined,
     };
     const instruction =
-      role === "scout"
-        ? "Return concise Markdown with findings, source paths/URLs and explicit uncertainty. Do not invent business decisions."
-        : `Return only one JSON object (no prose, no code fence) shaped like ${reportSkeletons[role]}. "evidence" must be a non-empty string. Do not set actor, revision, candidate, type, checks, delivery or report; host binds them.`;
+      `Return only one JSON object (no prose, no code fence) shaped like ${reportSkeletons[role]}. "evidence" must be a non-empty string. Do not set actor, revision, candidate, type, checks, delivery or report; host binds them.`;
     const run = (prompt: string, spawnFresh = false) =>
       runSession(this.pi, ctx, this.provider, {
         role,
@@ -668,17 +681,10 @@ export class Controller {
       });
     // Preserve the working Test Engineer's input and output contract.
     const basePrompt =
-      role === "scout"
-        ? markdownBrief(
-            task,
-            { "Approved or draft contract": contract, scope: this.state.scope },
-            instruction,
-          )
-        : role === "test_engineer"
-          ? JSON.stringify({ task, ...context, instruction })
-          : markdownBrief(task, context, instruction);
+      role === "test_engineer"
+        ? JSON.stringify({ task, ...context, instruction })
+        : markdownBrief(task, context, instruction);
     let output = await run(basePrompt, fresh);
-    if (role === "scout") return output;
     let rustdocNeeded = false;
     const parse = (raw: string) => {
       const parsed = extractJsonObject(raw);

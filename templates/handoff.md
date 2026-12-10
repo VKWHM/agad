@@ -1,4 +1,6 @@
-# Scoped role handoff
+# Formal scoped role handoff
+
+Use this for governed work and authoritative artifact handoffs. Exploratory requests and advisory messages may instead use ordinary concise communication with the task-relevant context and applicable scope; they grant no authority.
 
 - Change ID / exact contract revision:
 - From / to:

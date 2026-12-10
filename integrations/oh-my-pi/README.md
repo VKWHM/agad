@@ -76,7 +76,7 @@ Closing, cancelling or editing the details editor discards its returned text and
 
 ## Agent handoff format
 
-Developer selected **Markdown handoffs; validated records**. Implementer, Business Reviewer and Scout receive a Markdown task brief with separate instructions and context sections. Decision Partner receives a question-scoped Markdown brief and private conversation transcript; Scout and Partner advice is concise Markdown with sources and explicit uncertainty. Exact contract, decision, scope, candidate and option values remain compact JSON inside fenced context sections rather than being paraphrased. Embedded backticks cannot prematurely close those fences.
+Developer selected **Markdown handoffs; validated records**. Implementer and Business Reviewer receive a Markdown formal task brief with separate instructions and context sections. Scout receives the research question and task-relevant context supplied by the Architect, without an automatically repeated contract or scope envelope. Decision Partner receives a question-scoped Markdown brief and private conversation transcript; Scout and Partner advice is concise Markdown with sources and explicit uncertainty. Exact contract, decision, scope, candidate and option values remain compact JSON inside fenced context sections rather than being paraphrased. Embedded backticks cannot prematurely close those fences.
 
 Authoritative implementation, business-review and test reports still use the existing JSON core event contract and reference validator. Markdown advice cannot create developer approval. Test Engineer planning, worker input/output contract and approved-check execution are unchanged. No SDK structured-output mode or new serialization dependency was added.
 
@@ -88,7 +88,7 @@ The controller reuses the core's version-2 reference validator for every transit
 
 `contract approval → Implementer → Business Reviewer or exact human trivial waiver → human provisional approval → Test Engineer → human code review/final acceptance`.
 
-Early Test Engineer planning uses `agad_plan_tests` and exposes no write or check-execution tools. A review waiver is a separate human checkpoint and does not bypass provisional approval. Technical repairs and test-only corrections follow the core's distinct paths. Stalled progress or new uncertainty must return to Developer–Architect dialogue; there is no numeric repair budget.
+Early Test Engineer planning uses `agad_plan_tests` and exposes no write or check-execution tools. A review waiver is a separate human checkpoint and does not bypass provisional approval. Technical repairs and test-only corrections follow the core's distinct paths. Every replacement production candidate needs fresh review/eligible waiver, finding dispositions, provisional approval, mandatory checks and final acceptance. Prior review evidence and the actual delta can guide proportionate review depth but cannot replace the fresh record. Stalled progress or new uncertainty must return to Developer–Architect dialogue; there is no numeric repair budget.
 
 Production candidates are fingerprints of the approved production paths. Review, testing and candidate-specific checkpoints reject changed production. Final acceptance additionally checks that test artifacts match the verified snapshot. Actual executed check results, rather than model-written PASS claims, are supplied to the core. Every passing check is bound to the same final test-file snapshot; later test edits require rerunning all required checks. No approval is synthesized from a worker's text.
 

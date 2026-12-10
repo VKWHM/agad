@@ -337,6 +337,33 @@ test("SDK creation failures keep the allocated native worker trace discoverable"
   expect(h.managers[0].closeCount).toBe(1);
   expect(h.invocations).toHaveLength(0);
 });
+test("exploratory Scout handoff uses caller context without creating or copying a governed record", async () => {
+  const h = harness();
+  const controller = new Controller(h.pi, "openai-codex");
+  const record = await Bun.file(new URL("../../../examples/accepted.json", import.meta.url)).json();
+  record.contracts[0].rationale = "UNRELATED_FORMAL_CONTRACT_CONTEXT";
+  record.events = record.events.slice(0, 1);
+  controller.state = {
+    phase: "authorized",
+    record,
+    scope: {
+      production: ["UNRELATED_FORMAL_PRODUCTION_SCOPE"],
+      tests: ["tests"],
+      checks: {},
+    },
+  };
+  const before = structuredClone(controller.state);
+  const question = "Find the lifecycle callers within src/reservations.";
+  expect(await controller.delegate(h.ctx, "scout", question)).toBe("Evidence");
+  expect(h.invocations).toHaveLength(1);
+  expect(h.invocations[0].prompt).toContain(question);
+  expect(h.invocations[0].prompt).not.toContain("UNRELATED_FORMAL_CONTRACT_CONTEXT");
+  expect(h.invocations[0].prompt).not.toContain("UNRELATED_FORMAL_PRODUCTION_SCOPE");
+  expect(controller.state).toEqual(before);
+  expect(h.sessionOptions[0].toolNames).not.toContain("edit");
+  expect(h.sessionOptions[0].toolNames).not.toContain("write");
+});
+
 test("Architect status excludes private consultation transcript", () => {
   const h = harness();
   const controller = new Controller(h.pi, "openai-codex");
