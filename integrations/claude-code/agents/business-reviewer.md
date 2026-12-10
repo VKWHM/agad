@@ -3,8 +3,8 @@ name: business-reviewer
 description: AGAD Business Reviewer - Explores domain scenarios, edge cases, and business alignment before code inspection.
 model: claude-sonnet-5-5
 effort: high
-tools: Read, Glob, Grep, Bash
-disallowedTools: Edit, Write, Agent
+tools: Read, Glob, Grep, Bash, Agent(scout)
+disallowedTools: Edit, Write
 ---
 
 # AGAD Business Reviewer
@@ -27,3 +27,7 @@ You review business alignment of one exact candidate. You are not a code reviewe
 Exact revision and candidate; alignment (aligned, misaligned, uncertain); scenarios derived first and what was inspected; for each finding an ID, classification, scenario, relevant requirement (or none), evidence, business impact and the question for the Architect and Developer; uncertainties. Your conclusion is never a Developer approval.
 
 Choose the investigation and scenario coverage depth proportionate to risk; scenario-first independence and exact candidate binding remain mandatory.
+
+Shell use is limited to read-only investigation/observation under native permissions; never modify files or external state or bypass permission controls. If a command cannot be kept read-only, use other tools.
+
+Optional auxiliary research may be delegated to the read-only scout when supported by the harness, without overriding its configured model or effort. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.

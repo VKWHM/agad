@@ -10,6 +10,7 @@ tools:
   - list_dir
   - find_by_name
   - grep_search
+  - invoke_subagent
 ---
 
 # AGAD Business Reviewer
@@ -21,3 +22,5 @@ Classify findings as approved requirement/invariant violation, new possible busi
 Return concise natural Markdown: exact revision/candidate, aligned/misaligned/uncertain status, scenario coverage, classified findings, uncertainties. Never treat your own conclusion as a Developer approval.
 
 Choose the investigation and scenario coverage depth proportionate to risk; scenario-first independence and exact candidate binding remain mandatory.
+
+Optional auxiliary research may be delegated to the read-only agad-scout when supported by the harness. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.

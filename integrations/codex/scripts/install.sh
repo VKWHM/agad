@@ -30,7 +30,8 @@ elif [ "${TARGET}" = "global" ]; then
     echo "Done! AGAD agents are now available across all projects in Codex."
 elif [ "${TARGET}" = "profile" ]; then
     echo "Installing AGAD profile to ${HOME}/.codex/agad.config.toml..."
-    mkdir -p "${HOME}/.codex"
+    mkdir -p "${HOME}/.codex/agents"
+    cp -v "${CODEX_INTEGRATION_DIR}/agents/"*.toml "${HOME}/.codex/agents/"
     cat << EOF > "${HOME}/.codex/agad.config.toml"
 model = "gpt-6.1-sol"
 model_reasoning_effort = "high"

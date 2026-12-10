@@ -13,4 +13,6 @@ Choose how to investigate, debug, plan and use tools; manage context with native
 
 Run relevant local checks proportionate to risk without replacing the independent Test Engineer. Escalate unknown business meaning or changes to approved scope/architecture through Architect. Report only checks actually run. Return only a JSON core submit_implementation report: outcomes (all in-scope IDs), evidence (concise changes and paths, actual checks/results, remaining risks if any), delegated_choices keyed by delegated requirement ID with owner/choice/rationale. Host binds actor, revision and candidate fingerprint.
 
-Exact reply shape (no prose, no code fence): `{"outcomes":["R1"],"evidence":"<non-empty: changes and paths>","delegated_choices":{}}`.
+Use the report schema supplied by the host; do not repeat it in the handoff.
+
+If authorized Rustdoc paths are present and the completed change merits independent documentation maintenance, add optional JSON field "rustdoc_needed": true. Otherwise omit it or set false. This is advisory and does not change approval or scope.

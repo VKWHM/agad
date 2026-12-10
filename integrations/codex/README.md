@@ -13,7 +13,7 @@ An integration of **Architecture-Governed Agentic Development (AGAD)** designed 
 5. **Native sandbox where Codex offers it:** Architect, Business Reviewer, Scout and Decision Partner run with `sandbox_mode = "read-only"`; Implementer and Test Engineer run with `workspace-write`.
 
 ### What this integration does and does not enforce
-Instructions and sandbox modes define and limit each role. This integration ships **no runtime state machine**, so it does **not** restrict which workspace paths the Implementer or Test Engineer write, does not authenticate approvals, and cannot verify candidate freshness. Those obligations bind each role's instructions and the Architect's coordination, and rely on the Developer to refuse out-of-order work. For machine-checked transitions see the [Oh My Pi integration](../oh-my-pi/README.md) and the [reference validator](../../tools/validate.py).
+The Architect role definition is the authoritative workflow loaded by the entry points. Named role model, effort and sandbox settings remain unchanged. Auxiliary Scout research is optional; use the harness’s native nested delegation where available. Instructions and sandbox modes define and limit each role. This integration ships **no runtime state machine**, so it does **not** restrict which workspace paths the Implementer or Test Engineer write, does not authenticate approvals, and cannot verify candidate freshness. Those obligations bind each role's instructions and the Architect's coordination, and rely on the Developer to refuse out-of-order work. For machine-checked transitions see the [Oh My Pi integration](../oh-my-pi/README.md) and the [reference validator](../../tools/validate.py).
 
 ---
 

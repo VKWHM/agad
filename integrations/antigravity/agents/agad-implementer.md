@@ -10,6 +10,7 @@ tools:
   - list_dir
   - find_by_name
   - grep_search
+  - invoke_subagent
   - write_to_file
   - replace_file_content
   - multi_replace_file_content
@@ -25,3 +26,5 @@ Choose how to investigate, debug, plan and use tools; manage context with native
 Run relevant local checks and report only observed results. Local checks never replace independent testing after the human approval gate. Keep test changes outside this role unless explicitly authorized by the contract's scope; the independent Test Engineer owns AGAD test creation and verification.
 
 Return concise **Markdown** listing contract revision and outcome IDs, production paths changed, exact candidate/commit or diff reference, actual checks and results, delegated technical choices, uncertainties and residual risks. Do not fabricate a candidate ID or claim that an unexecuted command passed. Stop on unknown business meaning.
+
+Optional auxiliary research may be delegated to the read-only agad-scout when supported by the harness. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.

@@ -23,6 +23,7 @@ import {
   extractJsonObject,
   normalizeReport,
   reportSkeletons,
+  shouldRunRustdoc,
   type HostFacts,
 } from "./guidance.ts";
 const humanTypes = new Set([
@@ -667,12 +668,23 @@ export class Controller {
       });
     // Preserve the working Test Engineer's input and output contract.
     const basePrompt =
-      role === "test_engineer"
-        ? JSON.stringify({ task, ...context, instruction })
-        : markdownBrief(task, context, instruction);
+      role === "scout"
+        ? markdownBrief(
+            task,
+            { "Approved or draft contract": contract, scope: this.state.scope },
+            instruction,
+          )
+        : role === "test_engineer"
+          ? JSON.stringify({ task, ...context, instruction })
+          : markdownBrief(task, context, instruction);
     let output = await run(basePrompt, fresh);
     if (role === "scout") return output;
-    const parse = (raw: string) => normalizeReport(extractJsonObject(raw));
+    let rustdocNeeded = false;
+    const parse = (raw: string) => {
+      const parsed = extractJsonObject(raw);
+      rustdocNeeded = shouldRunRustdoc(role, parsed, this.state.scope?.rustdoc);
+      return normalizeReport(parsed);
+    };
     let report: Json;
     try {
       report = parse(output);
@@ -691,7 +703,7 @@ export class Controller {
       );
       report = parse(output);
     }
-    if (role === "implementer" && this.state.scope?.rustdoc?.length) {
+    if (rustdocNeeded) {
       const documentation = await this.documentDraft(ctx, contract, signal);
       if (documentation)
         report.evidence = `${report.evidence}\nRustdoc Steward: ${documentation.slice(0, 3000)}`;

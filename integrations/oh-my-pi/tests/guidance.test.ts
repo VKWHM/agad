@@ -4,6 +4,7 @@ import {
   explainRejection,
   extractJsonObject,
   normalizeReport,
+  shouldRunRustdoc,
 } from "../src/guidance.ts";
 
 test("bindEvent fills host-owned fields but never overrides or invents approval content", () => {
@@ -45,4 +46,15 @@ test("buildEvent enforces per-type required fields and drops irrelevant ones", (
   expect(() => buildEvent({ type: "cancel", reason: "r" }, allowed)).toThrow(/Unsupported/);
   expect(buildEvent({ type: "revise", reason: "r", actor: "developer", outcomes: ["R1"] }, allowed)).toEqual({ type: "revise", reason: "r" });
   expect(buildEvent({ type: "request_repair", reason: "r", changes_business_semantics: false, outcomes: ["R1"], evidence: "e" }, allowed)).toMatchObject({ outcomes: ["R1"] });
+});
+
+test("Rustdoc review is conditional and never grants additional authority", () => {
+  const paths = ["src/lib.rs"];
+  expect(shouldRunRustdoc("implementer", {}, paths)).toBe(false);
+  expect(shouldRunRustdoc("implementer", { rustdoc_needed: false }, paths)).toBe(false);
+  expect(shouldRunRustdoc("implementer", { rustdoc_needed: true }, [])).toBe(false);
+  expect(shouldRunRustdoc("business_reviewer", { rustdoc_needed: true }, paths)).toBe(false);
+  expect(shouldRunRustdoc("implementer", { rustdoc_needed: "true" }, paths)).toBe(false);
+  expect(shouldRunRustdoc("implementer", { rustdoc_needed: true }, paths)).toBe(true);
+  expect(normalizeReport({ rustdoc_needed: true, evidence: "e" })).toEqual({ evidence: "e" });
 });

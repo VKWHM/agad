@@ -14,7 +14,7 @@ agy --agent agad-architect --model gemini-4-argon-high
 
 Or use `bash /path/to/agad/integrations/antigravity/scripts/launch.sh architect` **from the target project directory** after installation. `launch.sh` also supports `implementer`, `business-reviewer`, `test-engineer` and `scout` for individual direct sessions. In an existing project, **merge** `integrations/antigravity/AGENTS.md` into its current `AGENTS.md` yourself; the installer does not replace it.
 
-Open `/agents` to inspect available agents. The `agad-architect` main agent can delegate via `invoke_subagent` as appropriate. Do not invoke Test Engineer to write/run tests before the Developer's provisional approval; independent early **scenario planning only** is allowed.
+Open `/agents` to inspect available agents. The `agad-architect` main agent can delegate via `invoke_subagent` as appropriate. Implementer, Test Engineer and Business Reviewer may use optional read-only Scout assistance where native nested invocation is supported; they remain responsible for their own role output. Read-only roles retain the no-shell tool boundary because the adapter has no verified read-only shell mode. Do not invoke Test Engineer to write/run tests before the Developer's provisional approval; independent early **scenario planning only** is allowed.
 
 ## Requested model preferences
 

@@ -220,7 +220,7 @@ async function runSessionWithParent(
     const model = await resolveModel(ctx, provider, role, critical);
     const customTools: CustomTool[] = [];
     let workerHolder: PersistentWorker | undefined;
-    if (role === "decision_partner")
+    if (role === "decision_partner" || role === "documentation_steward")
       customTools.push({
         name: "agad_research",
         label: "Research Scout",

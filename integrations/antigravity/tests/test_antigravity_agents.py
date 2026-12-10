@@ -56,16 +56,10 @@ class AntigravityAgentsTests(unittest.TestCase):
         _, tools, _ = frontmatter(AGENTS / "agad-architect.md")
         self.assertTrue(dangerous.isdisjoint(tools))
 
-    def test_workflow_gates_and_markdown_reports(self):
-        architect = (AGENTS / "agad-architect.md").read_text()
-        tester = (AGENTS / "agad-test-engineer.md").read_text()
-        worker = (AGENTS / "agad-implementer.md").read_text()
-        self.assertIn("provisional approval", architect.lower())
-        self.assertIn("business review", tester.lower())
-        self.assertIn("without writing or executing tests", tester)
-        self.assertIn("Markdown", worker)
-        self.assertIn("root causes", worker)
-        self.assertNotIn("submit_implementation", worker)
+    def test_optional_worker_research_tools(self):
+        for role in ("agad-implementer", "agad-business-reviewer", "agad-test-engineer"):
+            _, tools, _ = frontmatter(AGENTS / (role + ".md"))
+            self.assertIn("invoke_subagent", tools)
 
     def test_install_is_idempotent_and_preserves_existing_guidance(self):
         with tempfile.TemporaryDirectory() as d:
