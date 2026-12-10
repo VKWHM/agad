@@ -16,6 +16,7 @@ import {
   type PendingQuestion,
   type Scope,
 } from "./types.ts";
+import { loadProjectPolicy, bindPolicyScope } from "./policy.ts";
 import { normalizeContract, normalizeScope } from "./contract-normalization.ts";
 import {
   bindEvent,
@@ -43,6 +44,7 @@ export const architectTools = [
   "agad_contract",
   "agad_question",
   "agad_checkpoint",
+  "agad_policy_checkpoint",
   "agad_delegate",
   "agad_event",
   "agad_status",
@@ -102,7 +104,7 @@ export class Controller {
   /** Facts the host already owns, used to bind events instead of trusting model-typed values. */
   facts(): HostFacts {
     const events: Json[] = this.state.record?.events ?? [];
-    const approved = events.findLast((e) => e.type === "approve_contract");
+    const approved = events.findLast((e) => ["approve_contract", "authorize_under_policy"].includes(e.type));
     const candidate = events.findLast((e) => e.type === "submit_implementation");
     const review = events.findLast((e) => e.type === "submit_business_review");
     return {
@@ -143,7 +145,7 @@ export class Controller {
     if (!this.state.record) throw new Error("No approved contract");
     const approved = [...this.state.record.events]
       .reverse()
-      .find((e) => e.type === "approve_contract");
+      .find((e) => ["approve_contract", "authorize_under_policy"].includes(e.type));
     if (!approved) throw new Error("No approved contract");
     return this.state.record.contracts.find(
       (c: Json) => c.revision === approved.revision,
@@ -178,6 +180,7 @@ export class Controller {
       ...structuredClone(question),
       id: crypto.randomUUID(),
       consultation: [],
+      opened_at: Date.now(),
     };
     this.save();
     return this.resume(ctx, signal);
@@ -249,6 +252,7 @@ export class Controller {
           actor: "developer",
           decision: `human:${crypto.randomUUID()}`,
           source: `omp:question:${pending.id}`,
+          ...(pending.opened_at ? { approval_wait_ms: Math.max(0, Date.now() - pending.opened_at) } : {}),
         });
         if (pending.event.type === "approve_contract" && pending.scope)
           this.state.scope = structuredClone(pending.scope);
@@ -293,7 +297,7 @@ export class Controller {
       if (event.candidate !== this.candidate())
         throw new Error("Checkpoint refers to stale candidate");
     }
-    if (event.type === "accept") {
+    if (["accept", "accept_under_policy"].includes(event.type)) {
       if (this.activeDocumentation)
         throw new Error("Documentation work is still running; review its report before acceptance");
       if (
@@ -426,12 +430,22 @@ export class Controller {
       throw new Error(
         "Every required check needs exactly one developer-visible command",
       );
+    const policy = this.state.record?.policy ?? (!this.state.record ? await loadProjectPolicy(ctx.cwd) : undefined);
+    if (policy && normalizedContract.policy_assessment) {
+      try {
+        await bindPolicyScope(ctx.cwd, normalizedContract, normalizedScope);
+      } catch {
+        // Ineligible scopes still support the normal human-approved workflow.
+        delete normalizedContract.policy_assessment;
+      }
+    }
     const record = structuredClone(
       this.state.record ?? {
         schema_version: 2,
         change_id: changeId,
         contracts: [],
         events: [],
+        ...(policy ? { policy } : {}),
       },
     );
     if (record.contracts.some((c: Json) => c.revision === normalizedContract.revision))
@@ -453,7 +467,59 @@ export class Controller {
     });
     this.state.record = record;
     this.save();
+    if (policy && normalizedContract.policy_assessment) {
+      try {
+        await this.applyPolicy(ctx, {
+          type: "authorize_under_policy",
+          revision: normalizedContract.revision,
+          presented_by: "architect",
+          teach_back: normalizedContract.teach_back,
+          evidence: normalizedContract.policy_assessment.evidence,
+        }, normalizedScope);
+        return { status: "authorized_under_policy", phase: this.state.phase };
+      } catch {
+        // Eligibility failure grants nothing; use the ordinary human checkpoint.
+      }
+    }
     return this.checkpoint(ctx, event, signal, normalizedScope);
+  }
+  async requireLivePolicy(ctx: ExtensionContext) {
+    const policy = this.state.record?.policy;
+    const live = await loadProjectPolicy(ctx.cwd);
+    if (!policy || !live || JSON.stringify(live) !== JSON.stringify(policy))
+      throw new Error("No unchanged developer-controlled standing policy; use human checkpoint or revise");
+    return policy;
+  }
+  async checkPolicyAuthority(ctx: ExtensionContext, gate: "contract" | "testing") {
+    const types = gate === "contract"
+      ? ["approve_contract", "authorize_under_policy"]
+      : ["provisionally_approve", "authorize_tests_under_policy"];
+    const event = this.state.record?.events.findLast((e: Json) => types.includes(e.type));
+    if (event?.type.endsWith("_under_policy")) await this.requireLivePolicy(ctx);
+  }
+  async applyPolicy(ctx: ExtensionContext, raw: Json, scope?: Scope) {
+    if (this.state.pending) throw new Error("Resolve the pending human question first");
+    const policy = await this.requireLivePolicy(ctx);
+    const event: Json = {
+      ...bindEvent(raw, this.facts()),
+      actor: "architect",
+      policy_id: policy.id,
+    };
+    const contract = this.state.record!.contracts.find((c: Json) => c.revision === event.revision);
+    if (!contract) throw new Error("Policy event needs current contract");
+    const actualScope = scope ?? this.state.scope;
+    if (!actualScope) throw new Error("Policy requires exact host scope");
+    const rebound = structuredClone(contract);
+    await bindPolicyScope(ctx.cwd, rebound, actualScope);
+    if (JSON.stringify(rebound.policy_assessment) !== JSON.stringify(contract.policy_assessment))
+      throw new Error("Policy assessment does not match actual host scope");
+    await this.freshIfCandidate(ctx, event);
+    await this.commit(event);
+    if (scope) {
+      this.state.scope = structuredClone(scope);
+      this.save();
+    }
+    return { phase: this.state.phase, policy_id: policy.id };
   }
   async plan(
     ctx: ExtensionContext,
@@ -462,6 +528,7 @@ export class Controller {
     signal?: AbortSignal,
   ) {
     if (this.state.pending) throw new Error("A developer question is pending");
+    await this.checkPolicyAuthority(ctx, "contract");
     const contract = this.current();
     const event = {
       type: "plan_tests",
@@ -597,11 +664,14 @@ export class Controller {
         ),
       });
     }
+    if (role === "implementer") await this.checkPolicyAuthority(ctx, "contract");
+    if (role === "test_engineer") await this.checkPolicyAuthority(ctx, "testing");
     const contract = this.current();
     if (role === "business_reviewer" || role === "test_engineer")
       await this.fresh(ctx);
     const checkResults: Json[] = [];
     const runCheck = async (id: string, childSignal?: AbortSignal) => {
+      await this.checkPolicyAuthority(ctx, "testing");
       const argv = this.state.scope!.checks[id];
       if (!argv)
         throw new Error("Unknown check; commands cannot be supplied by agents");
@@ -655,6 +725,7 @@ export class Controller {
           (e: Json) =>
             e.actor === "developer" && e.revision === contract?.revision,
         ) ?? [],
+      policy_authority: this.state.record?.events.filter((e: Json) => e.type.endsWith("_under_policy") && e.revision === contract.revision),
       business_review: this.state.record?.events
         .toReversed()
         .find(

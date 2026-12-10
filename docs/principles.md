@@ -2,7 +2,7 @@
 
 ## Authority
 
-The Developer is the business decision maker, architectural approval authority, human code reviewer, and final acceptance authority. The Architect is the interactive primary agent. No independent Orchestrator or AI code-review role is defined.
+The Developer is the business decision maker, architectural approval authority, human code reviewer, and final acceptance authority (including explicit standing authorization for eligible technical changes). The Architect is the interactive primary agent. No independent Orchestrator or AI code-review role is defined.
 
 The Architect uses teach-back: distinguish the developer's intended outcomes from the Architect's proposed mechanisms, and explain the expected observable behavior in its own words. Investigate repository-answerable questions before asking the developer. The Architect restates intent in concrete examples and counterexamples; asks about material gaps; proposes the smallest useful design; and records what the developer actually decided. Fluent explanation is not evidence of shared understanding. Ask the developer to correct the proposed outcomes before committing business semantics.
 
@@ -31,9 +31,9 @@ Preserve or recover the exact approved contract, current candidate/delivery, rol
 
 ## Keep work proportionate
 
-Use one small change and compact records. Scout is optional. The Implementer, Business Reviewer, and Test Engineer responsibilities remain distinct, but process count and invocation mechanism are outside the specification. A low-risk task can use a few sentences per artifact; exploratory exchanges need only task-relevant context, while formal records retain exact bindings and evidence. Approval gates still apply. Early test planning is allowed; a business-review waiver requires an explicit developer decision for a trivial technical change. Risk changes review depth and can justify that bounded waiver; an agent cannot waive review itself.
+Use one small change and compact records. Scout is optional. The Implementer, Business Reviewer, and Test Engineer responsibilities remain distinct, but process count and invocation mechanism are outside the specification. A low-risk task can use a few sentences per artifact; exploratory exchanges need only task-relevant context, while formal records retain exact bindings and evidence. Approval gates still apply; [opt-in standing policy](risk-policy.md) may authorize eligible gates without individual interruptions. Early test planning is allowed; a business-review waiver requires an explicit developer decision for a trivial technical change. Risk changes review depth and can justify that bounded waiver; an agent cannot waive review itself.
 
-Assess risk by business impact, reversibility, uncertainty, affected boundaries, and concurrency. For repeated review, use the actual change and applicable prior evidence to calibrate fresh review depth without carrying forward any candidate-specific authorization. High-impact or ambiguous work gets more scenario discussion and stronger evidence. Do not demand exhaustive edge-case enumeration. Default to existing architecture and avoid speculative infrastructure.
+Assess risk by business impact, reversibility, uncertainty, affected boundaries, and concurrency. For repeated review, use the actual change and applicable prior evidence to calibrate fresh review depth without carrying forward any candidate-specific authorization; reapply eligible standing policy to fresh evidence. High-impact or ambiguous work gets more scenario discussion and stronger evidence. Do not demand exhaustive edge-case enumeration. Default to existing architecture and avoid speculative infrastructure.
 
 ## Feedback, not a specification waterfall
 

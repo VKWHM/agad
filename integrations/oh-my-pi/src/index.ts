@@ -174,7 +174,7 @@ export default function agad(pi: ExtensionAPI) {
     name: "agad_contract",
     label: "Propose Living Domain Contract",
     description:
-      "Present a complete versioned core contract and exact role scopes/check argv for explicit developer approval. Contract JSON includes teach_back. No execution is authorized until approved.",
+      "Present a complete versioned core contract and exact role scopes/check argv for explicit developer approval. Contract JSON includes teach_back. No execution until human approval or validated standing policy.",
     approval: "read",
     parameters: z.object({
       change_id: z
@@ -183,7 +183,7 @@ export default function agad(pi: ExtensionAPI) {
       contract_json: z
         .string()
         .describe(
-          "Living Domain Contract JSON string: { revision: number, intent: string, rationale: string, vocabulary: Record<string, string>, architecture: string[], risk: 'trivial'|'routine'|'standard'|'critical', change_type: 'business'|'technical', requirements: Array<{ id: string, statement: string, source: string, in_scope: boolean, kind: 'confirmed'|'existing'|'delegated'|'unknown' }>, invariant_ids: string[], required_checks: string[], teach_back: string }",
+          "Living Domain Contract JSON string: { revision: number, intent: string, rationale: string, vocabulary: Record<string, string>, architecture: string[], risk: 'trivial'|'routine'|'standard'|'critical', change_type: 'business'|'technical', requirements: Array<{ id: string, statement: string, source: string, in_scope: boolean, kind: 'confirmed'|'existing'|'delegated'|'unknown' }>, invariant_ids: string[], required_checks: string[], teach_back: string, policy_assessment?: { category: \"documentation\"|\"formatting\"|\"mechanical\"|\"domain\"|\"technical\", evidence: string, protected_impact: boolean, architecture_change: boolean, preserves_behavior: boolean } }",
         ),
       scope_json: z
         .string()
@@ -294,6 +294,33 @@ export default function agad(pi: ExtensionAPI) {
         } catch (error) {
           throw controller.explain(error, input.type);
         }
+      });
+    },
+  });
+  pi.registerTool({
+    name: "agad_policy_checkpoint",
+    label: "Apply standing developer policy",
+    description: "Apply prior developer-controlled policy after a fresh clean independent review, or after complete fresh verification. Never creates policy or human approval. Rejection requires ordinary human checkpoint or repair.",
+    approval: "read",
+    parameters: z.object({
+      type: z.enum(["authorize_tests_under_policy", "accept_under_policy"]),
+      evidence: z.string().describe("Fresh candidate-specific risk/impact evidence and policy justification"),
+      equivalence_evidence: z.string().optional().describe("Required for acceptance: evidence of behavior preservation"),
+      protected_impact: z.literal(false).describe("Actual candidate does not affect protected invariants"),
+      architecture_change: z.literal(false).describe("Actual candidate does not alter architecture"),
+      preserves_behavior: z.boolean().describe("Actual candidate preserves behavior for documentation, formatting and mechanical changes"),
+    }),
+    async execute(_id, args, _signal, _update, ctx) {
+      return exclusive(async () => {
+        const input = args as Json;
+        return result(await controller.applyPolicy(ctx, {
+          type: input.type,
+          evidence: input.evidence,
+          protected_impact: input.protected_impact,
+          architecture_change: input.architecture_change,
+          preserves_behavior: input.preserves_behavior,
+          ...(input.type === "authorize_tests_under_policy" ? { dispositions: {} } : { equivalence_evidence: input.equivalence_evidence }),
+        }));
       });
     },
   });

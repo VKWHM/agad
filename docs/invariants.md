@@ -10,7 +10,7 @@ Audited against **AI Kodlama Modeli**, conversation `6ad06522-a15c-83eb-b52f-127
 4. The abstraction-first request (turn `eb513dce-cf73-429c-896c-b9ca0c06eed4`) separates the core from future harness integrations.
 5. Earlier assistant proposals are context, not automatic developer approval. The complete final AGAD 3.0 response supplies the detailed reference model where consistent with the developer's direction. Older Orchestrator/code-review structures and parallel test execution are superseded. Earlier assistant responses available through thread retrieval are bounded at 20,000 characters; no claim is made about inaccessible response tails.
 
-The current direct answers allow early planning and a developer-approved trivial review waiver, and reject a numeric retry default. See [recorded decisions](decisions.md). They resolve the corresponding optional suggestions in the earlier discussion.
+The current direct answers also authorize the bounded project-specific [risk policy](risk-policy.md), superseding individual approvals only at eligible gates. All protected and domain decision authority, fresh independent validation, and the explicit waiver/gap rules remain. The earlier direct answers allow early planning and a developer-approved trivial review waiver, and reject a numeric retry default. See [recorded decisions](decisions.md). They resolve the corresponding optional suggestions in the earlier discussion.
 
 ## Invariants and evidence
 
@@ -18,7 +18,7 @@ The current direct answers allow early planning and a developer-approved trivial
 | --- | --- | --- | --- |
 | I01 | Developer owns intent, business decisions, architecture approval and final acceptance | roles; G01; agent-approval and human-rejection conformance tests | Identity requires runtime verification |
 | I02 | Architect is the direct interactive primary partner and coordinator; no separate Orchestrator | roles, principles, handoffs; unknown-role rejection tests | Interaction quality is a role obligation |
-| I03 | Human reviews generated code; Business Reviewer is not a code reviewer | roles; G09; code-review-required test | Checker cannot perform the human review |
+| I03 | Human reviews generated code by default; only eligible technical policy acceptance is exempt; Business Reviewer is not a code reviewer | roles; G09; code-review-required test | Checker cannot perform the human review |
 | I04 | Developer ↔ Architect → approved contract → Implementer → business review → Architect ↔ Developer → Test Engineer → human code review/acceptance | workflow; state replay and gate-skipping tests | Trivial waiver is the explicit developer-authorized exception |
 | I05 | Business Reviewer discovers scenarios, distinguishes violations from possibilities and never decides semantics | roles, handoffs; G07; structured-finding and violation-disposition tests | Scenario completeness is judged through dialogue |
 | I06 | No agent invents business meaning; confirmed/existing/delegated/unknown remain distinct | principles; G04–G06; unknown/delegation tests | Classifying a business change requires domain judgment |
@@ -26,10 +26,10 @@ The current direct answers allow early planning and a developer-approved trivial
 | I08 | Architect teaches back observable outcomes separately from recommended implementation; investigates before asking | principles; contract teach-back check/test | Semantic understanding cannot be proved by a reference |
 | I09 | Compact versioned Living Domain Contract carries shared language, invariants, evidence and decision rationale across roles | template; contract fields and revision checks | Runtime must resolve immutable snapshots |
 | I10 | Developer feedback is reconciled through Architect and targeted amendments | principles, workflow, handoffs; revision-invalidates-approval test | Amendment content still needs developer review |
-| I11 | Technical defects can be corrected under unchanged approved semantics without reopening business decisions; fresh review depth follows change impact | G08, G15; repair tests; candidate-bound downstream gates repeat | A repair declaration is not proof of semantic equivalence or review sufficiency |
+| I11 | Technical defects can be corrected under unchanged approved semantics without reopening business decisions; fresh review depth follows change impact | G08, G15; repair tests; candidate-bound downstream gates repeat; eligible policy reapplied anew | A repair declaration is not proof of semantic equivalence or review sufficiency |
 | I12 | Test Engineer derives expectations from approved outcomes and never fixes production or weakens tests | roles; G09, G10, G14; actual check and invariant coverage tests | Filesystem and test-quality enforcement need runtime/human checks |
 | I13 | Failed/blocked verification is reported honestly; missing or failing mandatory checks cannot become PASS | G09; failed/blocked report tests; mandatory-check omission tests | Actual execution evidence must be verified externally |
-| I14 | Provisional approval permits testing, not final acceptance; developer can reject passing code | workflow; separate approval events; human-rejection test | Explicit human statement is required |
+| I14 | Provisional approval permits testing, not final acceptance; developer can reject passing code | workflow; separate approval events; human-rejection test | Explicit human statement or eligible standing policy is required |
 | I15 | Risk-based lightweight work; optional Scout; bounded consequential findings, adaptive execution and task-relevant exploratory context; formal records retain bindings | principles, roles, handoffs | Resource efficiency has not been empirically measured |
 | I16 | Early scenario planning is permitted; test writing/execution still gated | G03, G13; planning allow/reject tests | Future runtime must distinguish planning from execution |
 | I17 | Trivial business-review waiver is explicit, human, candidate-specific and never a blanket shortcut | G01, G13; waiver role/risk/freshness/provisional-approval tests | Triviality is an evidenced developer judgment |

@@ -2,15 +2,15 @@
 
 | ID | Rule | Automated reference check |
 | --- | --- | --- |
-| G01 | Only Developer approves contract, waiver, testing, test gaps and final acceptance | Actor, unique decision and explicit statement source |
+| G01 | Only Developer grants authority; policy-bound contract, test and acceptance events are limited exceptions to individual approval | Actor, unique decision and explicit statement source |
 | G02 | Implementation requires current approved contract and teach-back | State order, revision, rationale, vocabulary, architecture and teach-back reference |
-| G03 | Test writing/execution follows business review or developer trivial waiver, then provisional approval | State order and candidate binding; early scenario-plan event does not authorize tests |
+| G03 | Test writing/execution follows business review or developer trivial waiver, then candidate-specific test authorization | State order and candidate binding; early scenario-plan event does not authorize tests |
 | G04 | In-scope unknown semantics block authorization | Knowledge-state validation; unknowns cannot be test expectations |
 | G05 | Preserve verified existing behavior within approved scope unless directed otherwise | Versioned provenance and outcome mapping; no redundant preservation approval |
 | G06 | Delegated choices need owner, bounds, escalation and rationale | Contract declaration and implementation choice record |
 | G07 | Review must distinguish approved violations from newly discovered possibilities | Structured findings, classification, business impact and evidence; every finding dispositioned |
 | G08 | Revisions and production fixes invalidate downstream approval; repeated review depth is impact-proportionate | Monotonic revision, fresh candidate, repeated review/waiver and provisional approval; review depth is a semantic judgment |
-| G09 | Final acceptance requires actual outcome-linked checks and human code review | Mandatory checks all pass; invariants covered; exact fresh delivery/report; explicit acceptance |
+| G09 | Final acceptance requires actual outcome-linked checks and human code review unless eligible technical standing policy applies | Mandatory checks all pass; invariants covered; exact fresh delivery/report; explicit acceptance or eligible policy with clean review, full coverage and equivalence evidence |
 | G10 | Business Reviewer and Test Engineer cannot alter production semantics | Role policy; filesystem and content enforcement belongs to future runtimes |
 | G11 | Approvals must be attributable, durable and authentic | References/uniqueness checked; identity authentication belongs to future runtimes |
 | G12 | Stalled progress or new uncertainty returns control to Developer; no numeric retry default | Operational policy; no semantic progress detector or retry engine is implemented |
@@ -19,6 +19,7 @@
 | G15 | Technical repairs do not reopen settled business decisions | Architect repair path retains revision, binds defect to approved outcomes and restarts downstream gates |
 | G16 | Test corrections preserve approved semantics and unchanged production | Architect correction path requires new delivery/report; no reuse of stale passing evidence |
 | G17 | Recurring architectural patterns consider existing accepted precedents before new design; divergences have explicit rationale | Optional structured precedent evidence is shape-checked in reference records; evaluating architectural equivalence requires human review |
+| G18 | Developer-approved project policy may authorize eligible gates; protected/critical work and all domain acceptance remain human | Policy snapshot, allowed paths/checks, gate flags, risk, clean review, full coverage and candidate/delivery bindings; semantic assessment is an operational obligation |
 
 `tools/validate.py` replays one independently scoped change. The accepted JSON is fictional and is not evidence of real developer approval. The checker does not execute agents or production commands.
 
@@ -34,6 +35,6 @@ The change event sequence, readable example and conformance tests specify the fo
 
 A compliant future execution environment must enforce role write scopes, human identity, immutable artifact resolution, append-only decision history, stale approval rejection and stopping on stalled progress or new uncertainty. It must ensure a scenario-plan event really contains planning rather than hidden test execution and that a trivial waiver really meets its declared scope.
 
-Automated reference checks cannot decide whether a scenario is valuable, review depth is sufficient for the actual change, a business rule is correct, a repair changes semantics, or two different evidence references describe the same stalled attempt. Exploratory communication is outside the event schema; no informal message can replace a required validated record. Those judgments remain with Developer–Architect dialogue and actual repository evidence. Record validation never substitutes for final human acceptance.
+Automated reference checks cannot decide whether a scenario is valuable, review depth is sufficient for the actual change, a business rule is correct, a repair changes semantics, or two different evidence references describe the same stalled attempt. Exploratory communication is outside the event schema; no informal message can replace a required validated record. Those judgments remain with Developer–Architect dialogue and actual repository evidence. Record validation never supplies human authority or proves standing policy eligibility. See [risk policy](risk-policy.md).
 
 Malformed or unknown events fail closed. Block only affected work; independent change records retain their own authority. Ask needed choices directly, then record the answer. See the [source invariant audit](invariants.md) for which guarantees are mechanically checked and which remain role/runtime obligations.

@@ -11,6 +11,7 @@ export interface Scope {
 }
 export interface PendingQuestion {
   id: string;
+  opened_at?: number;
   question: string;
   options: { label: string; description?: string }[];
   context: string;

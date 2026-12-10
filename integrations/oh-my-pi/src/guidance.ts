@@ -8,6 +8,8 @@ const bindsCurrent = new Set([
   "request_repair",
   "request_test_correction",
   "provisionally_approve",
+  "authorize_tests_under_policy",
+  "accept_under_policy",
   "approve_test_gap",
   "accept",
   "waive_business_review",
@@ -16,6 +18,8 @@ const bindsCandidate = new Set([
   "request_repair",
   "request_test_correction",
   "provisionally_approve",
+  "authorize_tests_under_policy",
+  "accept_under_policy",
   "approve_test_gap",
   "accept",
   "waive_business_review",
@@ -37,13 +41,13 @@ export function bindEvent(event: Json, facts: HostFacts): Json {
   if (bindsCandidate.has(type) && bound.candidate === undefined && facts.candidate !== undefined)
     bound.candidate = facts.candidate;
   if (
-    ["provisionally_approve", "waive_business_review"].includes(type) &&
+    ["provisionally_approve", "authorize_tests_under_policy", "waive_business_review"].includes(type) &&
     bound.presented_by === undefined
   )
     bound.presented_by = "architect";
-  if (type === "provisionally_approve" && bound.dispositions === undefined && facts.findingCount === 0)
+  if (["provisionally_approve", "authorize_tests_under_policy"].includes(type) && bound.dispositions === undefined && facts.findingCount === 0)
     bound.dispositions = {};
-  if (type === "accept" && facts.verification) {
+  if (["accept", "accept_under_policy"].includes(type) && facts.verification) {
     bound.delivery ??= facts.verification.delivery;
     bound.report ??= facts.verification.report;
   }

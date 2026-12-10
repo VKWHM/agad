@@ -6,9 +6,9 @@ An integration of **Architecture-Governed Agentic Development (AGAD)** designed 
 
 ## 1. Philosophy: Human Authority, Explicit Gates, Honest Limits
 
-1. **The Developer owns business meaning, architectural approval, code review and final acceptance.** Only an explicit, attributable Developer statement approves a contract revision, review waiver, provisional testing, test gap or acceptance. Silence, permission prompts, agent messages and passing checks are not approval.
+1. **The Developer owns business meaning, architectural approval, code review and final acceptance.** Only explicit, attributable Developer authority approves these gates; the standing-policy exceptions below replace individual approvals, never authority. Silence, permission prompts, agent messages and passing checks are not approval.
 2. **The Architect develops shared understanding through dialogue** and asks the Developer directly (`AskUserQuestion`) about business and architectural gaps. Unknown meaning stays unknown.
-3. **The gate order is mandatory:** contract approval → implementation → business review or Developer waiver → finding dispositions → provisional approval → tests → code review and acceptance. Early test *planning* is allowed; test writing/execution is not.
+3. **The default gate order is mandatory:** contract approval → implementation → business review or Developer waiver → finding dispositions → provisional approval → tests → code review and acceptance. Early test *planning* is allowed; test writing/execution is not.
 4. **Freshness:** revisions are immutable; any production change invalidates review, provisional approval and test evidence. Technical repairs, test-only corrections and revisions each have a defined path.
 5. **Native tool restrictions where Claude Code offers them:** the Architect coordinates named AGAD roles. Read-only roles may investigate using Bash under native permissions (no file or external state modifications); auxiliary Scout research is optional where nested delegation is supported. Native permission prompts are not governance approvals.
 
@@ -164,10 +164,14 @@ The `implementer` agent builds the approved outcomes:
 The `business-reviewer` explores real-world domain scenarios and checks for edge cases or potential invariant violations. It reports alignment and surfaces business questions to the Architect and Developer. The Developer may instead waive review for one candidate of a trivial technical change. Every finding needs a Developer disposition.
 
 ### Step 5: Provisional Approval & Testing
-After review (or waiver) and the Developer's explicit provisional approval of the exact candidate, the `test-engineer` writes and executes targeted automated tests covering the approved outcomes, reporting genuine command outputs.
+After review (or waiver) and the Developer's explicit provisional approval or eligible standing policy for the exact candidate, the `test-engineer` writes and executes targeted automated tests covering the approved outcomes, reporting genuine command outputs.
 
 ### Step 6: Code Review & Acceptance
 The Developer conducts human code review of the actual diff and test results and may accept or request changes. Any production change after approval makes the candidate stale and repeats review (or an eligible new Developer waiver), provisional approval, mandatory tests and final acceptance. Fresh review depth is proportionate to the actual change; prior evidence is context, not approval.
 
 ### Documentation Steward
 The Architect can run the Documentation Steward as soon as implementation exists, alongside business review and without provisional approval. It may maintain authorized Markdown directly and correct Rustdoc comments only in coordinated source paths before candidate submission. Later Rustdoc corrections return through Implementer and require a fresh candidate. No extra gate.
+
+### Optional risk-based authority
+
+The original human checkpoints remain the default. See [risk-based policy](../../docs/risk-policy.md) for exact eligibility, independent review, candidate freshness, full checks, protected invariants, and empirical evaluation. Only verified developer-approved policy can authorize eligible gates; absent reliable source verification, use the human path. Domain acceptance and critical changes remain explicit. Acceptance never grants merge/deployment authority.

@@ -45,3 +45,7 @@ Developer also requested durable inspection of spawned workers: history, recorde
 ## Deferred scope
 
 Harness concerns remain outside the core. The developer subsequently requested a first modular OMP plugin inside `integrations/oh-my-pi`, with strict role mapping and native option/free-text questions. For its separate Decision Partner, the developer directly chose **Sol Medium, read-only, able to spawn/contact research Scouts**. This auxiliary advisor cannot approve work or change the six-role core model. The adapter implements those technical concerns separately; it is not a core dependency. The private repository has no distribution license selected; licensing is not a dependency of this private abstraction work. Ask the owner directly if publication or distribution is proposed.
+
+## Risk-based authority (10 December 2026)
+
+Developer explicitly approved standing authorization for non-semantic documentation/formatting; verified local mechanical refactoring under standing policy; conditional test authorization for non-critical candidates meeting review requirements; bounded repair/revalidation without repeated human interruption; automatic acceptance for eligible trivial/low-risk work; project-specific protection/automation boundaries; and empirical evaluation. All unselected restrictions remain. Conservative defaults and independently opted-in gates implement these decisions; see [risk policy](risk-policy.md). No agent-approved waiver, gap, business change, protected invariant, architecture change, merge or deployment authority is introduced.

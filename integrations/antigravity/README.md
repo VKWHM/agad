@@ -74,3 +74,7 @@ python3 tools/validate.py examples/accepted.json
 ```
 
 Run an interactive `agy` smoke test on an authenticated, supported host; these static tests do **not** establish effective subagent model selection or governance enforcement.
+
+### Optional risk-based authority
+
+The original human checkpoints remain the default. See [risk-based policy](../../docs/risk-policy.md) for exact eligibility, independent review, candidate freshness, full checks, protected invariants, and empirical evaluation. Only verified developer-approved policy can authorize eligible gates; absent reliable source verification, use the human path. Domain acceptance and critical changes remain explicit. Acceptance never grants merge/deployment authority.

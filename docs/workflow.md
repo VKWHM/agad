@@ -1,18 +1,21 @@
 # Workflow, checkpoints, and iteration
 
-The state machine is normative; storage and representation are not. Each independently scoped change starts in `dialogue`. An unrelated authorized change can continue while this change is blocked.
+The state machine is normative; storage and representation are not. Human checkpoints remain the default; [risk-based standing policy](risk-policy.md) provides only the explicitly eligible alternatives below. Each independently scoped change starts in `dialogue`. An unrelated authorized change can continue while this change is blocked.
 
 | From | Event | Actor | To | Required evidence |
 | --- | --- | --- | --- | --- |
 | dialogue | approve_contract | Developer | authorized | Exact immutable revision; Architect teach-back; approved outcomes and architecture; no relevant unknowns |
+| dialogue | authorize_under_policy | Architect | authorized | Immutable prior developer policy, eligible technical scope, teach-back and assessment |
 | authorized | submit_implementation | Implementer | implemented | Same revision; fresh immutable candidate; outcome mapping; delegated choices and actual verification |
 | implemented | submit_business_review | Business Reviewer | reviewed | Same revision/candidate; independent scenarios before inspecting implementation; classified findings and alignment |
 | implemented | waive_business_review | Developer | reviewed | Exact revision/candidate; Architect presents rationale; trivial technical change with no business or architecture change |
 | reviewed | provisionally_approve | Developer | test_authorized | Architect presented review/waiver; each finding dispositioned; exact revision/candidate |
+| reviewed | authorize_tests_under_policy | Architect | test_authorized | Eligible policy, current candidate, aligned independent review with no findings |
 | authorized, implemented, reviewed, test_authorized | plan_tests | Test Engineer | unchanged | Approved revision and outcome IDs; scenario-plan evidence only; no test code or execution |
 | test_authorized | approve_test_gap | Developer | unchanged | Exact revision/candidate and non-invariant outcomes; reason, impact and revisit trigger |
 | test_authorized | submit_tests | Test Engineer | tested / test_failed / blocked | Exact revision/candidate and delivery/report; outcome coverage and actual required-check results; pass/fail/blocked |
 | tested | accept | Developer | accepted | Passing required checks, authorized gaps, exact tested delivery, human code-review evidence and explicit acceptance |
+| tested | accept_under_policy | Architect | accepted | Eligible technical policy, fresh delivery/report, full coverage and passing checks, clean review and equivalence evidence |
 | implemented, reviewed, test_authorized, tested, test_failed | request_repair | Architect | authorized | Reproducible defect tied to approved outcomes; unchanged contract; no new business meaning |
 | tested, test_failed, test_authorized | request_test_correction | Architect | test_authorized | Invalid test or missing verification tied to approved outcomes; unchanged production candidate and expected behavior; fresh report/delivery required |
 | any nonterminal except blocked | revise | Architect or Developer | dialogue | Intent reconciliation, reason and affected scope; invalidate downstream authorization |
@@ -40,7 +43,7 @@ A waiver applies only to one candidate of a trivial technical change. It records
 
 A production change always creates a fresh candidate and repeats the existing downstream gates. Review depth, not review authority, adapts to the actual change. Business Reviewer derives scenarios independently from the approved contract before inspecting the new candidate. The reviewer may then use a previous reviewed candidate, its report and the diff as supporting evidence, focusing new investigation on changed behavior, affected invariants, cross-boundary effects and regression risk. A substantiated behavior-preserving edit can justify a very short review; a correctness repair, uncertain impact, missing baseline, concurrency, financial or security-sensitive change requires broader examination as needed. Do not assume equivalence from a small diff or repeat unaffected investigation without reason.
 
-Record fresh alignment, applicable findings and the basis for the chosen depth in the existing review evidence for the exact new candidate. Old reports, waivers, finding dispositions, provisional approvals and passing test results cannot authorize the new candidate. Resolve current findings, obtain fresh provisional approval, run every required check under the existing test policy and obtain fresh final acceptance. Prior developer decisions about unchanged semantics remain valid; do not reopen them merely because a candidate changed. Changed business meaning or architectural authority still requires a revised approved contract. No new gate, waiver, event, mandatory review checklist or report field is introduced.
+Record fresh alignment, applicable findings and the basis for the chosen depth in the existing review evidence for the exact new candidate. Old reports, waivers, finding dispositions, provisional approvals and passing test results cannot authorize the new candidate. Resolve current findings, obtain fresh test authorization, run every required check under the existing test policy and obtain fresh acceptance. Eligible standing policy can authorize these gates anew; otherwise use explicit Developer approval. Prior developer decisions about unchanged semantics remain valid; do not reopen them merely because a candidate changed. Changed business meaning or architectural authority still requires a revised approved contract. No new gate, waiver or mandatory review checklist is introduced; eligible policy applications have their own recorded events.
 
 ## Escalation and direct dialogue
 
@@ -52,7 +55,7 @@ Ask material policy questions directly in the active conversation. Record answer
 
 ## Human checkpoints
 
-Contract approval authorizes implementation; provisional approval authorizes test writing/execution; final acceptance follows actual checks and human code review. These remain separate decisions. The developer can reject a passing implementation. Unambiguous conversational approval is valid when attributed and durably referenced; no special approval UI is required.
+Contract approval authorizes implementation; provisional approval authorizes test writing/execution; final acceptance follows actual checks and, by default, human code review. These remain separate recorded gates; eligible standing policy replaces individual human decisions only as defined in [risk policy](risk-policy.md). The developer can reject a passing implementation. Unambiguous conversational approval is valid when attributed and durably referenced; no special approval UI is required.
 
 ## Documentation preservation (advisory, no new gate)
 
