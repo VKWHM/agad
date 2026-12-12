@@ -4,9 +4,18 @@ set -euo pipefail
 # AGAD Claude Code Launcher
 # Launches Claude Code with a specified AGAD agent persona (default: architect)
 
-ROLE="${1:-architect}"
-if [[ $# -ge 1 ]] && [[ "$1" =~ ^(architect|implementer|business-reviewer|test-engineer|scout|decision-partner)$ ]]; then
+ROLE=architect
+case "${1:-}" in
+    architect|implementer|business-reviewer|test-engineer|documentation-steward|scout|decision-partner)
+        ROLE="$1"
+        shift
+        ;;
+esac
+
+# Opt in per session; leave Claude's window and stored settings alone otherwise.
+if [[ "${1:-}" == --lean ]]; then
     shift
+    set -- --autocompact 320000 "$@"
 fi
 
 if ! command -v claude >/dev/null 2>&1; then

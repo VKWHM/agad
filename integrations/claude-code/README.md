@@ -103,8 +103,24 @@ Run the included launcher script:
 ```
 Or add an alias to your `~/.zshrc` or `~/.bashrc`:
 ```sh
-alias claude-agad="claude --agent architect"
+alias claude-agad="/path/to/agad/integrations/claude-code/scripts/launch.sh"
 ```
+
+#### Long sessions and interrupted work
+
+Use the launcher from the target project. It defaults to Architect; an optional role comes first. For long tasks, `--lean` requests a 320,000-token [auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window) for this invocation (Claude Code 2.1.221+). For plugin installs use the qualified agent name with Claude directly:
+
+```sh
+# Project or global installation
+/path/to/agad/integrations/claude-code/scripts/launch.sh --lean
+
+# Plugin installation
+claude --agent agad:architect --autocompact 320000
+```
+
+This is a window for compaction, not a spending limit. It leaves model, reasoning effort, concurrency, tool permissions and required checks unchanged. Omit `--lean` for the native default or pass `--autocompact` **instead** for a different window. If your window is already smaller, keep it. Compaction can add latency or cause re-reads; compare similar tasks by elapsed time, cache reads/writes, output, defects and verified coverage before adopting it routinely.
+
+Regardless of window, continue focused work in place. For an isolated repair after a long interruption, the Architect can brief a fresh worker of the same role with current authority, scope, delta and evidence instead of resuming stale history. Reconcile running jobs first. Workers retrieve the needed parts of existing reports, including skips and errors, rather than rerunning checks to redisplay output. New candidates still need fresh verification. No extra summary agent, project log or approval is required.
 
 ### Method 3: Set as Project Default (`.claude/settings.json`)
 In your project root, configure `.claude/settings.json`:
