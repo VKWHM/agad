@@ -32,3 +32,7 @@ All three include policy ID and evidence; the testing/acceptance events addition
 ## Empirical evaluation
 
 Start with shadow classification and baseline recorded human checkpoint decision counts (a proxy for interruptions, not a count of all questions or declined requests), waiting time where available, repair rounds, failed checks and outcomes. Use `python3 tools/evaluate_approvals.py RECORD.json ...` to summarize validated records. Record escaped defects, reverts and risk misclassification after acceptance using the optional outcome input (documented by `--help`); missing observations are unknown, not zero. Review data periodically, compare similar risk classes and investigate regressions. Tighten or suspend automation when safety or quality deteriorates; expand only after Developer review of evidence. No telemetry transmission or automatic policy changes.
+
+## Behavioral verification
+
+[Behavioral examples](behavioral-testing.md) grant no extra authority. Existing examples may support equivalence evidence. Changing an approved expectation, dropping coverage or weakening a comparison cannot qualify as a mechanical edit. Require concrete examples for protected behavior when defining the contract, using existing native evidence where sufficient. Evaluate consequential failures with targeted negative cases or isolated fault detection when authorized. Automatic acceptance still requires complete coverage without gaps.

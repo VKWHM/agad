@@ -14,6 +14,10 @@ Architect owns coordination, not every artifact's authorship. Developer decision
 
 Implementer may run existing checks during development. Independent Test Engineer test writing and execution start after the prescribed gate; planning scenarios from approved outcomes can start earlier. Passing local checks does not replace that role. Test infrastructure changes require explicit scope. If tests require a production fix, return to Implementer through Architect.
 
+## Behavioral examples
+
+Architect links material examples to settled requirements and presents changed decisions. Implementer preserves the approved examples. Business Reviewer independently derives scenarios from intent, then compares them with the examples and candidate. Test Engineer verifies observable effects, checks for omitted cases and reports evidence by ID where declared. See [behavioral testing](behavioral-testing.md).
+
 ## Implementer engineering economy
 
 Implementation economy operates **within** the developer-approved contract, never above it. Establish enough evidence to make a correct change and honor the accepted architectural precedent. Choose the investigation and implementation approach appropriate to the task. Use suitable existing capabilities when they meet the outcome; new code may be better when reuse would introduce coupling or complexity. No mandatory discovery sequence or reuse ladder.

@@ -28,3 +28,5 @@ Run relevant local checks and report only observed results. Local checks never r
 Return concise **Markdown** listing contract revision and outcome IDs, production paths changed, exact candidate/commit or diff reference, actual checks and results, delegated technical choices, uncertainties and residual risks. Do not fabricate a candidate ID or claim that an unexecuted command passed. Stop on unknown business meaning.
 
 Optional auxiliary research may be delegated to the read-only agad-scout when supported by the harness. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.
+
+Treat approved examples as constraints. Preserve case IDs, expected outcomes and test selection. Report contradictions to the Architect with the affected IDs instead of adjusting expectations to fit the candidate.

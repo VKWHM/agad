@@ -118,6 +118,8 @@ Suppose you want to add cancellation of draft reservations.
 
 The business decision is yours. The agents help discover the question, implement your answer and produce evidence that it works.
 
+**What does a passing test protect?** For repeated cancellation, verify both the successful response and the absence of a second effect. Link those expectations to R3 and keep them stable across refactors. [Behavioral examples](docs/behavioral-testing.md) show how to attach evidence to individual cases using your project's own tests.
+
 [Read the complete worked example →](examples/reservation.md)
 
 ## 5. How do I use AGAD?

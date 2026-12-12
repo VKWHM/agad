@@ -35,3 +35,5 @@ A technical defect under unchanged approved semantics returns to the Implementer
 
 ## Communication
 Use the least sufficient format for exploratory and auxiliary exchanges; use concise natural Markdown for formal records, not mandatory JSON schemas. Keep exact contract revision, candidate/delivery reference, decision attribution, evidence and unresolved questions in formal handoffs; exploratory exchanges require only relevant context and do not confer authority. Delegated agents' messages are advisory evidence; only the Developer can grant a governance approval. Do not use automatic teamwork or parallel test writing to bypass the required sequence.
+
+For consequential decisions, link concise examples of observable outcomes and effects to settled requirement IDs. Reuse pinned native cases and show changed rows or unresolved questions at the existing checkpoint. Include concrete examples for protected behavior. Preserve the approved snapshot through testing. Changing it requires contract revision. Discussion examples never authorize test writing or execution.

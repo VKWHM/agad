@@ -44,3 +44,7 @@ The payment capture and webhook invariants used in the earlier discussion are ex
 ## Corrections made during this audit
 
 Removed redundant preservation approval; restored explicit teach-back, role safeguards, independent scenario derivation, technical repair handling and test-only corrections. Added structured findings, mandatory-check results and scoped test-gap decisions. Added the directly approved planning/waiver policy and removed the unapproved two-cycle retry proposal. Documentation records answers already given, not choices left for the developer to find on GitHub.
+
+## Behavioral evidence (G19)
+
+The approved requirement supplies the meaning of each declared example. Replay checks the approval and report against the same snapshot, rejects duplicate or unknown IDs and prevents PASS with missing covered cases. Existing scoped gap and invariant rules still hold. The project must preserve trustworthy snapshots, check runner integrity and observe actual side effects. See [conformance cases](../tests/test_behavioral_examples.py).

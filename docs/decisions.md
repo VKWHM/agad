@@ -49,3 +49,7 @@ Harness concerns remain outside the core. The developer subsequently requested a
 ## Risk-based authority (10 December 2026)
 
 Developer explicitly approved standing authorization for non-semantic documentation/formatting; verified local mechanical refactoring under standing policy; conditional test authorization for non-critical candidates meeting review requirements; bounded repair/revalidation without repeated human interruption; automatic acceptance for eligible trivial/low-risk work; project-specific protection/automation boundaries; and empirical evaluation. All unselected restrictions remain. Conservative defaults and independently opted-in gates implement these decisions; see [risk policy](risk-policy.md). No agent-approved waiver, gap, business change, protected invariant, architecture change, merge or deployment authority is introduced.
+
+## Behavioral verification (12 December 2026)
+
+Adopt optional, source-linked examples within the current contract and verification gates. Keep project-native tests, independent scenario discovery and risk-proportionate evidence. Preserve version 2 compatibility and existing approval boundaries. [Issue #13](https://github.com/VKWHM/agad/issues/13) describes the rationale and scope.

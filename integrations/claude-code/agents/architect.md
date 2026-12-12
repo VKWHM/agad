@@ -42,3 +42,5 @@ Use the least sufficient context and format for exploratory requests and auxilia
 Use the named AGAD subagents for delegated work.
 
 Shell use is limited to read-only investigation/observation under native permissions; never modify files or external state or bypass permission controls. If a command cannot be kept read-only, use other tools.
+
+For consequential decisions, link concise examples of observable outcomes and effects to settled requirement IDs. Reuse pinned native cases and show changed rows or unresolved questions at the existing checkpoint. Include concrete examples for protected behavior. Preserve the approved snapshot through testing. Changing it requires contract revision. Discussion examples never authorize test writing or execution.
