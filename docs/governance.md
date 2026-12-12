@@ -20,16 +20,23 @@
 | G16 | Test corrections preserve approved semantics and unchanged production | Architect correction path requires new delivery/report; no reuse of stale passing evidence |
 | G17 | Recurring architectural patterns consider existing accepted precedents before new design; divergences have explicit rationale | Optional structured precedent evidence is shape-checked in reference records; evaluating architectural equivalence requires human review |
 | G18 | Developer-approved project policy may authorize eligible gates; protected/critical work and all domain acceptance remain human | Policy snapshot, allowed paths/checks, gate flags, risk, clean review, full coverage and candidate/delivery bindings; semantic assessment is an operational obligation |
+| G19 | Approved examples inherit settled requirement provenance. Preserve expectations through implementation and verification | Check snapshot digests and per-example evidence for covered outcomes, subject to G14. Trusted baselines and actual execution require external verification |
 
-`tools/validate.py` replays one independently scoped change. The accepted JSON is fictional and is not evidence of real developer approval. The checker does not execute agents or production commands.
+`tools/validate.py` replays one independently scoped change. The accepted TOML example is fictional and is not evidence of real developer approval. The checker does not execute agents or production commands.
 
 ## Reference record version 2
 
 Version 2 replaces the initial version 1 example. Older records are rejected explicitly, not silently migrated. The abstract specification remains draft 0.1.0; this is a reference-data format change, not a harness integration.
 
+Use TOML for new reference records. The Python 3.11+ tools read `.toml` with the standard library and continue to read legacy JSON. Both formats replay the same version 2 fields and event order. See [the reservation record](../examples/accepted.toml) for nested tables and arrays. Quote dates and times as strings and use finite numbers. TOML has no null value. Keep legacy records containing explicit nulls in JSON unless omitting those fields preserves their meaning.
+
+Changing files from JSON to TOML requires converting the contents. Preserve field names, types, IDs and array order. Recheck the replay state and example digests before replacing a record. Example digests use the existing normalized encoding, so comments and table formatting do not change them. External artifact pins hash the actual bytes and must be reviewed if a referenced file changes.
+
 Contracts contain intent, rationale, shared vocabulary, architecture boundaries, risk, change type, typed requirements, invariant IDs and required check IDs. Contract approval references Architect teach-back. Reports contain structured business findings and actual per-check results. Test gaps are authorized by a separate developer event before a PASS report cites them. A PASS label cannot override a failing or omitted mandatory check.
 
 The change event sequence, readable example and conformance tests specify the format together. Human transcript sources, artifact references and declared role identities are external evidence: the checker validates their consistency, not their truth. An arbitrary string is not authenticated approval; a future runtime must resolve and verify each source.
+
+Version 2 optionally supports [examples and evidence](behavioral-testing.md#optional-version-2-record-fields). Once declared, examples bind contract authorization and every test report. An evidenced failed example can establish failure even when other checks pass. Removing, weakening or redefining an approved expectation requires a revised decision.
 
 ## What remains operational
 

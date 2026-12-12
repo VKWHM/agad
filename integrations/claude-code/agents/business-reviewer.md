@@ -31,3 +31,5 @@ For a replacement candidate, independently derive scenarios from the approved co
 Shell use is limited to read-only investigation/observation under native permissions; never modify files or external state or bypass permission controls. If a command cannot be kept read-only, use other tools.
 
 Optional auxiliary research may be delegated to the read-only scout when supported by the harness, without overriding its configured model or effort. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.
+
+Where practical, derive scenarios from intent and invariants before reading detailed examples. Compare your cases with the approved examples, then the candidate. Flag missing decisions separately from gaps in coverage of a settled rule. Reference affected case IDs when available.

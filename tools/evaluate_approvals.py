@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from collections import defaultdict
-from validate import validate, POLICY_EVENTS, GovernanceError
+from validate import validate, POLICY_EVENTS, GovernanceError, load_record
 
 
 def summarize(records, outcomes=None):
@@ -61,17 +61,31 @@ def summarize(records, outcomes=None):
     return result
 
 
+def toml_summary(groups):
+    """Risk names and metric keys are fixed by validation. Counts are integers."""
+    tables = []
+    for risk, metrics in groups.items():
+        # TOML has no null. Missing observations must remain distinguishable from zero.
+        rows = [f'{name} = {count}' for name, count in metrics.items() if count is not None]
+        tables.append('\n'.join([f'[{risk}]', *rows]))
+    return '\n\n'.join(tables)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('records', nargs='+', type=Path)
-    parser.add_argument('--outcomes', type=Path, help='JSON object keyed by accepted change_id; value has nonnegative integer escaped_defects, reverts, risk_misclassifications (observed over a consistent follow-up period)')
+    parser.add_argument('--format', choices=('toml', 'json'),
+                        help='Summary format (TOML for TOML records, JSON for legacy or mixed inputs)')
+    parser.add_argument('--outcomes', type=Path, help='TOML table or legacy JSON object keyed by accepted change_id; value has nonnegative integer escaped_defects, reverts, risk_misclassifications (observed over a consistent follow-up period)')
     args = parser.parse_args()
     try:
-        records = [json.loads(p.read_text()) for p in args.records]
-        outcomes = json.loads(args.outcomes.read_text()) if args.outcomes else None
+        records = [load_record(p) for p in args.records]
+        outcomes = load_record(args.outcomes) if args.outcomes else None
         if outcomes is not None and not isinstance(outcomes, dict):
             raise GovernanceError('Outcomes must be an object')
-        print(json.dumps(summarize(records, outcomes), indent=2))
+        groups = summarize(records, outcomes)
+        output = args.format or ('toml' if all(p.suffix.lower() == '.toml' for p in args.records) else 'json')
+        print(toml_summary(groups) if output == 'toml' else json.dumps(groups, indent=2))
     except (GovernanceError, ValueError, OSError) as e:
         parser.exit(1, f'Invalid evaluation input: {e}\n')
 

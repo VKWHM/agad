@@ -1,0 +1,112 @@
+# Fictional decisions and evidence for version 2 replay.
+schema_version = 2
+change_id = "payment-retry"
+
+[[contracts]]
+revision = 1
+intent = "Avoid duplicate charges on serial retries"
+rationale = "A response can be lost after a successful charge. Concurrent requests and unresolved provider outcomes are outside this illustration."
+risk = "critical"
+change_type = "business"
+vocabulary = { retry = "Identical request after a recorded success" }
+architecture = ["Use the existing payment boundary"]
+invariant_ids = ["P1"]
+required_checks = ["retry-behavior"]
+
+[[contracts.requirements]]
+id = "P1"
+statement = "Identical serial retries after success return the original payment without another charge."
+source = "developer:D1"
+kind = "confirmed"
+in_scope = true
+
+[[contracts.requirements.examples]]
+id = "PAY-01"
+given = "New key for this merchant"
+when = { requests = 1 }
+expect = { responses = 1, distinct_payments = 1, charges = 1 }
+
+[[contracts.requirements.examples]]
+# A retry must preserve the payment and avoid a second charge.
+id = "PAY-02"
+given = "New key for this merchant"
+when = { requests = 2 }
+expect = { responses = 2, distinct_payments = 1, charges = 1 }
+
+[[events]]
+type = "approve_contract"
+actor = "developer"
+revision = 1
+decision = "D1"
+source = "fictional-dialogue:1"
+presented_by = "architect"
+teach_back = "One initial charge. Identical retries after a recorded success return the same payment."
+example_digest = "sha256:4f8ce24fb9439ea2ce07ec07cb64b7474cf167f2a98a73e1aef6ec71092bfea0"
+
+[[events]]
+type = "submit_implementation"
+actor = "implementer"
+revision = 1
+candidate = "production-B"
+outcomes = ["P1"]
+evidence = "implementation-report:B"
+
+[[events]]
+type = "submit_business_review"
+actor = "business_reviewer"
+revision = 1
+candidate = "production-B"
+findings = []
+evidence = "business-review:B"
+alignment = "aligned"
+review_order = "scenarios_then_implementation"
+scenario_basis = "contract:payment-retry:revision-1"
+
+[[events]]
+type = "provisionally_approve"
+actor = "developer"
+revision = 1
+candidate = "production-B"
+decision = "D2"
+source = "fictional-dialogue:2"
+presented_by = "architect"
+dispositions = {}
+
+[[events]]
+type = "submit_tests"
+actor = "test_engineer"
+revision = 1
+candidate = "production-B"
+delivery = "delivery-B"
+report = "test-report:B"
+status = "pass"
+covered = ["P1"]
+evidence = "test-execution:B"
+example_digest = "sha256:4f8ce24fb9439ea2ce07ec07cb64b7474cf167f2a98a73e1aef6ec71092bfea0"
+
+[[events.checks]]
+id = "retry-behavior"
+status = "pass"
+evidence = "fictional-run:B"
+
+[[events.example_results]]
+id = "PAY-01"
+status = "pass"
+evidence = "fictional-run:B:PAY-01"
+
+[[events.example_results]]
+# A retry must preserve the payment and avoid a second charge.
+id = "PAY-02"
+status = "pass"
+evidence = "fictional-run:B:PAY-02"
+
+[[events]]
+type = "accept"
+actor = "developer"
+revision = 1
+candidate = "production-B"
+delivery = "delivery-B"
+report = "test-report:B"
+decision = "D3"
+source = "fictional-dialogue:3"
+code_review = "review-of-delivery:B"

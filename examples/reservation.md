@@ -12,10 +12,20 @@ Business Reviewer finds F1: cancelling an already-cancelled reservation has unsp
 
 After explicit approval of revision 2, Implementer submits production-B. Business Reviewer reports alignment, with a non-blocking question about future notifications. Developer excludes notifications with a revisit trigger and provisionally approves production-B for testing.
 
+The Architect can present revision 2 as three rows. Only the last row introduced a new decision.
+
+| Case | Requirement | Initial state | Action | Expected observation |
+| --- | --- | --- | --- | --- |
+| CANCEL-01 | R1 | Draft | Cancel | State becomes cancelled |
+| CANCEL-02 | R2 | Sent | Cancel | Existing rejection |
+| CANCEL-03 | R3 | Cancelled | Cancel again | Success with no additional effect |
+
+[Optional structured evidence](../docs/behavioral-testing.md) can bind similar rows to a test report. The reservation TOML record demonstrates the lighter version 2 format.
+
 Test Engineer derives draft, sent, and repeated-cancellation outcomes from the approved contract, executes checks, and reports exact production-B plus test artifacts as delivery-B. Developer reviews the diff and evidence, then explicitly accepts delivery-B.
 
 If a test exposes a defect in production-B, Architect requests a technical repair without another business decision, and Implementer creates production-C under revision 2. Business Reviewer independently derives scenarios from revision 2, compares the change with B and prior review evidence, and concentrates on impacted cancellation behavior and regression risk. A small correction to a diagnostic-only message can justify a short review if business effects are unchanged; a change to the idempotency guard needs deeper review of retries and effects. A later behavior-preserving private-helper rename likewise permits a concise fresh review that substantiates unchanged behavior. Either way, the Reviewer submits fresh evidence for C, Developer disposes of current findings and provisionally approves C, and Test Engineer reruns mandatory checks before Developer reviews and explicitly accepts the new delivery. B's approval or passing evidence never authorizes C. If the expected outcome itself is unknown, return to Developer–Architect dialogue and version the contract.
 
 Early test scenario planning is allowed from the approved contract. This change introduces business behavior, so it cannot use the trivial technical review waiver. If repeated repair attempts stop making progress, Architect asks the Developer directly how to proceed; no fixed retry count applies.
 
-The accompanying JSON keeps only the successful revision-2 cycle for a small executable illustration; its decision references and identities are fictional.
+The accompanying TOML record keeps only the successful revision-2 cycle for a small executable illustration; its decision references and identities are fictional.

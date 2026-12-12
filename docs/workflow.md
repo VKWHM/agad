@@ -39,6 +39,8 @@ Developer authorized early scenario planning and a developer-approved review wai
 
 A waiver applies only to one candidate of a trivial technical change. It records the developer's explicit decision, source and rationale as presented by Architect. Routine features receive lightweight review; new business functionality receives standard review; domain changes and financial/security-critical behavior receive deeper review and explicit resolution of material questions. No universal waiver or agent-selected shortcut exists.
 
+During dialogue, capture consequential decisions as [behavioral examples](behavioral-testing.md). Reuse the contract checkpoint. New expected meaning or a change to the approved example set requires revision. Additional tests derived from settled rules stay within the existing test authorization and scope. Carry the applicable example IDs into fresh verification after repairs.
+
 ### Impact-proportionate repeated review
 
 A production change always creates a fresh candidate and repeats the existing downstream gates. Review depth, not review authority, adapts to the actual change. Business Reviewer derives scenarios independently from the approved contract before inspecting the new candidate. The reviewer may then use a previous reviewed candidate, its report and the diff as supporting evidence, focusing new investigation on changed behavior, affected invariants, cross-boundary effects and regression risk. A substantiated behavior-preserving edit can justify a very short review; a correctness repair, uncertain impact, missing baseline, concurrency, financial or security-sensitive change requires broader examination as needed. Do not assume equivalence from a small diff or repeat unaffected investigation without reason.

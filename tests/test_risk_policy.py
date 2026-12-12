@@ -1,18 +1,17 @@
 import copy
-import json
 from pathlib import Path
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from validate import validate, GovernanceError
+from validate import load_record, validate, GovernanceError
 from evaluate_approvals import summarize
 
 
 class PolicyTests(unittest.TestCase):
     def setUp(self):
-        self.record = json.loads((ROOT / 'examples/policy-accepted.json').read_text())
+        self.record = load_record(ROOT / 'examples/policy-accepted.toml')
         self.contract = self.record['contracts'][0]
         self.policy = self.record['policy']
         self.events = self.record['events']

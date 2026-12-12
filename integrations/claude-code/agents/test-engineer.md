@@ -30,3 +30,5 @@ Exact revision, production candidate and test/delivery reference; status (pass, 
 Choose test design, debugging and context management within the approved test scope and required checks; no approval is needed for routine execution choices.
 
 Optional auxiliary research may be delegated to the read-only scout when supported by the harness, without overriding its configured model or effort. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.
+
+Map approved examples to existing native tests first. Verify observable effects independently, including forbidden effects. Check fixture defaults, comparisons and executed case IDs against the approved snapshot. Within authorized scope use properties, replay or isolated fault checks where risk warrants. Report each declared case ID, result and evidence or a scoped gap. Never silently refresh expectations. Preserve confirmed regressions when practical.

@@ -23,6 +23,11 @@ For unknowns: question, impact, owner and blocked work.
 
 Given / When / Then, including material negative outcomes. Link each to requirement IDs. Include test obligations and any justified gaps.
 
+For [behavioral examples](../docs/behavioral-testing.md), reuse a pinned native artifact or record the material cases below. Show changed rows during review. Keep unresolved questions separate.
+
+| Case ID | Requirement ID | Given | When | Expected result and effects |
+| --- | --- | --- | --- | --- |
+
 ## Decisions and iteration
 
 Decision ID, developer statement/source, rationale, affected IDs, revisit trigger. Escalation owner; stop when progress stalls or uncertainty appears. Ask unresolved material choices in the active conversation before proceeding; record the answer here afterward.

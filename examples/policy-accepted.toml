@@ -1,0 +1,116 @@
+# Fictional decisions and evidence for version 2 replay.
+schema_version = 2
+change_id = "format-readme"
+
+[policy]
+id = "fictional-policy-v1"
+project = "/example/project"
+decision = "fictional-policy-decision"
+source = "fictional-developer-dialogue:policy"
+protected_invariants = ["Payment settlement, credentials, tenant isolation and architecture"]
+protected_paths = ["src/payment", "src/auth", "AGENTS.md"]
+
+[policy.rules.documentation]
+paths = ["README.md"]
+checks = { docs = ["npm", "run", "check-docs"] }
+contract = true
+testing = true
+acceptance = true
+
+[[contracts]]
+revision = 1
+intent = "Correct non-normative README prose without changing its meaning"
+rationale = "Existing documentation wording only"
+risk = "trivial"
+change_type = "technical"
+vocabulary = { README = "Non-normative project introduction" }
+architecture = ["No change to architecture or runtime behavior"]
+invariant_ids = []
+required_checks = ["docs"]
+
+[[contracts.requirements]]
+id = "R1"
+statement = "Preserve documented meaning and links"
+kind = "existing"
+source = "repo:base:README.md"
+in_scope = true
+
+[contracts.policy_assessment]
+category = "documentation"
+paths = ["README.md"]
+checks = { docs = ["npm", "run", "check-docs"] }
+evidence = "fictional:base-readme-scope"
+protected_impact = false
+architecture_change = false
+preserves_behavior = true
+
+[[events]]
+type = "authorize_under_policy"
+actor = "architect"
+revision = 1
+policy_id = "fictional-policy-v1"
+presented_by = "architect"
+teach_back = "Correct prose, preserve meaning and links."
+evidence = "fictional:scope-review"
+
+[[events]]
+type = "submit_implementation"
+actor = "implementer"
+revision = 1
+candidate = "prod-A"
+outcomes = ["R1"]
+evidence = "fictional:readme-diff"
+
+[[events]]
+type = "submit_business_review"
+actor = "business_reviewer"
+revision = 1
+candidate = "prod-A"
+alignment = "aligned"
+review_order = "scenarios_then_implementation"
+scenario_basis = "contract:R1"
+findings = []
+evidence = "fictional:independent-meaning-review"
+
+[[events]]
+type = "authorize_tests_under_policy"
+actor = "architect"
+revision = 1
+candidate = "prod-A"
+policy_id = "fictional-policy-v1"
+presented_by = "architect"
+dispositions = {}
+evidence = "fictional:candidate-impact"
+protected_impact = false
+architecture_change = false
+preserves_behavior = true
+
+[[events]]
+type = "submit_tests"
+actor = "test_engineer"
+revision = 1
+candidate = "prod-A"
+delivery = "delivery-A"
+report = "report-A"
+status = "pass"
+covered = ["R1"]
+evidence = "fictional:verification"
+
+[[events.checks]]
+id = "docs"
+status = "pass"
+evidence = "fictional:check-output"
+
+[[events]]
+type = "accept_under_policy"
+actor = "architect"
+revision = 1
+candidate = "prod-A"
+delivery = "delivery-A"
+report = "report-A"
+policy_id = "fictional-policy-v1"
+evidence = "fictional:fresh-assessment"
+equivalence_evidence = "fictional:readme-meaning-and-link-comparison"
+protected_impact = false
+architecture_change = false
+preserves_behavior = true

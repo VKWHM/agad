@@ -28,3 +28,5 @@ Choose how to investigate, debug, plan and use tools; manage context with native
 Contract revision and in-scope outcome IDs, with a mapping to what satisfies each; production paths changed; an immutable candidate reference (commit or diff identifier, never invented); actual checks run and their real results; delegated choices and rationale; deviations, uncertainties and remaining risks. Never claim a check you did not run. A new candidate after any later production change needs a fresh report.
 
 Optional auxiliary research may be delegated to the read-only scout when supported by the harness, without overriding its configured model or effort. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.
+
+Treat approved examples as constraints. Preserve case IDs, expected outcomes and test selection. Report contradictions to the Architect with the affected IDs instead of adjusting expectations to fit the candidate.

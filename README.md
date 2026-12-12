@@ -118,6 +118,8 @@ Suppose you want to add cancellation of draft reservations.
 
 The business decision is yours. The agents help discover the question, implement your answer and produce evidence that it works.
 
+**What does a passing test protect?** For repeated cancellation, verify both the successful response and the absence of a second effect. Link those expectations to R3 and keep them stable across refactors. [Behavioral examples](docs/behavioral-testing.md) show how to attach evidence to individual cases using your project's own tests.
+
 [Read the complete worked example →](examples/reservation.md)
 
 ## 5. How do I use AGAD?
@@ -159,10 +161,12 @@ AGAD defines governance obligations; it does not universally enforce them. Instr
 
 The reference validator checks record structure, declared authority, ordering and evidence freshness. It cannot authenticate the developer, inspect the production diff or prove business correctness.
 
-Run the reference example with Python 3.10+ (standard library only):
+AGAD uses TOML for human-authored reference records. Existing version 2 JSON records still work. The [payment retry example](examples/payment-retry.toml) shows how the same record can supply test cases and link them to their evidence.
+
+Run the reference example with Python 3.11+ (standard library only):
 
 ```sh
-python3 tools/validate.py examples/accepted.json
+python3 tools/validate.py examples/accepted.toml
 python3 -m unittest discover -s tests -v
 ```
 
@@ -192,7 +196,7 @@ You do not need to have a complete solution to start a discussion. Questions, co
 
 - [Governance rules](docs/governance.md) and [source invariant audit](docs/invariants.md)
 - [Domain-driven design grounding](docs/ddd-grounding.md) and [recorded decisions](docs/decisions.md)
-- [Machine-readable worked example](examples/accepted.json)
+- [Machine-readable worked example](examples/accepted.toml)
 
 The core specifies responsibilities, workflow, contracts, escalation and governance. Tool-specific prompts, APIs, models and delegation mechanics belong in the integration directories.
 

@@ -21,7 +21,7 @@ Classify actual impact, not file extension, diff size or agent confidence. Prote
 
 ## Reference records
 
-Optional top-level `policy` is the developer-approved immutable snapshot (see [fictional example](../examples/policy-accepted.json)). Contract `policy_assessment` records category (documentation, formatting, mechanical, domain, technical; domain/technical allow testing only), evidence, actual paths/checks, `protected_impact: false`, `architecture_change: false`, and `preserves_behavior: true` for eligible behavior-preserving categories. The Architect records separate events:
+Optional top-level `policy` is the developer-approved immutable snapshot (see [fictional example](../examples/policy-accepted.toml)). Contract `policy_assessment` records category (documentation, formatting, mechanical, domain, technical; domain/technical allow testing only), evidence, actual paths/checks, `protected_impact: false`, `architecture_change: false`, and `preserves_behavior: true` for eligible behavior-preserving categories. The Architect records separate events:
 
 - `authorize_under_policy`: same contract binding and teach-back as `approve_contract`.
 - `authorize_tests_under_policy`: exact revision/candidate, empty dispositions after fresh clean independent review.
@@ -31,4 +31,19 @@ All three include policy ID and evidence; the testing/acceptance events addition
 
 ## Empirical evaluation
 
-Start with shadow classification and baseline recorded human checkpoint decision counts (a proxy for interruptions, not a count of all questions or declined requests), waiting time where available, repair rounds, failed checks and outcomes. Use `python3 tools/evaluate_approvals.py RECORD.json ...` to summarize validated records. Record escaped defects, reverts and risk misclassification after acceptance using the optional outcome input (documented by `--help`); missing observations are unknown, not zero. Review data periodically, compare similar risk classes and investigate regressions. Tighten or suspend automation when safety or quality deteriorates; expand only after Developer review of evidence. No telemetry transmission or automatic policy changes.
+Start with shadow classification and baseline recorded human checkpoint decision counts (a proxy for interruptions, not a count of all questions or declined requests), waiting time where available, repair rounds, failed checks and outcomes. Use `python3 tools/evaluate_approvals.py RECORD.toml ...` to summarize validated records. Record escaped defects, reverts and risk misclassification after acceptance using the optional outcome input (documented by `--help`); missing observations are unknown, not zero. Review data periodically, compare similar risk classes and investigate regressions. Tighten or suspend automation when safety or quality deteriorates; expand only after Developer review of evidence. No telemetry transmission or automatic policy changes.
+
+Use one table per observed change in an optional `outcomes.toml` file. For a fictional observation of the payment example, the input could be
+
+```toml
+[payment-retry]
+escaped_defects = 0
+reverts = 0
+risk_misclassifications = 0
+```
+
+Run `python3 tools/evaluate_approvals.py examples/payment-retry.toml --outcomes outcomes.toml`. TOML records produce a TOML summary by risk, with unmeasured values omitted. Observed zeros remain explicit. Legacy JSON or mixed record inputs default to JSON with nulls for unmeasured values. Use `--format toml` or `--format json` to choose explicitly. Outcome files can use either format independently.
+
+## Behavioral verification
+
+[Behavioral examples](behavioral-testing.md) grant no extra authority. Existing examples may support equivalence evidence. Changing an approved expectation, dropping coverage or weakening a comparison cannot qualify as a mechanical edit. Require concrete examples for protected behavior when defining the contract, using existing native evidence where sufficient. Evaluate consequential failures with targeted negative cases or isolated fault detection when authorized. Automatic acceptance still requires complete coverage without gaps.

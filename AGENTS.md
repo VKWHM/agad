@@ -4,6 +4,6 @@ Maintain a harness-independent core. Keep provider model IDs, harness APIs and e
 
 Preserve the explicit workflow and human authority. Business Reviewer is not a code reviewer. Unknown business meaning must remain unknown until resolved or explicitly excluded by the developer.
 
-When changing governance, update the specification, reference checker, worked example and meaningful conformance tests together. Run `python3 -m unittest discover -s tests -v` and `python3 tools/validate.py examples/accepted.json`.
+When changing governance, update the specification, reference checker, worked example and meaningful conformance tests together. Run `python3 -m unittest discover -s tests -v` and `python3 tools/validate.py examples/accepted.toml`.
 
 Do not claim this repository enforces agent tool permissions or authenticates approvals. It defines those obligations and validates record consistency only.

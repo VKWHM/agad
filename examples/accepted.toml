@@ -1,0 +1,117 @@
+# Fictional decisions and evidence for version 2 replay.
+schema_version = 2
+change_id = "reservation-cancel"
+
+[[contracts]]
+revision = 2
+intent = "Cancel draft reservations safely"
+rationale = "Developer requested draft cancellation and idempotent repeat behavior; retain sent-reservation behavior."
+risk = "standard"
+change_type = "business"
+vocabulary = { draft = "Reservation not yet sent", cancelled = "Reservation cancelled by an explicit request" }
+architecture = ["Keep cancellation within existing reservation lifecycle boundary"]
+invariant_ids = ["R1", "R3"]
+required_checks = ["reservation-behavior"]
+
+[[contracts.requirements]]
+id = "R1"
+statement = "Cancel draft reservation"
+kind = "confirmed"
+source = "developer:D1"
+in_scope = true
+
+[[contracts.requirements]]
+id = "R2"
+statement = "Preserve sent-reservation rejection"
+kind = "existing"
+source = "repo:snapshot-0:cancel"
+in_scope = true
+
+[[contracts.requirements]]
+id = "R3"
+statement = "Repeated cancellation succeeds idempotently"
+kind = "confirmed"
+source = "developer:D1"
+in_scope = true
+
+[contracts.architecture_precedent]
+status = "followed"
+source = "repo:snapshot-0:reservation-lifecycle"
+rationale = "Use the established lifecycle instead of introducing a second cancellation mechanism"
+
+[[events]]
+type = "approve_contract"
+actor = "developer"
+revision = 2
+decision = "D1"
+source = "fictional-dialogue:1"
+presented_by = "architect"
+teach_back = "Draft cancellation changes state to cancelled; repeats succeed without another effect. Sent reservations retain the current rejection."
+
+[[events]]
+type = "submit_implementation"
+actor = "implementer"
+revision = 2
+candidate = "production-B"
+outcomes = ["R1", "R2", "R3"]
+evidence = "implementation-report:B"
+
+[[events]]
+type = "submit_business_review"
+actor = "business_reviewer"
+revision = 2
+candidate = "production-B"
+evidence = "business-review:B"
+alignment = "aligned"
+review_order = "scenarios_then_implementation"
+scenario_basis = "contract:reservation-cancel:revision-2"
+
+[[events.findings]]
+id = "F1"
+classification = "new_scenario"
+scenario = "Should cancelling a draft send a notification?"
+requirements = []
+evidence = "business-review:B:notifications"
+impact = "Potential extra side effect outside agreed cancellation behavior"
+question = "Should notifications be included in this change?"
+
+[[events]]
+type = "provisionally_approve"
+actor = "developer"
+revision = 2
+candidate = "production-B"
+decision = "D2"
+source = "fictional-dialogue:2"
+presented_by = "architect"
+
+[events.dispositions.F1]
+action = "excluded"
+reason = "Notifications outside this change"
+revisit = "Notification feature requested"
+
+[[events]]
+type = "submit_tests"
+actor = "test_engineer"
+revision = 2
+candidate = "production-B"
+delivery = "delivery-B"
+report = "test-report:B"
+status = "pass"
+covered = ["R1", "R2", "R3"]
+evidence = "test-execution:B"
+
+[[events.checks]]
+id = "reservation-behavior"
+status = "pass"
+evidence = "test-execution:B:reservation-behavior"
+
+[[events]]
+type = "accept"
+actor = "developer"
+revision = 2
+candidate = "production-B"
+delivery = "delivery-B"
+report = "test-report:B"
+decision = "D3"
+source = "fictional-dialogue:3"
+code_review = "review-of-delivery:B"

@@ -14,3 +14,5 @@ Use this for governed work and authoritative artifact handoffs. Exploratory requ
 - Progress evidence / escalation owner (stop when progress stalls or uncertainty appears):
 
 Return: outcome mapping, immutable artifact IDs, actual work/checks, deviations, unresolved decisions and remaining risks. State unavailable evidence plainly.
+
+Where applicable, reference the approved example snapshot and affected IDs. Return per-case evidence or a link to it, missing cases, changed expectations and residual risk. For independent review, supply intent and invariants first when practical.

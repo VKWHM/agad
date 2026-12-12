@@ -1,11 +1,29 @@
 """Replay abstract AGAD records. Does not run agents or authenticate humans."""
+import hashlib
 import json
+import re
 import sys
+import tomllib
 from pathlib import Path
 
 
 class GovernanceError(ValueError):
     pass
+
+
+def load_record(path):
+    """Read TOML or legacy JSON without changing the version 2 data model."""
+    with path.open('rb') as stream:
+        if path.suffix.lower() != '.toml':
+            return json.load(stream)
+        record = tomllib.load(stream)
+    # Version 2 hashes JSON-compatible data. Reject native TOML dates and
+    # non-finite floats before they can enter a snapshot or a report.
+    try:
+        json.dumps(record, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        raise GovernanceError('Quote dates and times and use finite numbers in TOML records') from exc
+    return record
 
 
 def require(condition, message):
@@ -93,6 +111,71 @@ def policy_authority(policy, contract, event, gate):
     return category
 
 
+def example_manifest(contract):
+    """Index scenarios by ID and bind their meaning to the owning requirement."""
+    manifest = {}
+    for item in contract['requirements']:
+        if 'examples' not in item:
+            continue
+        examples = item['examples']
+        require(isinstance(examples, list) and examples, 'Expected nonempty examples list')
+        require(item['in_scope'] and item['kind'] in ('confirmed', 'existing'),
+                'Examples need a confirmed or existing in-scope requirement')
+        for case in examples:
+            require(fields(case, ('id',)), 'Example needs an ID')
+            key = case['id']
+            require(key not in manifest, f'Duplicate example ID: {key}')
+            if 'ref' in case:
+                require(set(case) == {'id', 'ref', 'digest'} and fields(case, ('ref', 'digest'))
+                        and re.fullmatch(r'sha256:[0-9a-f]{64}', case['digest']),
+                        f'Example {key} needs a pinned reference without inline expectations')
+            else:
+                require(set(case) <= {'id', 'given', 'when', 'expect'}
+                        and {'when', 'expect'} <= set(case), f'Invalid example fields: {key}')
+                for field in set(case) - {'id'}:
+                    value = case[field]
+                    require(text(value) or (isinstance(value, dict) and value and all(text(k) for k in value)),
+                            f'Example {key} needs text or a nonempty object for {field}')
+            manifest[key] = {
+                'requirement': item['id'], 'source': item['source'], 'kind': item['kind'],
+                'statement': item['statement'], 'example': case,
+            }
+    return manifest
+
+
+def example_digest(manifest):
+    payload = json.dumps(manifest, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return 'sha256:' + hashlib.sha256(payload.encode()).hexdigest()
+
+
+def verify_examples(manifest, event):
+    if not manifest:
+        require('example_digest' not in event and 'example_results' not in event,
+                'Example evidence without approved examples')
+        return
+    require(event.get('example_digest') == example_digest(manifest), 'Missing or stale example digest')
+    if event['type'] != 'submit_tests':
+        require('example_results' not in event, 'Contract approval cannot submit test results')
+        return
+    results = event.get('example_results')
+    require(isinstance(results, list), 'Test report needs example results')
+    seen = set()
+    for result in results:
+        require(fields(result, ('id', 'evidence')) and set(result) == {'id', 'status', 'evidence'}
+                and result.get('status') in ('pass', 'fail', 'blocked'), 'Invalid example result')
+        key = result['id']
+        require(key in manifest and key not in seen, f'Unknown or duplicate example result: {key}')
+        seen.add(key)
+        if event['status'] == 'pass':
+            require(result['status'] == 'pass', f'Nonpassing example: {key}')
+    if event['status'] == 'pass':
+        # Omitted outcomes must still pass the existing scoped gap checks.
+        covered = set(event['covered'])
+        required = {key for key, case in manifest.items() if case['requirement'] in covered}
+        missing = required - seen
+        require(not missing, f'Missing example results: {sorted(missing)}')
+
+
 def validate(record):
     require(isinstance(record, dict), 'Record must be an object')
     require(type(record.get('schema_version')) is int and record['schema_version'] == 2, 'Unsupported schema version; expected 2')
@@ -102,7 +185,7 @@ def validate(record):
         validate_policy(policy)
     contracts = record.get('contracts')
     require(isinstance(contracts, list) and contracts, 'Contracts must be a nonempty list')
-    versions = {}
+    versions, manifests = {}, {}
     for contract in contracts:
         require(isinstance(contract, dict), 'Contract must be an object')
         revision = contract.get('revision')
@@ -133,6 +216,7 @@ def validate(record):
             require(item.get('kind') in ('confirmed', 'existing', 'delegated', 'unknown'), 'Invalid knowledge state')
         require(strings(contract.get('invariant_ids')) and set(contract['invariant_ids']) <= ids, 'Invalid invariant references')
         require(strings(contract.get('required_checks')), 'Contract needs explicit required checks (may be empty if justified in rationale)')
+        manifests[revision] = example_manifest(contract)
         versions[revision] = contract
     events = record.get('events')
     require(isinstance(events, list), 'Events must be a list')
@@ -223,6 +307,7 @@ def validate(record):
             require(event.get('presented_by') == 'architect' and text(event.get('teach_back')), 'Architect teach-back required before contract approval')
             maximum_revision = current = revision
             contract = versions[current]
+            verify_examples(manifests[current], event)
             active = {r['id'] for r in contract['requirements'] if r['in_scope']}
             invariants, checks = set(contract['invariant_ids']), set(contract['required_checks'])
             require(active and invariants <= active, 'Contract needs in-scope outcomes and cannot exclude an invariant')
@@ -294,6 +379,7 @@ def validate(record):
             status = event.get('status')
             require(status in ('pass', 'fail', 'blocked'), 'Invalid test status')
             require(strings(event.get('covered')) and set(event['covered']) <= active, 'Invalid coverage IDs')
+            verify_examples(manifests[current], event)
             results = event.get('checks')
             require(isinstance(results, list), 'Test report needs actual check results')
             result_ids = set()
@@ -314,7 +400,8 @@ def validate(record):
                 for rid, gap in gaps.items():
                     require(isinstance(gap, dict) and rid in gap_approvals and gap.get('developer_decision') == gap_approvals[rid], 'Test gap needs prior scoped developer approval')
             elif status == 'fail':
-                require(text(event.get('reason')) and any(x['status'] == 'fail' for x in results), 'Failure needs actual failing check and reason')
+                require(text(event.get('reason')) and any(x['status'] == 'fail' for x in results + event.get('example_results', [])),
+                        'Failure needs a failing check or example and reason')
                 after = 'test_failed'
             else:
                 require(fields(event, ('reason', 'owner', 'next_action')), 'Blocked tests need reason, owner and next action')
@@ -328,11 +415,21 @@ def validate(record):
 
 
 def main():
-    if len(sys.argv) != 2:
-        print('Usage: python3 tools/validate.py RECORD.json', file=sys.stderr)
+    digests = len(sys.argv) == 3 and sys.argv[1] == '--example-digests'
+    if len(sys.argv) != 2 and not digests:
+        print('Usage: python3 tools/validate.py [--example-digests] RECORD.toml', file=sys.stderr)
         return 2
     try:
-        state = validate(json.loads(Path(sys.argv[1]).read_text()))
+        record = load_record(Path(sys.argv[-1]))
+        if digests:
+            require(isinstance(record, dict), 'Record must be an object')
+            validate({**record, 'events': []})
+            for contract in record['contracts']:
+                manifest = example_manifest(contract)
+                if manifest:
+                    print(contract['revision'], example_digest(manifest))
+            return 0
+        state = validate(record)
     except (GovernanceError, OSError, ValueError) as exc:
         print(f'INVALID: {exc}', file=sys.stderr)
         return 1
