@@ -15,7 +15,8 @@ The contract is the versioned agreement between Developer and Architect before c
 5. **Risk** (`trivial`, `routine`, `standard`, `critical`) and **change type** (`business`, `technical`).
 6. **Requirements** `R1`, `R2`, ...: each checkable, with a source and a knowledge state: `confirmed`, `existing` (versioned evidence; never relabeled confirmed), `delegated` (owner, bounds, exclusions, escalation trigger, recorded rationale), or `unknown`.
 7. **Scope**: disjoint production paths, test paths, exact verification command argument lists, and the required/invariant checks.
-8. **Teach-back**: the observable behavior in the Architect's own words, separate from mechanisms.
+   Trace a working analogue through configuration, dependency injection, fixtures and runner registration. Include required support paths in scope; flag missing precedent or dependencies before approval.
+8. **Teach-back**: illustrate observable behavior and forbidden effects separately from mechanisms. Prefer native tests; a case inventory needs an agreed purpose and new infrastructure needs explicit Developer scope.
 
 ## Rules
 - Unknowns affecting in-scope outcomes block approval. The Developer may exclude an irrelevant one with a reason and revisit trigger; discovering a scenario does not make it scope.

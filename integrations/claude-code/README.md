@@ -155,7 +155,12 @@ The Architect proposes a versioned contract:
 
 The Developer approves the exact revision explicitly. A meaningful change later means a new revision and fresh approval.
 
-### Step 3: Implementation
+### Step 3: Implementation and read-only planning
+
+Before approval the Architect checks how a comparable feature is wired, configured and tested. After approval the Test Engineer inspects verification feasibility alongside implementation, or first if work must be serial. Planning uses only Read, Glob and Grep. It does not write tests, run commands, grant approval or replace verification.
+
+For example, if a payment route must be tested without contacting a provider, the planner looks for an existing local client and checks whether the required target discovers the new test. The Architect relays missing wiring or registration before candidate submission. New scope still requires approval. A parser's internal limit is not an expected public response unless an approved source says so.
+
 The `implementer` agent builds the approved outcomes:
 - Edits only approved production paths; may run shell commands and local tests.
 - Summarizes files changed, checks run, and outcomes satisfied in natural Markdown.
@@ -168,6 +173,18 @@ After review (or waiver) and the Developer's explicit provisional approval or el
 
 ### Step 6: Code Review & Acceptance
 The Developer conducts human code review of the actual diff and test results and may accept or request changes. Any production change after approval makes the candidate stale and repeats review (or an eligible new Developer waiver), provisional approval, mandatory tests and final acceptance. Fresh review depth is proportionate to the actual change; prior evidence is context, not approval.
+
+### Read-only candidate snapshots
+
+With Python 3.11+ and Git, use the trusted `scripts/agad_snapshot.py` from the plugin or the installed `.claude` directory. Run from the repository root while edits are paused:
+
+```sh
+python3 -I .claude/scripts/agad_snapshot.py checkout 2 --production src --production Cargo.toml --test tests
+```
+
+Keep the output alongside the checkpoint decision in the conversation. Repeat with `--checkpoint pre-test`, `report` or `pre-acceptance` and `--against CANDIDATE:DELIVERY` using the reviewed or tested pair. Production drift requires a fresh candidate and downstream gates. Test-only drift preserves the candidate but requires evidence for the new delivery. The helper prints a comparison, never an approval. It writes neither Git state nor a project log.
+
+Use literal, disjoint files or directories, not globs. Only selected tracked and non-ignored untracked working files count; the index is not the delivery. Review scope omissions and unrelated edits separately. For ignored inputs, mixed production/test files, sparse checkouts or unsupported paths, use independently verified commit/diff references instead. These instructions do not enforce permissions or authenticate decisions.
 
 ### Documentation Steward
 The Architect can run the Documentation Steward as soon as implementation exists, alongside business review and without provisional approval. It may maintain authorized Markdown directly and correct Rustdoc comments only in coordinated source paths before candidate submission. Later Rustdoc corrections return through Implementer and require a fresh candidate. No extra gate.
