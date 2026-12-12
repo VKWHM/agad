@@ -29,6 +29,8 @@ class IntegrationGovernanceTests(unittest.TestCase):
                     self.assertEqual(fm["permissionMode"], "plan")
                 if role == "scout":
                     self.assertNotIn("Agent(", tools)
+                elif role == "test-engineer":
+                    self.assertIn("Agent(agad:scout, agad:test-worker)", tools)
                 elif role != "architect":
                     self.assertIn("Agent(scout)", tools)
                 else:

@@ -13,7 +13,7 @@ An integration of **Architecture-Governed Agentic Development (AGAD)** designed 
 5. **Native tool restrictions where Claude Code offers them:** the Architect coordinates named AGAD roles. Read-only roles may investigate using Bash under native permissions (no file or external state modifications); auxiliary Scout research is optional where nested delegation is supported. Native permission prompts are not governance approvals.
 
 ### What this integration does and does not enforce
-The Architect role definition is authoritative for workflow; entry-point commands, skills and project guidance reference it instead of repeating it. Read-only shell access is an instruction-level restriction and depends on native permissions; it is not an OS sandbox. Claude Code ignores per-agent permissionMode for plugin agents and may inherit the parent’s mode for project/global agents. Use read-only commands only; do not enable permission bypass. Nested delegation requires harness support. Instructions and tool allowlists define and limit each role. This plugin ships **no hook or state machine**, so it does **not** enforce write paths (Implementer and Test Engineer keep `Edit`/`Write`/`Bash`), does not authenticate approvals, and cannot verify candidate freshness. Those obligations bind each role's instructions and the Architect's coordination, and rely on the Developer to refuse out-of-order work. For machine-checked transitions see the [Oh My Pi integration](../oh-my-pi/README.md) and the [reference validator](../../tools/validate.py).
+The Architect role definition is authoritative for workflow. Read-only shell access is an instruction, not an OS sandbox. Claude Code ignores per-agent permissionMode for plugin agents and may inherit the parent’s mode for project/global agents. Do not bypass native permissions. [Nested delegation](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents) depends on harness support; nested agent-type lists are not enforced. The plugin ships **no hook or state machine**. It does not enforce write paths for the Implementer, Test Engineer or Test Worker, authenticate approvals or enforce candidate freshness. The Developer must refuse out-of-order work. For machine-checked transitions see the [Oh My Pi integration](../oh-my-pi/README.md) and [reference validator](../../tools/validate.py).
 
 ---
 
@@ -25,7 +25,8 @@ The Architect role definition is authoritative for workflow; entry-point command
 | **Implementer** | `implementer.md` | `claude-sonnet-5-5` | `high` | `Read, Edit, Write, Bash, Glob, Grep, Agent(scout)` | — | Approved outcomes in approved production paths; local verification. |
 | **Business Reviewer** | `business-reviewer.md` | `claude-sonnet-5-5` | `high` | `Read, Glob, Grep, Bash, Agent(scout)` | `Edit, Write` | Scenario-first business review; not code review. Bash is for read-only observation only. |
 | **Documentation Steward** | `documentation-steward.md` | `claude-haiku-5-5` | `high` | `Read, Glob, Grep, Edit, Write, Agent(scout)` | `Bash` | Maintain authorized documentation as soon as implementation exists. |
-| **Test Engineer** | `test-engineer.md` | `claude-haiku-5-5` | `xhigh` | `Read, Edit, Write, Bash, Glob, Grep, Agent(scout)` | — | Independent tests in approved test paths after the gate. |
+| **Test Engineer** | `test-engineer.md` | `claude-sonnet-5-5` | `medium` | `Read, Edit, Write, Bash, Glob, Grep, Agent(scout, test-worker)` | — | Read-only planning, independent verification strategy and final test verdict. |
+| **Test Worker** | `test-worker.md` | `claude-haiku-5-5` | `high` | `Read, Edit, Write, Bash, Glob, Grep` | `Agent` | Assigned test writing or execution after authorization. No verdict. |
 | **Scout** | `scout.md` | `claude-haiku-5-5` | `low` | `Read, Glob, Grep, WebSearch, Bash` | `Edit, Write, Agent` | Read-only evidence. |
 | **Decision Partner** | `decision-partner.md` | `claude-opus-5-5` | `high` | `Read, Glob, Grep, Bash, Agent(scout)` | `Edit, Write` | Advisory only. |
 
@@ -92,6 +93,9 @@ You can launch Claude Code with the **AGAD Architect** directly as the primary i
 
 ### Method 1: The `--agent` CLI Option (Direct)
 ```sh
+# Plugin
+claude --agent agad:architect
+# Project or global installation
 claude --agent architect
 ```
 This immediately launches Claude Code into an interactive session with the Architect persona (`claude-opus-5-5`, Medium effort).
@@ -185,7 +189,9 @@ The `implementer` agent builds the approved outcomes:
 The `business-reviewer` explores real-world domain scenarios and checks for edge cases or potential invariant violations. It reports alignment and surfaces business questions to the Architect and Developer. The Developer may instead waive review for one candidate of a trivial technical change. Every finding needs a Developer disposition.
 
 ### Step 5: Provisional Approval & Testing
-After review (or waiver) and the Developer's explicit provisional approval or eligible standing policy for the exact candidate, the `test-engineer` writes and executes targeted automated tests covering the approved outcomes, reporting genuine command outputs.
+After review (or eligible waiver) and provisional approval or eligible policy authorization for the exact candidate, the Test Engineer verifies approved outcomes. It handles small tasks and complex diagnosis directly. For substantial work it can delegate test writing or execution to the Test Worker, or read-only research to the Scout. Without nested delegation it verifies directly.
+
+Only the Test Engineer assigns the worker. It reconciles concurrent edits before final checks, inspects test diffs and actual results, and issues one verification report for the exact delivery. The worker has no independent approval or verdict authority. No additional gate is required.
 
 ### Step 6: Code Review & Acceptance
 The Developer conducts human code review of the actual diff and test results and may accept or request changes. Any production change after approval makes the candidate stale and repeats review (or an eligible new Developer waiver), provisional approval, mandatory tests and final acceptance. Fresh review depth is proportionate to the actual change; prior evidence is context, not approval.

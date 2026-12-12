@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 import unittest
 
 class ClaudeAgentsConfigTests(unittest.TestCase):
@@ -32,12 +33,15 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
         return data, body
 
     def test_plugin_manifest_valid(self):
+        with open(self.marketplace_json, encoding="utf-8") as f:
+            version = next(p["version"] for p in json.load(f)["plugins"] if p["name"] == "agad")
+        self.assertTrue(version)
         for path in (self.plugin_json, self.dot_claude_plugin_json):
             self.assertTrue(os.path.isfile(path), f"{path} must exist")
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
             self.assertEqual(data.get("name"), "agad")
-            self.assertEqual(data.get("version"), "0.1.0")
+            self.assertEqual(data.get("version"), version)
             self.assertIn("description", data)
             self.assertIn("author", data)
             self.assertIn("skills", data)
@@ -59,14 +63,15 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
             "architect": ("claude-opus-5-5", "medium"),
             "implementer": ("claude-sonnet-5-5", "high"),
             "business-reviewer": ("claude-sonnet-5-5", "high"),
-            "test-engineer": ("claude-haiku-5-5", "xhigh"),
+            "test-engineer": ("claude-sonnet-5-5", "medium"),
+            "test-worker": ("claude-haiku-5-5", "high"),
             "documentation-steward": ("claude-haiku-5-5", "high"),
             "scout": ("claude-haiku-5-5", "low"),
             "decision-partner": ("claude-opus-5-5", "high"),
         }
         found_roles = set()
         files = glob.glob(os.path.join(self.agents_dir, "*.md"))
-        self.assertEqual(len(files), 7, "Expected exactly 7 agent markdown files")
+        self.assertEqual(len(files), len(expected_configs))
 
         for f in files:
             fm, body = self._parse_frontmatter(f)
@@ -113,6 +118,30 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
             script_path = os.path.join(self.base_dir, "scripts", script_name)
             self.assertTrue(os.path.isfile(script_path), f"{script_name} must exist")
             self.assertTrue(os.access(script_path, os.X_OK), f"{script_name} must be executable")
+
+    def test_delegation_targets_in_plugin_and_standalone_installs(self):
+        installer = os.path.join(self.base_dir, "scripts", "install.sh")
+        for mode in ("plugin", "project", "global"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as root:
+                agents = self.agents_dir
+                prefix = "agad:"
+                if mode != "plugin":
+                    subprocess.run([installer, mode, root], env={**os.environ, "HOME": root},
+                                   check=True, stdout=subprocess.DEVNULL)
+                    agents = os.path.join(root, ".claude", "agents")
+                    prefix = ""
+
+                def config(role):
+                    return self._parse_frontmatter(os.path.join(agents, role + ".md"))[0]
+
+                architect = config("architect")["tools"]
+                self.assertIn(prefix + "test-engineer", architect.split("Agent(")[1].split(")")[0].split(", "))
+                self.assertNotIn("test-worker", architect)
+                engineer = config("test-engineer")["tools"]
+                self.assertIn(f"Agent({prefix}scout, {prefix}test-worker)", engineer)
+                worker = config("test-worker")
+                self.assertNotIn("Agent", worker["tools"])
+                self.assertEqual(worker["disallowedTools"], "Agent")
 
     def test_claude_cli_validation(self):
         claude_bin = shutil.which("claude") or "/Users/vkwhm/.local/bin/claude"
