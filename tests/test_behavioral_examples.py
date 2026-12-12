@@ -1,6 +1,5 @@
 """Behavioral contracts are optional. Once declared, their evidence is checked."""
 import copy
-import json
 from pathlib import Path
 import sys
 import unittest
@@ -8,13 +7,13 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'examples'))
-from validate import GovernanceError, example_digest, example_manifest, validate
+from validate import load_record, GovernanceError, example_digest, example_manifest, validate
 from payment_retry import run
 
 
 class BehavioralExamples(unittest.TestCase):
     def setUp(self):
-        self.record = json.loads((ROOT / 'examples/payment-retry.json').read_text())
+        self.record = load_record(ROOT / 'examples/payment-retry.toml')
         self.contract = self.record['contracts'][0]
         self.requirement = self.contract['requirements'][0]
         self.cases = self.requirement['examples']
@@ -131,7 +130,7 @@ class BehavioralExamples(unittest.TestCase):
         self.rejected('Missing example')
 
     def test_policy_cannot_accept_missing_example_evidence(self):
-        record = json.loads((ROOT / 'examples/policy-accepted.json').read_text())
+        record = load_record(ROOT / 'examples/policy-accepted.toml')
         contract = record['contracts'][0]
         contract['requirements'][0]['examples'] = [
             dict(id='LINK', when='Follow README link', expect='Original destination')
@@ -149,6 +148,6 @@ class BehavioralExamples(unittest.TestCase):
         import subprocess
         output = subprocess.check_output([
             sys.executable, ROOT / 'tools/validate.py', '--example-digests',
-            ROOT / 'examples/payment-retry.json',
+            ROOT / 'examples/payment-retry.toml',
         ], text=True)
         self.assertEqual(output.strip(), '1 ' + self.events[0]['example_digest'])

@@ -3,11 +3,27 @@ import hashlib
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 
 class GovernanceError(ValueError):
     pass
+
+
+def load_record(path):
+    """Read TOML or legacy JSON without changing the version 2 data model."""
+    with path.open('rb') as stream:
+        if path.suffix.lower() != '.toml':
+            return json.load(stream)
+        record = tomllib.load(stream)
+    # Version 2 hashes JSON-compatible data. Reject native TOML dates and
+    # non-finite floats before they can enter a snapshot or a report.
+    try:
+        json.dumps(record, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        raise GovernanceError('Quote dates and times and use finite numbers in TOML records') from exc
+    return record
 
 
 def require(condition, message):
@@ -401,10 +417,10 @@ def validate(record):
 def main():
     digests = len(sys.argv) == 3 and sys.argv[1] == '--example-digests'
     if len(sys.argv) != 2 and not digests:
-        print('Usage: python3 tools/validate.py [--example-digests] RECORD.json', file=sys.stderr)
+        print('Usage: python3 tools/validate.py [--example-digests] RECORD.toml', file=sys.stderr)
         return 2
     try:
-        record = json.loads(Path(sys.argv[-1]).read_text())
+        record = load_record(Path(sys.argv[-1]))
         if digests:
             require(isinstance(record, dict), 'Record must be an object')
             validate({**record, 'events': []})

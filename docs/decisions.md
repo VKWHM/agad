@@ -28,7 +28,9 @@ Developer answered: **Do not set a numeric budget; escalate when progress stalls
 
 ## Representation conventions
 
-Specification 0.1.0 is a draft, not a claim of developer final acceptance. Integer immutable contract revisions and distinct production-candidate/delivery references make approval freshness explicit. The JSON reference format is versioned independently. Python is a standard-library reference validator, not a required core implementation language. These are reversible representation choices, not additional business policy.
+Specification 0.1.0 is a draft, not a claim of developer final acceptance. Integer immutable contract revisions and distinct production-candidate/delivery references make approval freshness explicit. The reference record schema is versioned independently. Python is a standard-library reference validator, not a required core implementation language. These are reversible representation choices, not additional business policy.
+
+TOML is the canonical authoring format for AGAD reference records. The schema stays at version 2. Preserve legacy JSON input, normalized digest encoding and tool-specific manifest formats. Native project tests and Markdown dialogue remain available.
 
 ### OMP communication and inspection, 2026-10-15
 

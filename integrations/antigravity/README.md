@@ -70,7 +70,7 @@ References: [Antigravity custom agents](https://www.agy.dev/docs/subagents/), [A
 ```sh
 python3 -m unittest discover -s integrations/antigravity/tests -v
 python3 -m unittest discover -s tests -v
-python3 tools/validate.py examples/accepted.json
+python3 tools/validate.py examples/accepted.toml
 ```
 
 Run an interactive `agy` smoke test on an authenticated, supported host; these static tests do **not** establish effective subagent model selection or governance enforcement.

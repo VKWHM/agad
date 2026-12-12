@@ -24,6 +24,6 @@ Test reports distinguish failing implementation, invalid test, infrastructure bl
 
 For human acceptance, the Architect must present the actual code diff, rationale, tests executed, architectural deviations, and remaining uncertainties for developer review. Feedback returns through intent reconciliation before implementation changes.
 
-See [templates](../templates/) for compact prose records. The JSON example demonstrates machine-checkable references, not a required storage format.
+See [templates](../templates/) for compact prose records. The TOML example demonstrates machine-checkable references, not a required storage format.
 
 For policy gates, carry the immutable developer policy/source, exact scope and check commands, risk/equivalence evidence and current bindings; no human decision may be fabricated. See [risk policy](risk-policy.md).

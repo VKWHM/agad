@@ -1,17 +1,16 @@
 import copy
-import json
 from pathlib import Path
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from validate import GovernanceError, validate
+from validate import load_record, GovernanceError, validate
 
 
 class GovernanceTests(unittest.TestCase):
     def setUp(self):
-        self.record = json.loads((ROOT / 'examples/accepted.json').read_text())
+        self.record = load_record(ROOT / 'examples/accepted.toml')
 
     def rejected(self):
         with self.assertRaises(GovernanceError):

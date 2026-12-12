@@ -1,5 +1,5 @@
 """Synthetic serial-retry demonstration. No external payment service or AGAD authority."""
-import json
+import tomllib
 from pathlib import Path
 
 
@@ -15,7 +15,8 @@ def observe(case, *, duplicate_charge=False):
 
 
 def run(*, duplicate_charge=False):
-    record = json.loads(Path(__file__).with_name('payment-retry.json').read_text())
+    with Path(__file__).with_name('payment-retry.toml').open('rb') as stream:
+        record = tomllib.load(stream)
     cases = record['contracts'][0]['requirements'][0]['examples']
     if not cases:
         raise ValueError('Empty retry suite')

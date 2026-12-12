@@ -20,7 +20,7 @@ The Architect can present revision 2 as three rows. Only the last row introduced
 | CANCEL-02 | R2 | Sent | Cancel | Existing rejection |
 | CANCEL-03 | R3 | Cancelled | Cancel again | Success with no additional effect |
 
-[Optional structured evidence](../docs/behavioral-testing.md) can bind similar rows to a test report. The original reservation JSON demonstrates the lighter version 2 format.
+[Optional structured evidence](../docs/behavioral-testing.md) can bind similar rows to a test report. The reservation TOML record demonstrates the lighter version 2 format.
 
 Test Engineer derives draft, sent, and repeated-cancellation outcomes from the approved contract, executes checks, and reports exact production-B plus test artifacts as delivery-B. Developer reviews the diff and evidence, then explicitly accepts delivery-B.
 
@@ -28,4 +28,4 @@ If a test exposes a defect in production-B, Architect requests a technical repai
 
 Early test scenario planning is allowed from the approved contract. This change introduces business behavior, so it cannot use the trivial technical review waiver. If repeated repair attempts stop making progress, Architect asks the Developer directly how to proceed; no fixed retry count applies.
 
-The accompanying JSON keeps only the successful revision-2 cycle for a small executable illustration; its decision references and identities are fictional.
+The accompanying TOML record keeps only the successful revision-2 cycle for a small executable illustration; its decision references and identities are fictional.

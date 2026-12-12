@@ -40,15 +40,15 @@ Keep mandatory checks intact. Additional techniques depend on evidence and risk.
 
 ## Try the synthetic pilot
 
-From the AGAD root with Python 3.10 or later, run these commands.
+From the AGAD root with Python 3.11 or later, run these commands.
 
 ```sh
-python3 tools/validate.py examples/payment-retry.json
+python3 tools/validate.py examples/payment-retry.toml
 python3 examples/payment_retry.py
 python3 -m unittest discover -s tests -p test_behavioral_examples.py -v
 ```
 
-The [fictional record](../examples/payment-retry.json) illustrates declared decisions and evidence. The [small runner](../examples/payment_retry.py) reads the same examples and uses an in-memory ledger. The conformance suite injects an extra charge while keeping the response unchanged and checks that PAY-02 fails. This exercise covers serial retries only. It makes no provider calls and supplies no evidence about a deployed payment system.
+The [fictional record](../examples/payment-retry.toml) illustrates declared decisions and evidence. The [small runner](../examples/payment_retry.py) reads the same examples and uses an in-memory ledger. The conformance suite injects an extra charge while keeping the response unchanged and checks that PAY-02 fails. This exercise covers serial retries only. It makes no provider calls and supplies no evidence about a deployed payment system.
 
 ## Optional version 2 record fields
 
@@ -56,7 +56,7 @@ Keep existing records unchanged when there are no examples. For machine-checked 
 
 - On an in-scope `confirmed` or `existing` requirement, include a nonempty `examples` array. IDs must be unique across the revision. Each example inherits the requirement ID and source.
 - Inline cases contain `id`, optional `given`, `when` and `expect`. Each fact is nonempty text or an object with named fields. Projects validate their own domain types. For a native artifact use only `id`, `ref` and `digest`, e.g. a path with a case selector and the SHA-256 of the referenced file bytes in lowercase prefixed by `sha256:`. The project must resolve the selector and verify those bytes against the approved pin.
-- Run `python3 tools/validate.py --example-digests RECORD.json` to print each participating revision and its digest. This mode reads contracts only and ignores events. The digest covers the ID-indexed examples and owning requirement IDs, statements, kinds and sources. Record the reviewed value as `example_digest` on the contract authorization, including policy authorization. Preserve it with trusted approval evidence.
+- Run `python3 tools/validate.py --example-digests RECORD.toml` to print each participating revision and its digest. This mode reads contracts only and ignores events. The digest covers the ID-indexed examples and owning requirement IDs, statements, kinds and sources. Record the reviewed value as `example_digest` on the contract authorization, including policy authorization. Preserve it with trusted approval evidence.
 - On every `submit_tests`, supply the independently computed `example_digest` of the cases used and an `example_results` array. Each row has exactly `id`, `status` (pass, fail, blocked) and `evidence`. The surrounding report binds the revision, candidate and delivery. Failed or blocked runs can report partial observations.
 - Passing requires passing evidence once per example of each covered requirement. A missing case leaves that requirement uncovered. Only the existing prior Developer-approved gap for the whole non-invariant outcome permits omission. Never hide a failed or blocked result in a passing report. Mandatory checks, invariants and automatic acceptance rules still apply.
 
