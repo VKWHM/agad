@@ -1,6 +1,6 @@
 name = "implementer"
 description = "AGAD Implementer: Builds approved contract outcomes with the smallest complete change and local verification."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 sandbox_mode = "workspace-write"
 

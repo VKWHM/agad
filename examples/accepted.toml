@@ -29,7 +29,7 @@ in_scope = true
 
 [[contracts.requirements]]
 id = "R3"
-statement = "Repeated cancellation succeeds idempotently"
+statement = "Cancelling again succeeds without a second cancellation effect"
 kind = "confirmed"
 source = "developer:D1"
 in_scope = true
@@ -103,7 +103,7 @@ evidence = "test-execution:B"
 [[events.checks]]
 id = "reservation-behavior"
 status = "pass"
-evidence = "test-execution:B:reservation-behavior"
+evidence = "test-execution:B:reservation-behavior — R1 cancel_draft and R2 reject_sent passed unchanged. R3 repeat_cancel observed two successes and one effect."
 
 [[events]]
 type = "accept"

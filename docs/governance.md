@@ -20,7 +20,7 @@
 | G16 | Test corrections preserve approved semantics and unchanged production | Architect correction path requires new delivery/report; no reuse of stale passing evidence |
 | G17 | Recurring architectural patterns consider existing accepted precedents before new design; divergences have explicit rationale | Optional structured precedent evidence is shape-checked in reference records; evaluating architectural equivalence requires human review |
 | G18 | Developer-approved project policy may authorize eligible gates; protected/critical work and all domain acceptance remain human | Policy snapshot, allowed paths/checks, gate flags, risk, clean review, full coverage and candidate/delivery bindings; semantic assessment is an operational obligation |
-| G19 | Approved examples inherit settled requirement provenance. Preserve expectations through implementation and verification | Check snapshot digests and per-example evidence for covered outcomes, subject to G14. Trusted baselines and actual execution require external verification |
+| G19 | Preserve approved examples and their requirement provenance. Use native verification by default | Only revisions declaring `requirements[].examples` require snapshot digests and per-example evidence for covered outcomes, subject to G14. Trusted baselines and actual execution require external verification |
 
 `tools/validate.py` replays one independently scoped change. The accepted TOML example is fictional and is not evidence of real developer approval. The checker does not execute agents or production commands.
 
@@ -36,7 +36,9 @@ Contracts contain intent, rationale, shared vocabulary, architecture boundaries,
 
 The change event sequence, readable example and conformance tests specify the format together. Human transcript sources, artifact references and declared role identities are external evidence: the checker validates their consistency, not their truth. An arbitrary string is not authenticated approval; a future runtime must resolve and verify each source.
 
-Version 2 optionally supports [examples and evidence](behavioral-testing.md#optional-version-2-record-fields). Once declared, examples bind contract authorization and every test report. An evidenced failed example can establish failure even when other checks pass. Removing, weakening or redefining an approved expectation requires a revised decision.
+Version 2 optionally supports [machine-checked case evidence](behavioral-testing.md#optional-version-2-record-fields). Discussing examples or protecting a critical outcome does not select this format. Agree on the need in the contract before declaring structured examples. New test infrastructure requires separate justification and explicit Developer-approved scope. The checker enforces declared evidence, not the choice of tooling or the authenticity of that decision.
+
+Once declared, structured examples bind contract authorization and every test report. An evidenced failed example can establish failure even when other checks pass. Removing, weakening or redefining an approved expectation requires a revised decision in either format.
 
 ## What remains operational
 

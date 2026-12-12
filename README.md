@@ -113,12 +113,12 @@ Suppose you want to add cancellation of draft reservations.
 2. The Implementer adds draft cancellation within the agreed scope.
 3. The Business Reviewer discovers an unanswered scenario: what if a reservation is already cancelled?
 4. You decide that repeated cancellation should succeed without additional effects. The Architect revises the contract, you approve it, and the implementation and review are updated.
-5. You provisionally approve the new candidate. The Test Engineer verifies draft, sent and repeated cancellation against the approved outcomes.
+5. You provisionally approve the new candidate. The Test Engineer reuses the draft and sent reservation tests and adds one for repeated cancellation (R3). The results show that both requests succeed but cancellation takes effect only once.
 6. You review the actual diff and test results, then accept the change or request revisions.
 
 The business decision is yours. The agents help discover the question, implement your answer and produce evidence that it works.
 
-**What does a passing test protect?** For repeated cancellation, verify both the successful response and the absence of a second effect. Link those expectations to R3 and keep them stable across refactors. [Behavioral examples](docs/behavioral-testing.md) show how to attach evidence to individual cases using your project's own tests.
+**Do I need to rewrite my tests?** No. If a test already checks both the response and the effect, run it after authorization and cite the result. [Behavioral examples](docs/behavioral-testing.md) don't require a new test format or runner.
 
 [Read the complete worked example →](examples/reservation.md)
 
@@ -161,7 +161,7 @@ AGAD defines governance obligations; it does not universally enforce them. Instr
 
 The reference validator checks record structure, declared authority, ordering and evidence freshness. It cannot authenticate the developer, inspect the production diff or prove business correctness.
 
-AGAD uses TOML for human-authored reference records. Existing version 2 JSON records still work. The [payment retry example](examples/payment-retry.toml) shows how the same record can supply test cases and link them to their evidence.
+AGAD uses TOML for human-authored reference records. Your tests keep their usual format. Existing version 2 JSON records still work. The [reservation record](examples/accepted.toml) shows how to report test results by requirement. The [payment retry pilot](examples/payment-retry.toml) shows how to opt into checking each reported result against an approved case.
 
 Run the reference example with Python 3.11+ (standard library only):
 

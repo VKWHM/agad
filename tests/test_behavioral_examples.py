@@ -25,6 +25,27 @@ class BehavioralExamples(unittest.TestCase):
         with self.assertRaisesRegex(GovernanceError, reason):
             validate(self.record)
 
+    def test_critical_retry_can_use_native_checks_but_cannot_skip_them(self):
+        # A contract authored with the retry example in its teach-back, not a case inventory.
+        native = copy.deepcopy(self.record)
+        del native['contracts'][0]['requirements'][0]['examples']
+        approval, report = native['events'][0], native['events'][4]
+        del approval['example_digest'], report['example_digest'], report['example_results']
+        report['evidence'] = 'retry_after_success: same payment ID, one charge across two submissions'
+        self.assertEqual(validate(native), 'accepted')
+
+        report['covered'] = []
+        with self.assertRaisesRegex(GovernanceError, 'Invariant verification'):
+            validate(native)
+        report['covered'] = ['P1']
+        report['checks'] = []
+        with self.assertRaisesRegex(GovernanceError, 'mandatory check'):
+            validate(native)
+
+    def test_empty_inventory_does_not_select_native_verification(self):
+        self.cases.clear()
+        self.rejected('nonempty examples')
+
     def test_pilot_can_detect_an_extra_charge_with_correct_response(self):
         self.assertEqual(validate(self.record), 'accepted')
         self.assertEqual(list(run()), [case['id'] for case in self.cases])

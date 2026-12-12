@@ -15,4 +15,4 @@ Use this for governed work and authoritative artifact handoffs. Exploratory requ
 
 Return: outcome mapping, immutable artifact IDs, actual work/checks, deviations, unresolved decisions and remaining risks. State unavailable evidence plainly.
 
-Where applicable, reference the approved example snapshot and affected IDs. Return per-case evidence or a link to it, missing cases, changed expectations and residual risk. For independent review, supply intent and invariants first when practical.
+For independent review, supply intent and invariants first when practical. For verification, cite the native checks and actual results against outcome IDs, including skips and gaps. Only for a declared case inventory, also reference the approved snapshot and reconcile per-case results.

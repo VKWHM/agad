@@ -19,14 +19,9 @@
 For delegated items: owner, bounds, exclusions and escalation trigger.
 For unknowns: question, impact, owner and blocked work.
 
-## Acceptance examples
+Illustrate protected or ambiguous behavior in the requirement or teach-back: under what conditions does the answer change, and what must **not** happen? Cite existing native tests where useful. Don't duplicate them in a table or create a case inventory by default.
 
-Given / When / Then, including material negative outcomes. Link each to requirement IDs. Include test obligations and any justified gaps.
-
-For [behavioral examples](../docs/behavioral-testing.md), reuse a pinned native artifact or record the material cases below. Show changed rows during review. Keep unresolved questions separate.
-
-| Case ID | Requirement ID | Given | When | Expected result and effects |
-| --- | --- | --- | --- | --- |
+Only if [machine-checked case evidence](../docs/behavioral-testing.md#optional-version-2-record-fields) is needed, explain why in the rationale. Justify and obtain explicit Developer scope for any new infrastructure separately.
 
 ## Decisions and iteration
 

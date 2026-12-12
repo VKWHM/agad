@@ -118,7 +118,9 @@ def example_manifest(contract):
         if 'examples' not in item:
             continue
         examples = item['examples']
-        require(isinstance(examples, list) and examples, 'Expected nonempty examples list')
+        require(isinstance(examples, list) and examples,
+                'Expected nonempty examples list for machine-checked cases; '
+                'for ordinary native verification omit this field and describe the outcome in the requirement')
         require(item['in_scope'] and item['kind'] in ('confirmed', 'existing'),
                 'Examples need a confirmed or existing in-scope requirement')
         for case in examples:
@@ -153,7 +155,9 @@ def verify_examples(manifest, event):
         require('example_digest' not in event and 'example_results' not in event,
                 'Example evidence without approved examples')
         return
-    require(event.get('example_digest') == example_digest(manifest), 'Missing or stale example digest')
+    require(event.get('example_digest') == example_digest(manifest),
+            'Missing or stale example digest: structured examples bind approval and test reports; '
+            'compare the cases with the approved revision before proceeding')
     if event['type'] != 'submit_tests':
         require('example_results' not in event, 'Contract approval cannot submit test results')
         return

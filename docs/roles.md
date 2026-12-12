@@ -16,7 +16,7 @@ Implementer may run existing checks during development. Independent Test Enginee
 
 ## Behavioral examples
 
-Architect links material examples to settled requirements and presents changed decisions. Implementer preserves the approved examples. Business Reviewer independently derives scenarios from intent, then compares them with the examples and candidate. Test Engineer verifies observable effects, checks for omitted cases and reports evidence by ID where declared. See [behavioral testing](behavioral-testing.md).
+Architect illustrates material decisions in the requirements or teach-back. Implementer preserves approved expectations. Business Reviewer independently derives scenarios from intent and looks for counterexamples to the stated rule, then compares with the examples and candidate. Test Engineer checks observable effects and omissions using native tests and reports results against outcomes. Require per-case reconciliation only for a declared inventory. See [behavioral testing](behavioral-testing.md) for when to opt in and how to scope infrastructure separately.
 
 ## Implementer engineering economy
 

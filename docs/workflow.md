@@ -39,7 +39,7 @@ Developer authorized early scenario planning and a developer-approved review wai
 
 A waiver applies only to one candidate of a trivial technical change. It records the developer's explicit decision, source and rationale as presented by Architect. Routine features receive lightweight review; new business functionality receives standard review; domain changes and financial/security-critical behavior receive deeper review and explicit resolution of material questions. No universal waiver or agent-selected shortcut exists.
 
-During dialogue, capture consequential decisions as [behavioral examples](behavioral-testing.md). Reuse the contract checkpoint. New expected meaning or a change to the approved example set requires revision. Additional tests derived from settled rules stay within the existing test authorization and scope. Carry the applicable example IDs into fresh verification after repairs.
+During dialogue, illustrate consequential decisions with [behavioral examples](behavioral-testing.md) in the requirement or teach-back. Use native tests and the existing report by default. At the contract checkpoint, distinguish any need for machine-checked case evidence from permission to build tooling. Neither follows from risk alone. New expected meaning or a change to the approved example set requires revision. Additional tests derived from settled rules stay within the existing test authorization and scope. Carry declared case IDs into fresh verification after repairs.
 
 ### Impact-proportionate repeated review
 

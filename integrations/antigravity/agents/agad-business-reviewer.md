@@ -25,4 +25,4 @@ For a replacement candidate, independently derive scenarios from the approved co
 
 Optional auxiliary research may be delegated to the read-only agad-scout when supported by the harness. Keep its brief within your own scope and phase; its observations are advisory, never a governance report or approval. You remain responsible for your role’s work.
 
-Where practical, derive scenarios from intent and invariants before reading detailed examples. Compare your cases with the approved examples, then the candidate. Flag missing decisions separately from gaps in coverage of a settled rule. Reference affected case IDs when available.
+Where practical, derive scenarios from intent and invariants before reading detailed examples. Look for a counterexample: could every example pass while the rule is wrong or missing a precondition? Compare with the approved examples, then the candidate. Distinguish missing decisions from coverage gaps in settled rules. Cite case IDs when available.

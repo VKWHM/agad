@@ -17,7 +17,7 @@ The contract is the versioned agreement between Developer and Architect before c
 5. **Risk** (`trivial`, `routine`, `standard`, `critical`) and **change type** (`business`, `technical`).
 6. **Requirements** `R1`, `R2`, ...: each checkable, with a source and a knowledge state: `confirmed`, `existing` (versioned evidence; never relabeled confirmed), `delegated` (owner, bounds, exclusions, escalation trigger, recorded rationale), or `unknown`.
 7. **Scope**: disjoint production paths, test paths, exact verification command argument lists, and the required/invariant checks.
-8. **Teach-back**: the observable behavior in the Architect's own words, separate from mechanisms.
+8. **Teach-back**: illustrate the observable behavior and forbidden effects in the Architect's own words, separate from mechanisms. Default to native verification. A separate case inventory needs an agreed purpose; new test infrastructure requires explicit Developer scope.
 
 ## Rules
 - Unknowns affecting in-scope outcomes block approval. The Developer may exclude an irrelevant one with a reason and revisit trigger; discovering a scenario does not make it scope.
