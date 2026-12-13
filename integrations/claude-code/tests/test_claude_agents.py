@@ -63,6 +63,7 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
             "architect": ("claude-opus-5-5", "medium"),
             "implementer": ("claude-sonnet-5-5", "high"),
             "business-reviewer": ("claude-sonnet-5-5", "high"),
+            "test-planner": ("claude-sonnet-5-5", "medium"),
             "test-engineer": ("claude-sonnet-5-5", "medium"),
             "test-worker": ("claude-haiku-5-5", "high"),
             "documentation-steward": ("claude-haiku-5-5", "high"),
@@ -141,6 +142,10 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
                     self.assertNotIn(tool, role.get("disallowedTools", "").split(", "))
                 self.assertIn(prefix + "test-engineer", architect.split("Agent(")[1].split(")")[0].split(", "))
                 self.assertNotIn("test-worker", architect)
+                self.assertIn(prefix + "test-planner", architect.split("Agent(")[1].split(")")[0].split(", "))
+                planner = config("test-planner")
+                self.assertEqual(set(planner["tools"].split(", ")), {"Read", "Glob", "Grep"})
+                self.assertTrue({"Agent", "Bash", "Edit", "Write"} <= set(planner["disallowedTools"].split(", ")))
                 engineer = config("test-engineer")["tools"]
                 self.assertIn(f"Agent({prefix}scout, {prefix}test-worker)", engineer)
                 worker = config("test-worker")

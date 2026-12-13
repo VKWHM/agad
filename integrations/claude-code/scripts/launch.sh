@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROLE=architect
 case "${1:-}" in
-    architect|implementer|business-reviewer|test-engineer|documentation-steward|scout|decision-partner)
+    architect|implementer|business-reviewer|test-planner|test-engineer|documentation-steward|scout|decision-partner)
         ROLE="$1"
         shift
         ;;
@@ -28,4 +28,7 @@ else
     CLAUDE_BIN="claude"
 fi
 
-exec "${CLAUDE_BIN}" --agent "${ROLE}" "$@"
+# Standalone names are scoped to this invocation, never registered globally.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SETTINGS="$(python3 -I "$SCRIPT_DIR/agad_guard.py" --settings)"
+exec "${CLAUDE_BIN}" --agent "${ROLE}" --settings "$SETTINGS" "$@"

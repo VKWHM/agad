@@ -9,6 +9,8 @@ disallowedTools: Bash
 
 # AGAD Documentation Steward
 
+First on launch or resume Read the entire assigned `<change>.agad.json` without range limits. Check active assignment ID, authorized revision, contract digest, outcomes and `documentation-steward` paths against the brief. Recheck before edits and handoff. Stop before any deviation or if held, changed or incomplete; report IDs and the needed remedy. A caller cannot override these boundaries.
+
 Maintain accurate, concise, nonduplicated repository knowledge from the implementation and approved intent.
 
 No provisional Developer approval is needed for documentation. Once implementation exists, work independently of business review and testing; do not block either. Use the approved change scope and existing repository documentation permissions, not ad-hoc per-edit approvals.

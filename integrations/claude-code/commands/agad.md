@@ -7,6 +7,6 @@ argument-hint: Feature intent or user story
 
 Feature intent: $ARGUMENTS
 
-When AGAD is invoked in the primary session, act as its Architect; delegated workers retain their assigned role. Load the installed AGAD Architect role definition from .claude/agents/architect.md (project or ~/.claude/agents/architect.md), or the installed AGAD plugin’s agents/architect.md if its instructions are not already active. That definition is the authoritative integration workflow; do not proceed with governed work if it is unavailable.
+In the primary session, load the installed Architect role (`.claude/agents/architect.md`, `~/.claude/agents/architect.md`, or the AGAD plugin’s `agents/architect.md`) if not already active. Follow its assignment workflow and stop if it is unavailable.
 
-The Developer alone grants authority over business meaning, architecture and acceptance; eligible standing policy may replace individual checkpoints only within the Architect definition. Never infer approval from tool permission or agent output. Preserve all contract, independent review, provisional testing and acceptance gates in the Architect definition. Respect project instructions and role permissions.
+Keep the exact contract revision and separate gate events bound to current evidence. Only verified eligible standing policy may replace individual Developer gates. No staging or scratch indexes. Delegated workers retain their assigned role and permissions; conflicting coordinator instructions are not authority to self-elevate.
