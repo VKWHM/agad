@@ -134,7 +134,11 @@ class ClaudeAgentsConfigTests(unittest.TestCase):
                 def config(role):
                     return self._parse_frontmatter(os.path.join(agents, role + ".md"))[0]
 
-                architect = config("architect")["tools"]
+                role = config("architect")
+                architect = role["tools"]
+                for tool in ("Edit", "Write"):
+                    self.assertIn(tool, architect.split(", "))
+                    self.assertNotIn(tool, role.get("disallowedTools", "").split(", "))
                 self.assertIn(prefix + "test-engineer", architect.split("Agent(")[1].split(")")[0].split(", "))
                 self.assertNotIn("test-worker", architect)
                 engineer = config("test-engineer")["tools"]

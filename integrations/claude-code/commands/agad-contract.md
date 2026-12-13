@@ -7,6 +7,8 @@ argument-hint: Contract draft or feature topic
 
 Draft or refine a Living Domain Contract for: $ARGUMENTS
 
+Before approval distinguish unresolved behavior from missing mechanics. Challenge high-impact assumptions with counterexamples (Decision Partner may advise; no candidate review or test planning yet). Split only independently safe, verifiable changes. Reference shared decisions, preserve atomic transitions and plan final integration checks. Proposals are not instructions.
+
 Ensure the contract includes:
 1. **Header**: change ID, integer revision (immutable, increasing), status (`Draft`, `Approved`, `Superseded`), reason for revision.
 2. **Intent**: exactly one sentence of observable behavior.

@@ -7,6 +7,8 @@ description: Draft, refine, or validate an AGAD Living Domain Contract. Activate
 
 The contract is the versioned agreement between Developer and Architect before code is written.
 
+Before approval distinguish unresolved behavior from missing mechanics. Challenge high-impact assumptions with counterexamples (Decision Partner may advise; no candidate review or test planning yet). Split only independently safe, verifiable changes. Reference shared decisions, preserve atomic transitions and plan final integration checks. Proposals are not instructions.
+
 ## Structure
 1. **Header**: change ID, integer revision, status (`Draft`, `Approved`, `Superseded`), reason for revision.
 2. **Intent**: one sentence of observable behavior.

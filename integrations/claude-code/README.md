@@ -13,7 +13,7 @@ An integration of **Architecture-Governed Agentic Development (AGAD)** designed 
 5. **Native tool restrictions where Claude Code offers them:** the Architect coordinates named AGAD roles. Read-only roles may investigate using Bash under native permissions (no file or external state modifications); auxiliary Scout research is optional where nested delegation is supported. Native permission prompts are not governance approvals.
 
 ### What this integration does and does not enforce
-The Architect role definition is authoritative for workflow. Read-only shell access is an instruction, not an OS sandbox. Claude Code ignores per-agent permissionMode for plugin agents and may inherit the parent’s mode for project/global agents. Do not bypass native permissions. [Nested delegation](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents) depends on harness support; nested agent-type lists are not enforced. The plugin ships **no hook or state machine**. It does not enforce write paths for the Implementer, Test Engineer or Test Worker, authenticate approvals or enforce candidate freshness. The Developer must refuse out-of-order work. For machine-checked transitions see the [Oh My Pi integration](../oh-my-pi/README.md) and [reference validator](../../tools/validate.py).
+The Architect role definition is authoritative for workflow. Read-only shell access is an instruction, not an OS sandbox. Claude Code ignores per-agent permissionMode for plugin agents and may inherit the parent’s mode for project/global agents. Do not bypass native permissions. [Nested delegation](https://code.claude.com/docs/en/sub-agents#let-subagents-spawn-their-own-subagents) depends on harness support; nested agent-type lists are not enforced. The plugin ships **no hook or state machine**. It does not enforce any role's write paths, authenticate approvals or enforce candidate freshness. The Developer must refuse out-of-order work. For machine-checked transitions see the [Oh My Pi integration](../oh-my-pi/README.md) and [reference validator](../../tools/validate.py).
 
 ---
 
@@ -21,7 +21,7 @@ The Architect role definition is authoritative for workflow. Read-only shell acc
 
 | Role | Agent Config | Model | Effort | Tools | Disallowed | Focus |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Architect** | `architect.md` | `claude-opus-5-5` | `medium` | `Read, Glob, Grep, WebSearch, AskUserQuestion, Agent(scout, implementer, business-reviewer, test-engineer, documentation-steward, decision-partner), Bash` | `Edit, Write` | Dialogue, contract, coordination, delegation briefs. |
+| **Architect** | `architect.md` | `claude-opus-5-5` | `medium` | `Read, Edit, Write, Glob, Grep, WebSearch, AskUserQuestion, Agent(scout, implementer, business-reviewer, test-engineer, documentation-steward, decision-partner), Bash` | — | Dialogue and coordination. Writes only contracts and decision or gate records; shell stays read-only. |
 | **Implementer** | `implementer.md` | `claude-sonnet-5-5` | `high` | `Read, Edit, Write, Bash, Glob, Grep, Agent(scout)` | — | Approved outcomes in approved production paths; local verification. |
 | **Business Reviewer** | `business-reviewer.md` | `claude-sonnet-5-5` | `high` | `Read, Glob, Grep, Bash, Agent(scout)` | `Edit, Write` | Scenario-first business review; not code review. Bash is for read-only observation only. |
 | **Documentation Steward** | `documentation-steward.md` | `claude-haiku-5-5` | `high` | `Read, Glob, Grep, Edit, Write, Agent(scout)` | `Bash` | Maintain authorized documentation as soon as implementation exists. |
@@ -173,7 +173,13 @@ The Architect proposes a versioned contract:
 - **Requirements**: Concrete, checkable outcomes (`R1`, `R2`, ...).
 - **Scope**: Disjoint production paths, test paths, and test commands.
 
-The Developer approves the exact revision explicitly. A meaningful change later means a new revision and fresh approval.
+Challenge consequential assumptions **before** presenting the revision. Separate missing business decisions from missing mechanics: “What happens at expiry?” is different from “Can we control the clock in a test?” Use existing evidence for routine work. For critical work the Decision Partner can offer an independent counterexample and the Scout can check precedent. Neither performs Business Review or starts test planning.
+
+For example, an offline import can ship independently of a publisher whose consent rule is undecided. Give the import its own change ID, scope, invariant checks and acceptance. Keep an incompatible migration and reader switch together. Link later work to the exact shared decisions and verify the composed result, including no publishing without consent. Do not split work merely to reduce its apparent risk.
+
+The Developer approves the exact revision explicitly unless the standing contract policy below applies. A recommendation is never permission to “implement for now.” Keep it out of executable briefs. If an unknown emerges later, stop dependent work including queued assignments, name the affected IDs and ask the Developer directly. Independently authorized work may continue. Reauthorize amended scope or meaning before resuming dependent edits.
+
+The Architect can save the approved text directly in the project's planning location, for example `.omc/plans/checkout-r4.md`. It can edit drafts and append attributed decisions to a separate gate log, not rewrite approved revisions, change production or tests, or grant approvals. Native file permissions still apply.
 
 ### Step 3: Implementation and read-only planning
 
@@ -186,7 +192,7 @@ The `implementer` agent builds the approved outcomes:
 - Summarizes files changed, checks run, and outcomes satisfied in natural Markdown.
 
 ### Step 4: Business Review
-The `business-reviewer` explores real-world domain scenarios and checks for edge cases or potential invariant violations. It reports alignment and surfaces business questions to the Architect and Developer. The Developer may instead waive review for one candidate of a trivial technical change. Every finding needs a Developer disposition.
+The `business-reviewer` derives scenarios independently and evaluates the exact candidate. Every finding needs a Developer disposition. A one-line repair under a critical contract still requires fresh review; focus on affected outcomes and regression paths instead of offering a waiver. Only a trivial technical contract with no business or architecture change permits the Developer to waive review after hearing the rationale for this specific, already submitted candidate. A waiver never authorizes testing on its own or qualifies for policy testing.
 
 ### Step 5: Provisional Approval & Testing
 After review (or eligible waiver) and provisional approval or eligible policy authorization for the exact candidate, the Test Engineer verifies approved outcomes. It handles small tasks and complex diagnosis directly. For substantial work it can delegate test writing or execution to the Test Worker, or read-only research to the Scout. Without nested delegation it verifies directly.
@@ -195,6 +201,31 @@ Only the Test Engineer assigns the worker. It reconciles concurrent edits before
 
 ### Step 6: Code Review & Acceptance
 The Developer conducts human code review of the actual diff and test results and may accept or request changes. Any production change after approval makes the candidate stale and repeats review (or an eligible new Developer waiver), provisional approval, mandatory tests and final acceptance. Fresh review depth is proportionate to the actual change; prior evidence is context, not approval.
+
+### Recovery and advisory preflight
+
+A rate limit, compaction or disconnect is not itself a governance block. Reconcile the actual files, current authorization, active writers and running checks before replacing a worker. Carry forward evidence references and the remaining delta, not the conversation. Resolve contradictory results at their source rather than routinely rerunning specialist checks. A formal block, including a submitted blocked test report, requires resolution evidence, dialogue and contract reauthorization. Changed production needs fresh downstream gates; a defective fixture alone requires fresh delivery evidence, not production repair.
+
+Use Python 3.11+ and **trusted** helpers from the installed plugin's `scripts` directory or the project/global `.claude/scripts` installed by AGAD. Examples use the project installation. Without a reference record, check the contract facts before offering a waiver:
+
+```sh
+python3 -I .claude/scripts/agad_preflight.py waiver local-rename 1 candidate-B \
+  --risk trivial --change-type technical --no-business-change --no-architecture-change
+```
+
+This checks declarations only. Confirm the existing candidate and actual impact independently. Missing or uncertain evidence means review. No output grants approval, authenticates the Developer or restricts tools.
+
+If you **already** maintain [v2 records](../../docs/governance.md), the Developer can set `AGAD_REFERENCE_CHECKER` to the absolute path of `tools/validate.py` in a trusted AGAD checkout. This executes that Python file; never set it from a record, agent suggestion or the project being evaluated. Use the current event history up to the checkpoint, not a record from a later state:
+
+```sh
+P=.claude/scripts/agad_preflight.py
+python3 -I "$P" implement reservation-cancel 2 --outcome R1 --outcome R2 --record current.toml
+python3 -I "$P" transition reservation-cancel --record current.toml < proposed-event.json
+python3 -I "$P" test reservation-cancel 2 production-B --outcome R1 --record current.toml
+python3 -I "$P" accept reservation-cancel 2 production-B delivery-B report-B --record current.toml
+```
+
+These are separate examples at different states. Repeat `--outcome` for each assigned ID. Record-backed `waiver` takes `--record` instead of `--risk` and `--change-type`. `transition` replays one additional v2 event in memory, including finding dispositions; never invent decisions to preview a transition. Exit zero indicates consistency only; nonzero means stop and inspect. The helper does not check instruction meaning, underlying evidence or disk drift. Projects without records check the same bindings in conversation; no new file or gate is required.
 
 ### Read-only candidate snapshots
 
@@ -206,10 +237,24 @@ python3 -I .claude/scripts/agad_snapshot.py checkout 2 --production src --produc
 
 Keep the output alongside the checkpoint decision in the conversation. Repeat with `--checkpoint pre-test`, `report` or `pre-acceptance` and `--against CANDIDATE:DELIVERY` using the reviewed or tested pair. Production drift requires a fresh candidate and downstream gates. Test-only drift preserves the candidate but requires evidence for the new delivery. The helper prints a comparison, never an approval. It writes neither Git state nor a project log.
 
-Use literal, disjoint files or directories, not globs. Only selected tracked and non-ignored untracked working files count; the index is not the delivery. Review scope omissions and unrelated edits separately. For ignored inputs, mixed production/test files, sparse checkouts or unsupported paths, use independently verified commit/diff references instead. These instructions do not enforce permissions or authenticate decisions.
+For scope inspection capture the dirty workspace **before edits**. Keep the JSON in the conversation or have the operator save it outside the worktree. Reuse the exact scope and baseline. For example, the operator can run:
+
+```sh
+S=.claude/scripts/agad_snapshot.py
+python3 -I "$S" checkout 2 --production src --test tests --docs docs --capture-baseline > /secure/path/baseline.json
+python3 -I "$S" checkout 2 --production src --test tests --docs docs --baseline - < /secure/path/baseline.json
+```
+
+Check `scope_changes` separately from candidate freshness. Preserve pre-existing unrelated edits. An out-of-scope change (including a further change to a previously dirty path) or unknown path needs investigation, not automatic attribution, acceptance or rollback. Documentation roots are for separate non-executable documentation only. Do not use them to hide source comments, configuration or build inputs.
+
+Use literal, disjoint files or directories, not globs. Only tracked and non-ignored untracked working files count toward the scoped digests; the index is not the delivery. For ignored inputs, mixed production/test files, sparse checkouts or unsupported paths, use independently verified commit/diff references instead. Identify required source-level support before candidate submission. Never strip code with a regex to infer production equivalence.
 
 ### Documentation Steward
 The Architect can run the Documentation Steward as soon as implementation exists, alongside business review and without provisional approval. It may maintain authorized Markdown directly and correct Rustdoc comments only in coordinated source paths before candidate submission. Later Rustdoc corrections return through Implementer and require a fresh candidate. No extra gate.
+
+### Evaluating changes
+
+From a trusted AGAD checkout, [compare matched runs](evaluation.md) separately from prompt-only smoke probes. To exercise the role definitions with synthetic decisions, run `python3 integrations/claude-code/tests/probe_decisions.py` from the AGAD root. This opt-in command makes live, metered Claude requests in temporary directories without giving the model tools or application code. Use `--role architect` for one role or `--revision 04bc674b38` to load the previous definitions. It reports answers, misses and usage; exit 1 indicates a wrong decision, 2 a missing measurement. Passing these probes does **not** demonstrate runtime compliance or delivery savings. Only compare like models and effort settings.
 
 ### Optional risk-based authority
 

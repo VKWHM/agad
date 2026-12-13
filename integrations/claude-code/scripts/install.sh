@@ -12,7 +12,14 @@ TARGET="${1:-plugin}"
 install_roles() {
     local root="$1" agent
     mkdir -p "$root/scripts" "$root/agents" "$root/commands"
-    cp "${SCRIPT_DIR}/agad_snapshot.py" "$root/scripts/"
+    local helper
+    for helper in agad_snapshot.py agad_preflight.py; do
+        if [[ -L "$root/scripts/$helper" || "$SCRIPT_DIR/$helper" -ef "$root/scripts/$helper" ]]; then
+            echo "Refusing to overwrite linked helper: $root/scripts/$helper" >&2
+            return 1
+        fi
+        cp "$SCRIPT_DIR/$helper" "$root/scripts/"
+    done
     # Standalone agents use local names rather than the plugin's namespace.
     for agent in "${CLAUDE_INTEGRATION_DIR}/agents/"*.md; do
         local target="$root/agents/${agent##*/}"

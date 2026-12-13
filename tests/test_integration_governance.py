@@ -20,7 +20,10 @@ class IntegrationGovernanceTests(unittest.TestCase):
             fm = claude_config(role)
             tools, denied = fm["tools"], fm.get("disallowedTools", "")
             with self.subTest(role=role):
-                if role in {"architect", "business-reviewer", "scout", "decision-partner"}:
+                if role == "architect":
+                    self.assertTrue({"Edit", "Write", "Bash"} <= set(tools.split(", ")))
+                    self.assertTrue({"Edit", "Write"}.isdisjoint(denied.split(", ")))
+                elif role in {"business-reviewer", "scout", "decision-partner"}:
                     self.assertNotIn("Edit", tools.split(", "))
                     self.assertNotIn("Write", tools.split(", "))
                     self.assertTrue({"Edit", "Write"} <= set(denied.split(", ")))
