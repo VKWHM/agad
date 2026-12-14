@@ -1,5 +1,9 @@
 ---
-description: Coordinate independent business review
+description: Derive independent business scenarios and assess an AGAD candidate against approved outcomes.
 ---
 
-Use the installed AGAD `skills/agad-review/SKILL.md` for: $ARGUMENTS
+Follow `skills/agad-review/SKILL.md` from the active AGAD installation. Route the candidate to Business Reviewer. Keep implementation evidence out of scenario derivation.
+
+## Developer request
+
+$ARGUMENTS

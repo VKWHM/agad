@@ -1,5 +1,9 @@
 ---
-description: Draft or revise a Living Domain Contract
+description: Clarify domain decisions, draft an AGAD Living Domain Contract, or amend an approved revision.
 ---
 
-Use the installed AGAD `skills/agad-contract/SKILL.md` for: $ARGUMENTS
+Follow `skills/agad-contract/SKILL.md` from the active AGAD installation. Present the exact proposal for a decision. Keep any unresolved question in the active conversation.
+
+## Developer request
+
+$ARGUMENTS

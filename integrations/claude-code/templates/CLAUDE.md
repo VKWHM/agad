@@ -1,3 +1,5 @@
-# AGAD
+# Architecture-Governed Agentic Development
 
-When AGAD is invoked, start with the installed `skills/agad/SKILL.md`. Project instructions supply local conventions and restrictions, not governance decisions or broader permissions. Delegated roles retain their own boundaries.
+When the Developer requests AGAD, start with the installed Architect and read `skills/agad/SKILL.md` from the same installation. For a phase-specific request, use `agad-contract`, `agad-review` or `agad-test` after checking the current workflow state. Delegated agents retain their assigned roles.
+
+Follow project conventions and restrictions within AGAD’s authorization rules. A skill invocation or tool permission cannot approve work. If the current decision or artifact is missing, recover it before advancing. Ask the Developer directly about unresolved business meaning and record the answer afterward.
