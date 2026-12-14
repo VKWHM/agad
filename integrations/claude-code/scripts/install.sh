@@ -35,7 +35,19 @@ install_roles() {
         fi
         sed '/^tools: /s/agad://g' "$agent" > "$target"
     done
-    cp -v "${CLAUDE_INTEGRATION_DIR}/commands/"*.md "$root/commands/"
+    local source target
+    for source in "$CLAUDE_INTEGRATION_DIR"/{commands/*.md,skills/*/*.md,../../docs/{workflow,handoffs,risk-policy}.md}; do
+        case "${source#"$CLAUDE_INTEGRATION_DIR"/}" in
+            ../../docs/*) target="$root/skills/agad/core/${source##*/}" ;;
+            *) target="$root/${source#"$CLAUDE_INTEGRATION_DIR"/}" ;;
+        esac
+        mkdir -p "$(dirname "$target")"
+        if [[ -L "$target" || "$source" -ef "$target" ]]; then
+            echo "Refusing to overwrite linked instruction: $target" >&2
+            return 1
+        fi
+        cp "$source" "$target"
+    done
 }
 
 if [ "${TARGET}" = "plugin" ]; then

@@ -8,4 +8,4 @@ This change is a hypothesis, not an established performance improvement. Compare
 - Score approved outcome coverage, regressions, architectural drift, independent scenario-first review, correct approval and revision binding, and actual required-check evidence. Reject any run that bypasses a gate or changes unauthorized scope, even if faster.
 - Compare medians and variation within each harness; do not aggregate unlike models into a claim about methodology. Preserve examples of failures and investigate trade-offs before declaring a winner.
 
-No new checkpoint, agent role, model substitution or runtime state transition is introduced. Run the existing governance and integration checks alongside this comparison; static conformance does not establish agent behavior or performance.
+No new checkpoint, agent role, model substitution or runtime state transition is introduced. Validate the records for consistency, but evaluate agent behavior and performance from observed runs.

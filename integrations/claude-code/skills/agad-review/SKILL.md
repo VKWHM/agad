@@ -1,10 +1,16 @@
 ---
 name: agad-review
-description: Conduct an independent AGAD Business Review of an immutable implementation candidate in two separate calls. Activates when invoking /agad-review.
+description: Coordinate or perform scenario-first independent AGAD business review.
 ---
 
-# AGAD review
+# Business alignment
 
-Load the installed Architect role if not already active. Follow its workflow and use the installed `business-reviewer`; stop if either role is unavailable. Make two separate calls. First send only the approved revision, outcomes, invariants and relevant approved extracts; require only a scenario list, without file or tool inspection. No previous findings, expected scenarios, delta or implementation context. If contaminated, start again with a clean reviewer. Only after receiving the list, make a second call with the list, exact candidate and, if useful, the delta and prior findings.
+For a primary request use the `agad` coordinator. Architect supplies approved intent, revision, outcomes and invariants to an independent Business Reviewer. Keep candidate material, prior conclusions, suggested scenarios and implementation history out of the derivation context. Use a clean reviewer if contaminated. Separate calls are useful when the harness cannot withhold inspection context; the requirement is independence, not a call count.
 
-Return findings for Developer disposition, not test authorization. Review every repaired candidate afresh, proportionate to affected behavior and risk. Never waive ineligible work. Offer a waiver only with rationale for this exact candidate under a trivial technical contract with no business or architecture change; require an explicit Developer decision.
+**Derive first.** Record realistic success, denial, boundary, failure or concurrency scenarios by affected ID and business impact before accessing candidate evidence. Do not infer requirements from discovered possibilities.
+
+**Then inspect.** Bind the scenarios to the exact submitted candidate and full approved source. Trace observable effects and counterexamples, not style. Prior reports and deltas can now focus fresh review on changed behavior, invariants and regressions. Explain reduced depth with equivalence evidence; broaden for uncertainty, sensitive behavior or missing baselines.
+
+Return revision, candidate, scenarios, evidence, uncertainty and alignment (aligned, misaligned or uncertain). For each finding include ID, violation/new scenario/ambiguity/risk, scenario, requirement or none, evidence, impact and focused question. Empty findings are valid.
+
+Architect presents results for Developer disposition of every finding: resolved under contract, revision, exclusion with reason and revisit trigger, or accepted risk consistent with mandatory outcomes. A waiver instead of review requires explicit Developer action after rationale for this existing candidate of a trivial technical change with no business or architecture change. Use `agad_preflight.py waiver` to check declarations if useful. Uncertainty means review. Neither path itself authorizes tests.

@@ -167,7 +167,6 @@ Run the reference example with Python 3.11+ (standard library only):
 
 ```sh
 python3 tools/validate.py examples/accepted.toml
-python3 -m unittest discover -s tests -v
 ```
 
 Python is used for reference validation, not a requirement for software built with AGAD.

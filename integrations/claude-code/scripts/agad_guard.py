@@ -104,6 +104,19 @@ def worker_state(event):
     return folder / worker, folder / (worker + '.ready')
 
 
+def _diagnostic(root, command):
+    # Parse a small literal grammar, not arbitrary shell or project executables.
+    if command == 'pwd':
+        return True
+    for prefix, count in (('/usr/bin/wc -l ', 1), ('/usr/bin/diff -u ', 2)):
+        if command.startswith(prefix):
+            names = command[len(prefix):].split(' ')
+            return len(names) == count and all(
+                re.fullmatch(r'[A-Za-z0-9_.][A-Za-z0-9_./-]*', name)
+                and literal(root, name).is_file() for name in names)
+    return False
+
+
 def guard(event, standalone=False):
     role = event.get('agent_type', '')
     if not role:
@@ -167,12 +180,13 @@ def guard(event, standalone=False):
                 'outside assigned files: stop before editing and report the required change')
     elif tool in SHELLS:
         require(tool == 'Bash' and role != 'documentation-steward' and not args.get('dangerouslyDisableSandbox')
-                and any(command == shlex.join(argv) for argv in commands),
-                'use only exact assigned checks, no shell edits or wrappers; use Read or request Scout evidence')
+                and (any(command == shlex.join(argv) for argv in commands) or _diagnostic(root, command)),
+                'use exact assigned checks, literal read-only diagnostics or native read tools')
     else:
         target = args.get('subagent_type', '')
         if not standalone:
-            target = target.removeprefix('agad:')
+            require(target.startswith('agad:'), 'use the installed AGAD role')
+            target = target[5:]
         require(role != 'test-worker' and (target == 'scout' or (role == 'test-engineer' and target == 'test-worker')),
                 'not an eligible delegation')
 
