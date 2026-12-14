@@ -1,12 +1,9 @@
 ---
-description: Run AGAD automated outcome verification under provisional developer approval
-argument-hint: Approved contract outcomes to verify
+description: Plan verification from an authorized contract or verify a candidate after separate test authorization.
 ---
 
-# AGAD test
+Follow `skills/agad-test/SKILL.md` from the active AGAD installation. Determine whether the request is for read-only planning or authorized verification before assigning work.
 
-Task: $ARGUMENTS
+## Developer request
 
-After business review or a Developer-approved candidate-specific waiver and either explicit provisional approval or verified eligible standing-policy test authorization, delegate testing of the exact unchanged candidate. Early scenario planning permits no test writing or execution. Mandatory checks and invariant coverage cannot be omitted; final acceptance remains the Developer’s authority, with prior standing authorization only for eligible technical work.
-
-Use the installed test-engineer role with its own model, effort and permission boundaries; never substitute a generic worker. If unavailable, stop and report. The role definition specifies responsibilities, evidence and restrictions.
+$ARGUMENTS

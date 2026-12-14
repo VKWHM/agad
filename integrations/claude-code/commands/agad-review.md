@@ -1,12 +1,9 @@
 ---
-description: Run an independent AGAD Business Review on the candidate implementation
-argument-hint: Candidate commit, diff, or scope to review
+description: Derive independent business scenarios and assess an AGAD candidate against approved outcomes.
 ---
 
-# AGAD review
+Follow `skills/agad-review/SKILL.md` from the active AGAD installation. Route the candidate to Business Reviewer. Keep implementation evidence out of scenario derivation.
 
-Task: $ARGUMENTS
+## Developer request
 
-Obtain an independent scenario-first business review of the exact candidate; return findings to the Developer for disposition. A waiver remains candidate-specific and Developer-approved.
-
-Use the installed business-reviewer role with its own model, effort and permission boundaries; never substitute a generic worker. If unavailable, stop and report. The role definition specifies responsibilities, evidence and restrictions.
+$ARGUMENTS

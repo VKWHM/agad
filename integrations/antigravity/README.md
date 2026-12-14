@@ -4,7 +4,7 @@ Native **Markdown custom agents** for Antigravity CLI (`agy`). This is an instru
 
 ## Install and start
 
-From the AGAD checkout, install into an existing project (the installer refuses to overwrite different agent files or an existing root `AGENTS.md`):
+From a full AGAD checkout, install into an existing project. The installer copies named roles to `.agents/agents/`, `agad-agy` skills to `.agents/skills/` and governing references to `.agents/agad/docs/`. It refuses conflicting files and preserves existing root `AGENTS.md`.
 
 ```sh
 bash integrations/antigravity/scripts/install.sh /path/to/project
@@ -14,7 +14,7 @@ agy --agent agad-architect --model gemini-4-argon-high
 
 Or use `bash /path/to/agad/integrations/antigravity/scripts/launch.sh architect` **from the target project directory** after installation. `launch.sh` also supports `implementer`, `business-reviewer`, `test-engineer` and `scout` for individual direct sessions. In an existing project, **merge** `integrations/antigravity/AGENTS.md` into its current `AGENTS.md` yourself; the installer does not replace it.
 
-Open `/agents` to inspect available agents. The `agad-architect` main agent can delegate via `invoke_subagent` as appropriate. Implementer, Test Engineer and Business Reviewer may use optional read-only Scout assistance where native nested invocation is supported; they remain responsible for their own role output. Read-only roles retain the no-shell tool boundary because the adapter has no verified read-only shell mode. Do not invoke Test Engineer to write/run tests before the Developer's provisional approval; independent early **scenario planning only** is allowed.
+Open `/agents` to inspect available agents. The `agad-architect` main agent can delegate via `invoke_subagent`. Scout assistance is optional where nested invocation is supported. Read-only roles have no shell because the adapter has no verified read-only shell mode.
 
 ## Requested model preferences
 
@@ -31,17 +31,9 @@ We interpreted "Gemini Argon 4" as **Gemini 4 Argon High**, "Gemini 3.8 High" as
 
 **Important Antigravity limitation:** As of the documented CLI custom-agent schema (October 2026), nested agents only accept `model: inherit|flash|pro`, not exact model IDs or per-role thinking levels. A `flash` subagent **is not guaranteed to run** at the High/Medium/Low effort in the table. To pin models exactly, launch each role as its own interactive/main session using `scripts/launch.sh <role>` and manually carry over the natural-language handoff. This is not transparent delegated-agent pinning. The profiles require account/model availability (check `agy models`); the scripts deliberately do not silently substitute an unavailable model.
 
-## Human-led workflow
+## Working with AGAD
 
-1. **Dialogue:** Developer ↔ Architect clarifies outcomes and domain vocabulary, including unresolved business questions. Scout may research only.
-2. **Contract:** Architect teaches back intent; Developer explicitly approves a versioned Living Domain Contract (requirements, boundaries, invariants, scope and checks).
-3. **Implementation:** Implementer makes the smallest complete change allowed by the contract, verifies locally and returns a Markdown candidate report.
-4. **Business review:** Reviewer derives scenarios from the contract **before** inspecting code. Developer resolves findings. Only the Developer can grant a candidate-specific trivial waiver.
-5. **Provisional approval:** Developer approves exact candidate **for testing**.
-6. **Independent tests:** Test Engineer writes and runs tests on approved outcomes, reporting real results and gaps; no production edits.
-7. **Code review and acceptance:** Developer reviews actual diff and evidence, then explicitly accepts or requests a repair/revision.
-
-Technical repairs produce a fresh candidate and repeat downstream review/waiver, provisional approval, mandatory checks and final acceptance. The reviewer may focus on the actual delta and affected business outcomes while preserving scenario-first independence. Exploratory messages need only task-relevant context; formal handoffs retain exact bindings. Changed business intent requires a fresh contract. A failed test doesn't authorize its own expected behavior.
+Use [coordination and recovery](skills/agad-agy/SKILL.md) with the Architect. Load [contract dialogue](skills/agad-agy-contract/SKILL.md), [business review](skills/agad-agy-review/SKILL.md) and [verification](skills/agad-agy-test/SKILL.md) as needed. The [core workflow](../../docs/workflow.md) defines the gates, including the distinction between early scenario planning and authorized execution.
 
 ### Natural-language handoff example
 
@@ -65,15 +57,9 @@ The source of truth remains AGAD's [core workflow](../../docs/workflow.md), [rol
 
 References: [Antigravity custom agents](https://www.agy.dev/docs/subagents/), [Antigravity CLI model flags](https://www.agy.dev/docs/cli/headless/), [Antigravity workspace rules](https://www.agy.dev/docs/rules/).
 
-## Checks
+## Validation
 
-```sh
-python3 -m unittest discover -s integrations/antigravity/tests -v
-python3 -m unittest discover -s tests -v
-python3 tools/validate.py examples/accepted.toml
-```
-
-Run an interactive `agy` smoke test on an authenticated, supported host; these static tests do **not** establish effective subagent model selection or governance enforcement.
+Validate the reference record from the AGAD root with `python3 tools/validate.py examples/accepted.toml`. Use an interactive `agy` session on an authenticated, supported host to inspect runtime behavior; record validation does not establish effective subagent model selection or governance enforcement.
 
 ### Optional risk-based authority
 
