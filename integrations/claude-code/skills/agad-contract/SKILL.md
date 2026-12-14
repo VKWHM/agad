@@ -15,9 +15,48 @@ Separate missing mechanics from missing meaning. Whether a clock can be controll
 
 ## Resolve consequential choices in conversation
 
-Ask the Developer directly in the active conversation. Use `AskUserQuestion` when a picker helps. Never leave an unanswered decision in a file in place of asking. Describe a concrete scenario and compare options on that same scenario. Include consequences in the selectable answers, recommend an option and expose assumptions. Settle choices that constrain others first. Group independent questions and record attributed answers afterward.
+Use this approach for contract choices, review findings, gaps and acceptance. Resolve routine technical details within your authority. Ask directly in the active conversation when the Developer’s judgment changes the outcome. Never leave a pending decision in a file in place of asking.
 
-> Checkout timed out while the bank was processing payment. Should we wait for confirmation, delaying a retry, or allow an immediate retry that could charge twice? I recommend waiting if we cannot deduplicate charges.
+### Reveal detail as needed
+
+Lead with the decision in the Developer’s own terms. Name who is affected, what happens today and what would change. Distinguish verified facts from assumptions. Explain any essential technical term where it first appears.
+
+- **For a familiar, reversible choice**, a short question and the main consequence of each option usually suffice.
+- **When a wrong choice could cause lasting harm**, show a realistic failure or boundary case before asking, even if the Developer sounds confident. Explain who bears the cost, what can be undone and what would be lost. Keep material risks visible in the first explanation.
+- **When the Developer wants more detail or seems unsure**, focus on the missing piece. Walk through a concrete example, use a small table for trade-offs or draw a timeline when order matters. Offer technical reasoning and source references as a deeper layer. If the first explanation failed, change the example or perspective.
+
+### Ask for the outcome
+
+Ask one concrete question at a time, starting with the choice that constrains the others. Compare plausible options using the same people, facts and time frame. Give each option a visible benefit and cost where applicable. With `AskUserQuestion`, put the distinguishing consequence in each selectable answer so the choice makes sense even if surrounding text is collapsed. Leave room for a different answer or a request for explanation.
+
+Explain which option you recommend, the Developer goal it serves and what assumption would change your recommendation. Keep the recommendation distinct from the facts. A request for an explanation leaves the decision open.
+
+### Check understanding through the consequences
+
+After the answer, state the observable rule you would apply. For consequential choices, vary one detail and show what the answer would mean in that case. Check for a surprising implication, a conflict with an earlier promise or two plausible readings that lead to different outcomes. Never extend an answer to a new situation without evidence that the rule covers it.
+
+- **Clear and consistent.** Include the interpretation in the next summary or existing approval request. Invite correction without adding a confirmation step.
+- **Ambiguous or conflicting.** Show the two possible results in plain language. Ask only about the distinction that changes the outcome. Keep the affected rule unknown until resolved or explicitly excluded. Preserve the original answer and attribute clarifications separately.
+- **Clear disagreement with your recommendation.** Respect the Developer’s choice. Disagreement alone is no evidence of misunderstanding.
+
+### Example of resolving a misunderstanding
+
+> A seat is held until 10:00. Maya clicks “Book” just before 10:00, but her request reaches us a second later. Should she still have priority?
+>
+> - **Use the arrival time.** Others can book at 10:00. Maya could lose the seat because of a slow connection.
+> - **Allow a short grace period.** Maya has extra time, but everyone else waits longer for the seat.
+>
+> I recommend using arrival time if the priority is to make seats available exactly when the hold ends.
+
+Suppose the Developer says, “Give her extra time, but release the seat at 10:00.” Show the consequence before turning that answer into a rule.
+
+> At 10:00, Leo books the seat. A second later Maya’s request arrives. Should we have held the seat for Maya, or should Leo keep it and Maya get it only if it’s still free?
+
+If the Developer chooses Leo, include the result in the existing teach-back.
+
+> At 10:00 Maya loses her exclusive hold. Her late request can still succeed if the seat is free. It cannot displace Leo’s completed booking.
+
+## Check the scope
 
 Challenge material boundaries, ownership, retries, partial failures and migration. Split independently deliverable changes only when their combined invariants remain protected. Keep atomic transitions together.
 
