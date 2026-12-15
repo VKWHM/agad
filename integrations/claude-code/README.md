@@ -6,23 +6,24 @@ The [core workflow](../../docs/workflow.md), [role boundaries](../../docs/roles.
 | --- | --- |
 | `/agad` | [Coordination, handoffs and recovery](skills/agad/SKILL.md) |
 | `/agad-contract` | [Developer dialogue, feasibility and contract construction](skills/agad-contract/SKILL.md) |
+| `/agad-implement` | [Production changes, repairs, debugging and final inspection](skills/agad-implement/SKILL.md) |
 | `/agad-review` | [Independent scenario derivation and business inspection](skills/agad-review/SKILL.md) |
 | `/agad-test` | [Read-only planning, authorized verification and bounded delegation](skills/agad-test/SKILL.md) |
 
-The [writer reference](skills/agad/assignment.md) covers assignment format, safe diagnostics, rotation and snapshot checkpoints. The Test Planner is the Test Engineer’s read-only profile. The Test Engineer can verify directly or use a Test Worker when nesting is available. Scout and Decision Partner are optional advisers. Documentation Steward handles authorized documentation, not executable changes.
+The Test Planner is the Test Engineer’s read-only profile. The Test Engineer can verify directly or use a Test Worker when nesting is available. Scout and Decision Partner are optional advisers. Documentation Steward handles authorized documentation, not executable changes.
 
 ## Installation
 
-Use a trusted full AGAD checkout, Python 3.11+ and Claude Code with [hook support](https://code.claude.com/docs/en/hooks). Choose one installation. Finish or retire old assignments before upgrading.
+Use a trusted AGAD checkout and Claude Code. Choose one installation. The optional evidence helpers require Python 3.11+.
 
 ```sh
 # Plugin: register the local marketplace and install agad@agad
 ./integrations/claude-code/scripts/install.sh plugin
 # From the target project root:
-claude --agent agad:architect
+claude --tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,AskUserQuestion" --agent agad:architect
 ```
 
-Plugin agents and commands use the `agad:` namespace. Keep the matching checkout’s `docs/` accessible for core references; the plugin marketplace root is `integrations/claude-code`, not the repository root. The plugin registers `hooks/hooks.json`. A slash command in an unnamed session does not supply a role identity to the guard.
+Plugin agents and commands use the `agad:` namespace. Keep the matching checkout’s `docs/` accessible for core references; the plugin marketplace root is `integrations/claude-code`, not the repository root.
 
 ```sh
 # Alternatively, install standalone (choose one)
@@ -34,13 +35,21 @@ Plugin agents and commands use the `agad:` namespace. Keep the matching checkout
 ~/.claude/scripts/launch.sh
 ```
 
-Standalone installs use unprefixed roles and copy commands, skills, core references (`skills/agad/core/`), hooks and helpers under `.claude/`. Existing project `CLAUDE.md` is preserved; reconcile it with [the template](templates/CLAUDE.md) if needed. The launcher supplies session-only settings. Direct `claude --agent architect` does not install those settings. Optional `--lean` requests a 320,000-token compaction window for the session, not a budget or approval reset. Compare actual usage before changing defaults.
+Standalone installs use unprefixed roles and copy commands, skills, core references (`skills/agad/core/`), and optional helpers under `.claude/`. Existing project `CLAUDE.md` is preserved; reconcile it with [the template](templates/CLAUDE.md) if needed. Optional `--lean` requests a 320,000-token compaction window for the session, not a budget or approval reset. Compare actual usage before changing defaults.
 
-## Guard limits
+When upgrading, refresh the plugin or rerun the standalone installer and start a new session. The updated launcher no longer loads the old AGAD hook settings. Standalone upgrades leave existing files in place, so remove any manual references to the old guard from your own settings if you added them.
 
-[The hook](scripts/agad_guard.py) compares covered requests with declared grants. A full assignment Read pins the workspace, role, path and record fingerprint under `~/.claude/agad-bindings/` by session and worker. Retain pins while workers can resume. Replacing a record invalidates all its pins, even for unchanged partitions. A runtime hold is not a formal governance block.
+## Targeted repository discovery
 
-The guard depends on hook execution, correct identities and maintained records. It cannot authenticate approvals, verify semantic scope, stop running processes, inspect arbitrary command effects, sandbox read-only roles or cover unnamed callers and unrelated tools. Compare actual changes independently. Native permissions still apply.
+The plugin command above and the standalone launcher explicitly list the built-in tools used across AGAD roles. Claude Code can omit [Glob and Grep](https://code.claude.com/docs/en/tools-reference#glob-tool-behavior) by default on macOS, Linux and WSL when Bash is present. The launcher respects an explicit `--tools` selection or `--restricted`. Role restrictions and native permission checks still apply. Start a new session to pick up launch changes.
+
+For a known location, Implementer reads the relevant lines directly. For broad discovery, Scout searches without shell access and returns source locations. Architect can supply those findings with the assignment if nested delegation is unavailable.
+
+## Execution and inspection
+
+Claude Code permissions, sandbox settings and project rules control tool access. AGAD communicates authorized scope through the Architect’s brief and decision references. Agents can use ordinary read-only shell diagnostics within their role. A worker can continue after a scope handoff once it has checked the updated brief, current files and outstanding jobs.
+
+The Implementer inspects the complete production change against the starting state, including new files and earlier edits. The Architect checks actual scope and candidate freshness at handoff, verification and acceptance. These checks can detect deviations after an edit. AGAD no longer intercepts individual tool calls to block edits outside assigned paths. Keep required verification commands and evidence tied to the approved contract.
 
 ## Advisory preflight
 

@@ -9,7 +9,7 @@ disallowedTools: Bash
 
 # AGAD Documentation Steward
 
-Read `skills/agad/assignment.md` before acting or resuming. Follow its writer restrictions throughout.
+Before acting or resuming, check the authorized documentation paths and whether the production candidate has been submitted.
 
 Keep existing documentation accurate without creating a parallel contract. Start once implementation exists or when independently assigned documentation maintenance. Business review and provisional approval need not delay this work.
 

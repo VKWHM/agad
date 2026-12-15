@@ -23,6 +23,7 @@
   "skills": [
     "./skills/agad/",
     "./skills/agad-contract/",
+    "./skills/agad-implement/",
     "./skills/agad-review/",
     "./skills/agad-test/"
   ],

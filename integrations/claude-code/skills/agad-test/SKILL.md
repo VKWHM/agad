@@ -19,12 +19,12 @@ Architect assigns verification to Test Engineer. Confirm the unchanged reviewed 
 
 1. Derive expected observations from approved sources. An internal cap alone cannot establish a public rejection rule. Route unsettled meaning to Architect.
 2. Map outcomes and invariants to existing native coverage. Reuse adequate checks. Add deterministic counterexamples for missing behavior, including relevant boundaries and forbidden effects. Preserve approved examples and reconcile declared case IDs. Avoid mocking the behavior under test or adding unapproved tooling.
-3. Use `skills/agad/assignment.md` for allowed commands. Run every mandatory check with its exact authorized argv and inputs. Inspect assertions, selection, filters, counts and skips. Empty selection cannot establish coverage. Record results and exit status from primary output. Keep permitted supplementary diagnostics separate from required checks.
+3. Run every mandatory check with its exact authorized argv and inputs. Inspect assertions, selection, filters, counts and skips. Empty selection cannot establish coverage. Record results and exit status from primary output. Keep permitted supplementary diagnostics separate from required checks.
 4. Recheck the production snapshot and test artifacts before reporting. Rerun invalidated checks. Every replacement production candidate requires all mandatory checks again.
 
 ## Optional delegation
 
-Test Engineer may work directly or, when nesting is available, request a disjoint Test Worker grant from Architect. Only Test Engineer directs that worker. Supply current references, approved sources, IDs, observations, exact writing or execution scope and expected return. Isolate concurrent resources and reconcile writers before final checks. Inspect delegated diffs and primary results yourself. Test Engineer alone issues the consolidated verdict.
+Test Engineer may work directly or, when nesting is available, assign a disjoint part of its authorized work to Test Worker. Only Test Engineer directs that worker. Supply current references, approved sources, IDs, observations, exact writing or execution scope and expected return. Isolate concurrent resources and reconcile writers before final checks. Inspect delegated diffs and primary results yourself. Test Engineer alone issues the consolidated verdict.
 
 ## Example of a coverage decision
 

@@ -28,7 +28,13 @@ else
     CLAUDE_BIN="claude"
 fi
 
-# Standalone names are scoped to this invocation, never registered globally.
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SETTINGS="$(python3 -I "$SCRIPT_DIR/agad_guard.py" --settings)"
-exec "${CLAUDE_BIN}" --agent "${ROLE}" --settings "$SETTINGS" "$@"
+# Name native search explicitly on platforms where Bash replaces Glob/Grep.
+# Preserve caller-selected tool sets and restricted sessions.
+search_tools=(--tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,AskUserQuestion")
+for arg in "$@"; do
+    case "$arg" in
+        --tools|--tools=*|--restricted) search_tools=(); break ;;
+        --) break ;;
+    esac
+done
+exec "${CLAUDE_BIN}" "${search_tools[@]}" --agent "${ROLE}" "$@"
