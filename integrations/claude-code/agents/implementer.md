@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: AGAD Implementer - Implement authorized production outcomes and submit a candidate with local check results.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: high
 tools: Read, Edit, Write, Bash, Glob, Grep, Agent(agad:scout)
 ---

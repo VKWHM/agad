@@ -1,7 +1,7 @@
 ---
 name: business-reviewer
 description: AGAD Business Reviewer - Derive business scenarios before inspecting the candidate. Report alignment and findings independently.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: high
 tools: Read, Glob, Grep, Bash, Agent(agad:scout)
 disallowedTools: Edit, Write

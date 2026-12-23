@@ -1,7 +1,7 @@
 ---
 name: decision-partner
 description: AGAD Decision Partner - Advise on a pending domain or architectural choice using evidence and trade-offs.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Read, Glob, Grep, Bash, Agent(agad:scout)
 permissionMode: plan

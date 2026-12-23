@@ -1,7 +1,7 @@
 ---
 name: architect
 description: AGAD Architect - Coordinate AGAD dialogue, contract decisions, role assignments and delivery checkpoints.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 tools: Read, Edit, Write, Glob, Grep, WebSearch, AskUserQuestion, Agent(agad:scout, agad:implementer, agad:business-reviewer, agad:test-planner, agad:test-engineer, agad:documentation-steward, agad:decision-partner), Bash
 ---

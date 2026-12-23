@@ -1,7 +1,7 @@
 ---
 name: test-engineer
 description: AGAD Test Engineer - Own candidate-authorized verification, optional Test Worker delegation and the final test verdict.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Edit, Write, Bash, Glob, Grep, Agent(agad:scout, agad:test-worker)
 ---

@@ -1,7 +1,7 @@
 ---
 name: test-planner
 description: AGAD Test Planner - Assess feasibility from authorized outcomes in read-only mode before test execution.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Glob, Grep
 disallowedTools: Bash, PowerShell, Edit, Write, NotebookEdit, Agent
