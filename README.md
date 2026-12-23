@@ -1,6 +1,6 @@
 # AGAD — Architecture-Governed Agentic Development
 
-**Guide AI coding agents as you develop, not only before you develop.**
+**Guide AI coding agents from the first design decision through the final code review.**
 
 AGAD is a developer-led way to build software with AI coding agents. It separates understanding a problem, designing a solution, implementing it, reviewing business behavior and verifying results.
 
@@ -67,43 +67,53 @@ Instead of asking one agent to take a feature from prompt to completion, AGAD as
 | Decide business behavior, approve architecture, review code and accept changes | **Developer (human)** |
 | Clarify intent, propose a design and coordinate the work | Architect |
 | Investigate existing code and architectural precedents | Scout (optional) |
-| Implement the approved change | Implementer |
+| Implement approved outcomes, run local checks and inspect the complete change | Implementer |
 | Independently explore business scenarios and identify inconsistencies | Business Reviewer |
-| Verify approved outcomes with tests | Test Engineer |
+| Plan scenarios and independently verify approved outcomes | Test Engineer |
 | Keep authorized documentation aligned with the implementation | Documentation Steward |
 
-The central artifact is the **Living Domain Contract**: a compact, versioned description of what a change should do, why, the vocabulary it uses, its invariants and architecture, and the boundaries of authorized work. It distinguishes developer-confirmed requirements, verified existing behavior, explicitly delegated decisions and unresolved questions.
+The **Living Domain Contract** records the intended behavior, rationale, vocabulary, architecture, invariants and scope of a change. It distinguishes your decisions, existing behavior supported by evidence, choices you delegated and questions that remain open. Each approved revision is immutable.
 
-The contract evolves through feedback rather than trying to specify everything in advance. The Architect keeps the guidance current: when a material question emerges during implementation, review or testing, it returns to the developer through dialogue. The resulting decision is recorded in the contract, approved when it changes the agreed scope or meaning, and passed to the relevant agents before dependent work continues. Routine technical choices remain delegated within approved boundaries.
+The Architect investigates what the repository can answer and brings consequential choices to you. It explains the trade-offs using a concrete example and shows how your answer would apply if one detail changed. You can correct a misunderstanding before it becomes an implementation rule.
 
-This is how AGAD provides continuous guidance without requiring the developer to supervise every line of code.
+### The default workflow
 
 ```mermaid
 flowchart TD
-  D["Developer ↔ Architect: clarify intent"] --> C["Developer approves contract"]
-  C --> I["Implementer: production code"]
-  I --> B["Business review or explicit trivial-change waiver"]
-  B --> A["Developer ↔ Architect: resolve findings"]
+  D["Developer and Architect clarify intent"] --> C["Developer approves a contract revision"]
+  C --> I["Implementer builds, checks and inspects the change"]
+  C -.-> P["Optional read-only test planning"]
+  I --> B["Business review or eligible developer waiver"]
+  B --> A["Architect presents results and resolves findings with developer"]
   A -->|Meaning changes| D
-  A -->|Provisional approval| T["Test Engineer: verify outcomes"]
-  T -->|Technical defect| I
-  T -->|Unknown business behavior| D
-  T --> R["Developer: code review"]
+  A -->|Provisional approval| T["Test Engineer verifies the candidate"]
+  P -.->|Scenario evidence| T
+  T -->|Production defect| I
+  T -->|Test correction| T
+  T -->|Unknown behavior| D
+  T -->|Passing evidence| R["Developer reviews the diff and results"]
   R -->|Changes requested| D
   R -->|Final acceptance| F["Accepted"]
 ```
 
-By default there are three distinct human checkpoints:
+The three human checkpoints authorize different work.
 
-1. **Contract approval** — authorization to implement the agreed change.
-2. **Provisional approval** — authorization to test writing and execution on the specific production candidate after business review or an explicit waiver.
-3. **Final acceptance** — the developer accepts the exact tested delivery after reviewing the code and evidence.
+1. **Contract approval** allows implementation and read-only test planning for the approved revision.
+2. **Provisional approval** allows the Test Engineer to write and run tests for the exact production candidate. The Business Reviewer first derives scenarios from the contract, then inspects the candidate. Only the developer can waive that review for a specific trivial technical change with no business or architectural impact.
+3. **Final acceptance** follows human review of the tested delivery, including its actual code diff, check results, deviations and remaining risks.
 
-Test scenario planning can start earlier, from the approved contract. Documentation can be maintained once implementation exists, without introducing another approval gate. A changed production candidate requires fresh review (or an eligible explicit candidate-specific waiver), provisional approval, mandatory verification and final acceptance. Repeated review depth is proportionate to the actual change; prior review evidence can inform, but not replace, the fresh review. A change in intended behavior also requires a revised contract.
+An optional [standing policy](docs/risk-policy.md) can authorize eligible checkpoints individually. Policy authorization for testing requires an independent, aligned review with zero findings. A waiver still requires human provisional approval.
 
-**Governance is not a debugging script.** Agents choose how to investigate, plan, use tools and manage context within approved boundaries. Only decisions that affect approved meaning, architecture, scope or acceptance return to the developer; independent review and verification remain mandatory; only eligible standing policy replaces individual human checkpoints. See the [execution-autonomy evaluation plan](docs/execution-autonomy-evaluation.md).
+### What happens when something changes?
 
-Exploratory research and advisory exchanges need only task-relevant context; formal handoffs and approval records retain exact bindings and evidence. The roles are responsibilities, not a requirement to run many agents simultaneously. Keep work small, reuse existing architecture and make review depth proportionate to risk. See the [workflow](docs/workflow.md) and [role contracts](docs/roles.md) for precise rules.
+| Situation | How work continues |
+| --- | --- |
+| Production code violates an approved rule | Repair under the same revision. The replacement candidate needs fresh review or an eligible waiver, test authorization, mandatory checks and acceptance. |
+| A test is wrong and production is unchanged | Correct the test under the existing authorization and report fresh evidence for the updated delivery. |
+| Intended behavior, architecture or scope changes | Return to the developer, revise the affected parts of the contract and obtain approval before dependent work continues. |
+| A session is interrupted | Recover the decisions, current files, outstanding work and evidence. Reuse valid approvals and results. A formal block has its own [resume procedure](docs/workflow.md). |
+
+Agents choose how to investigate, plan and debug within the approved scope. A research question can be brief. A [formal handoff](docs/handoffs.md) must identify the applicable decisions, scope and exact artifacts. Documentation can proceed alongside review once implementation exists. See the [role contracts](docs/roles.md) for details.
 
 ## 4. What does a real change look like?
 
@@ -111,7 +121,7 @@ Suppose you want to add cancellation of draft reservations.
 
 1. The Architect examines the existing lifecycle and clarifies that sent reservations must retain their current behavior. You approve the contract.
 2. The Implementer adds draft cancellation within the agreed scope.
-3. The Business Reviewer discovers an unanswered scenario: what if a reservation is already cancelled?
+3. The Business Reviewer finds an unanswered question. The Architect asks, “The cancellation succeeded, but the customer lost their connection before seeing the response. When they try again, should they see success or an error?”
 4. You decide that repeated cancellation should succeed without additional effects. The Architect revises the contract, you approve it, and the implementation and review are updated.
 5. You provisionally approve the new candidate. The Test Engineer reuses the draft and sent reservation tests and adds one for repeated cancellation (R3). The results show that both requests succeed but cancellation takes effect only once.
 6. You review the actual diff and test results, then accept the change or request revisions.
@@ -135,9 +145,9 @@ cd agad
 
 | Integration | Approach |
 | --- | --- |
-| [Codex](integrations/codex/README.md) | Native plugin, skills and role agents; instruction-guided workflow with sandbox support |
-| [Claude Code](integrations/claude-code/README.md) | Native plugin, skills, commands and role-specific tool restrictions |
-| [Antigravity CLI](integrations/antigravity/README.md) | Markdown custom agents and natural-language handoffs |
+| [Codex](integrations/codex/README.md) | Start with `$agad`. The installer provides named agents, skills and core references. |
+| [Claude Code](integrations/claude-code/README.md) | Start with the Architect and use `/agad` for coordination. Plugin and standalone installations are available. |
+| [Antigravity CLI](integrations/antigravity/README.md) | Start with `agad-architect`. Named agents use `agad-agy` skills and natural-language handoffs. |
 | [Oh My Pi](integrations/oh-my-pi/README.md) | Experimental plugin with machine-checked workflow transitions and scoped delegation |
 
 Start your Architect session with one small feature, for example:
@@ -145,6 +155,22 @@ Start your Architect session with one small feature, for example:
 > Help me implement reservation cancellation. First inspect our existing lifecycle and architectural conventions. Let's agree on the business behavior and scope before changing code.
 
 Discuss the proposal, correct misunderstandings and approve the contract when it reflects your intent. Follow the human checkpoints through implementation, review, testing and acceptance.
+
+### Working in Claude Code
+
+The [Claude Code setup guide](integrations/claude-code/README.md#installation) covers both installation modes and command names. The Architect coordinates the full workflow. You can also enter at a specific phase under the same authorization rules.
+
+| Command | When to use it |
+| --- | --- |
+| [`/agad`](integrations/claude-code/skills/agad/SKILL.md) | Start a change, resume interrupted work or route a repair. |
+| [`/agad-contract`](integrations/claude-code/skills/agad-contract/SKILL.md) | Compare options, clarify consequences and agree on a revision. |
+| [`/agad-implement`](integrations/claude-code/skills/agad-implement/SKILL.md) | Build or repair approved production behavior and inspect the resulting diff. |
+| [`/agad-review`](integrations/claude-code/skills/agad-review/SKILL.md) | Request independent business review of a specific candidate. |
+| [`/agad-test`](integrations/claude-code/skills/agad-test/SKILL.md) | Assess feasibility early or verify an authorized candidate. |
+
+For a small edit, the Implementer can go straight to the relevant code. For a change spanning components, it first checks the assumption most likely to force rework. Scout can locate callers and fixtures across packages. The Implementer checks the critical paths directly, runs appropriate local checks and reports what remains unverified.
+
+The read-only Test Planner can identify missing fixtures or observations before implementation. After test authorization, the Test Engineer can delegate bounded tasks to a Test Worker and remains responsible for the verification verdict.
 
 ### With another coding tool, or manually
 
@@ -157,7 +183,7 @@ AGAD's core does not require a particular harness. You can use the specification
 
 ### What is actually enforced?
 
-AGAD defines governance obligations; it does not universally enforce them. Instruction-guided integrations depend on agents following instructions and the developer maintaining the gates. Oh My Pi provides additional runtime checks.
+Enforcement varies by integration. In Claude Code, native permissions and sandbox settings control tool access. Agents communicate scope through the Architect’s brief and use ordinary read-only diagnostics. AGAD no longer intercepts each tool call or requires a separate assignment file. The Implementer and Architect compare actual changes with the approved scope, so an out-of-scope edit may only be detected after it happens. Oh My Pi provides additional runtime checks.
 
 The reference validator checks record structure, declared authority, ordering and evidence freshness. It cannot authenticate the developer, inspect the production diff or prove business correctness.
 
@@ -167,7 +193,6 @@ Run the reference example with Python 3.11+ (standard library only):
 
 ```sh
 python3 tools/validate.py examples/accepted.toml
-python3 -m unittest discover -s tests -v
 ```
 
 Python is used for reference validation, not a requirement for software built with AGAD.
@@ -197,9 +222,8 @@ You do not need to have a complete solution to start a discussion. Questions, co
 - [Governance rules](docs/governance.md) and [source invariant audit](docs/invariants.md)
 - [Domain-driven design grounding](docs/ddd-grounding.md) and [recorded decisions](docs/decisions.md)
 - [Machine-readable worked example](examples/accepted.toml)
+- [Risk-based approval and evaluation](docs/risk-policy.md)
+- [Execution autonomy evaluation plan](docs/execution-autonomy-evaluation.md)
+- [Comparing Claude Code runs](integrations/claude-code/evaluation.md) by time, token use, coverage and defects
 
 The core specifies responsibilities, workflow, contracts, escalation and governance. Tool-specific prompts, APIs, models and delegation mechanics belong in the integration directories.
-
-### Risk-based approval (opt-in)
-
-A Developer-approved project policy may authorize narrowly scoped technical work and clean non-critical testing without repeated human interruptions. Default human gates, independent review, protected financial/security/architectural decisions, and domain final acceptance remain. See [risk-based approval and evaluation](docs/risk-policy.md).

@@ -4,9 +4,18 @@ set -euo pipefail
 # AGAD Claude Code Launcher
 # Launches Claude Code with a specified AGAD agent persona (default: architect)
 
-ROLE="${1:-architect}"
-if [[ $# -ge 1 ]] && [[ "$1" =~ ^(architect|implementer|business-reviewer|test-engineer|scout|decision-partner)$ ]]; then
+ROLE=architect
+case "${1:-}" in
+    architect|implementer|business-reviewer|test-planner|test-engineer|documentation-steward|scout|decision-partner)
+        ROLE="$1"
+        shift
+        ;;
+esac
+
+# Opt in per session; leave Claude's window and stored settings alone otherwise.
+if [[ "${1:-}" == --lean ]]; then
     shift
+    set -- --autocompact 320000 "$@"
 fi
 
 if ! command -v claude >/dev/null 2>&1; then
@@ -19,4 +28,13 @@ else
     CLAUDE_BIN="claude"
 fi
 
-exec "${CLAUDE_BIN}" --agent "${ROLE}" "$@"
+# Name native search explicitly on platforms where Bash replaces Glob/Grep.
+# Preserve caller-selected tool sets and restricted sessions.
+search_tools=(--tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,AskUserQuestion")
+for arg in "$@"; do
+    case "$arg" in
+        --tools|--tools=*|--restricted) search_tools=(); break ;;
+        --) break ;;
+    esac
+done
+exec "${CLAUDE_BIN}" "${search_tools[@]}" --agent "${ROLE}" "$@"

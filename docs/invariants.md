@@ -14,28 +14,28 @@ The current direct answers also authorize the bounded project-specific [risk pol
 
 ## Invariants and evidence
 
-| ID | Preserved invariant | Specification / automated evidence | Limit |
+| ID | Preserved invariant | Specification / record evidence | Limit |
 | --- | --- | --- | --- |
-| I01 | Developer owns intent, business decisions, architecture approval and final acceptance | roles; G01; agent-approval and human-rejection conformance tests | Identity requires runtime verification |
-| I02 | Architect is the direct interactive primary partner and coordinator; no separate Orchestrator | roles, principles, handoffs; unknown-role rejection tests | Interaction quality is a role obligation |
-| I03 | Human reviews generated code by default; only eligible technical policy acceptance is exempt; Business Reviewer is not a code reviewer | roles; G09; code-review-required test | Checker cannot perform the human review |
-| I04 | Developer ↔ Architect → approved contract → Implementer → business review → Architect ↔ Developer → Test Engineer → human code review/acceptance | workflow; state replay and gate-skipping tests | Trivial waiver is the explicit developer-authorized exception |
-| I05 | Business Reviewer discovers scenarios, distinguishes violations from possibilities and never decides semantics | roles, handoffs; G07; structured-finding and violation-disposition tests | Scenario completeness is judged through dialogue |
-| I06 | No agent invents business meaning; confirmed/existing/delegated/unknown remain distinct | principles; G04–G06; unknown/delegation tests | Classifying a business change requires domain judgment |
-| I07 | Existing architecture and behavior are preserved unless a change is approved; ordinary technical choices need no interrogation | principles, roles; existing-preservation test | Actual code boundaries need future repository enforcement |
-| I08 | Architect teaches back observable outcomes separately from recommended implementation; investigates before asking | principles; contract teach-back check/test | Semantic understanding cannot be proved by a reference |
+| I01 | Developer owns intent, business decisions, architecture approval and final acceptance | roles; G01 | Identity requires runtime verification |
+| I02 | Architect is the direct interactive primary partner and coordinator; no separate Orchestrator | roles, principles, handoffs | Interaction quality is a role obligation |
+| I03 | Human reviews generated code by default; only eligible technical policy acceptance is exempt; Business Reviewer is not a code reviewer | roles; G09 | Checker cannot perform the human review |
+| I04 | Developer ↔ Architect → approved contract → Implementer → business review → Architect ↔ Developer → Test Engineer → human code review/acceptance | workflow; state replay | Trivial waiver is the explicit developer-authorized exception |
+| I05 | Business Reviewer discovers scenarios, distinguishes violations from possibilities and never decides semantics | roles, handoffs; G07 | Scenario completeness is judged through dialogue |
+| I06 | No agent invents business meaning; confirmed/existing/delegated/unknown remain distinct | principles; G04–G06 | Classifying a business change requires domain judgment |
+| I07 | Existing architecture and behavior are preserved unless a change is approved; ordinary technical choices need no interrogation | principles, roles | Actual code boundaries need future repository enforcement |
+| I08 | Architect teaches back observable outcomes separately from recommended implementation; investigates before asking | principles; contract teach-back fields | Semantic understanding cannot be proved by a reference |
 | I09 | Compact versioned Living Domain Contract carries shared language, invariants, evidence and decision rationale across roles | template; contract fields and revision checks | Runtime must resolve immutable snapshots |
-| I10 | Developer feedback is reconciled through Architect and targeted amendments | principles, workflow, handoffs; revision-invalidates-approval test | Amendment content still needs developer review |
-| I11 | Technical defects can be corrected under unchanged approved semantics without reopening business decisions; fresh review depth follows change impact | G08, G15; repair tests; candidate-bound downstream gates repeat; eligible policy reapplied anew | A repair declaration is not proof of semantic equivalence or review sufficiency |
-| I12 | Test Engineer derives expectations from approved outcomes and never fixes production or weakens tests | roles; G09, G10, G14; actual check and invariant coverage tests | Filesystem and test-quality enforcement need runtime/human checks |
-| I13 | Failed/blocked verification is reported honestly; missing or failing mandatory checks cannot become PASS | G09; failed/blocked report tests; mandatory-check omission tests | Actual execution evidence must be verified externally |
-| I14 | Provisional approval permits testing, not final acceptance; developer can reject passing code | workflow; separate approval events; human-rejection test | Explicit human statement or eligible standing policy is required |
+| I10 | Developer feedback is reconciled through Architect and targeted amendments | principles, workflow, handoffs | Amendment content still needs developer review |
+| I11 | Technical defects can be corrected under unchanged approved semantics without reopening business decisions; fresh review depth follows change impact | G08, G15; candidate-bound downstream gates repeat; eligible policy reapplied anew | A repair declaration is not proof of semantic equivalence or review sufficiency |
+| I12 | Test Engineer derives expectations from approved outcomes and never fixes production or weakens tests | roles; G09, G10, G14 | Filesystem and test-quality enforcement need runtime/human checks |
+| I13 | Failed/blocked verification is reported honestly; missing or failing mandatory checks cannot become PASS | G09; recorded check results and report status | Actual execution evidence must be verified externally |
+| I14 | Provisional approval permits testing, not final acceptance; developer can reject passing code | workflow; separate approval events | Explicit human statement or eligible standing policy is required |
 | I15 | Risk-based lightweight work; optional Scout; bounded consequential findings, adaptive execution and task-relevant exploratory context; formal records retain bindings | principles, roles, handoffs | Resource efficiency has not been empirically measured |
-| I16 | Early scenario planning is permitted; test writing/execution still gated | G03, G13; planning allow/reject tests | Future runtime must distinguish planning from execution |
-| I17 | Trivial business-review waiver is explicit, human, candidate-specific and never a blanket shortcut | G01, G13; waiver role/risk/freshness/provisional-approval tests | Triviality is an evidenced developer judgment |
+| I16 | Early scenario planning is permitted; test writing/execution still gated | G03, G13 | Future runtime must distinguish planning from execution |
+| I17 | Trivial business-review waiver is explicit, human, candidate-specific and never a blanket shortcut | G01, G13 | Triviality is an evidenced developer judgment |
 | I18 | Stalled progress or new uncertainty is escalated directly; no invented numeric retry default | workflow, decisions, role rules; G12 | Semantic stall detection is operational, not implemented here |
-| I19 | Stop only affected work; preserve history and resume with fresh authority | workflow; block/resume and stale-evidence tests | Independent work uses independently scoped records |
-| I20 | New candidate or changed test artifacts cannot reuse stale acceptance evidence | G08, G16; candidate, report and delivery freshness tests | Runtime must verify artifact contents |
+| I19 | Stop only affected work; preserve history and resume with fresh authority | workflow; block and resume events | Independent work uses independently scoped records |
+| I20 | New candidate or changed test artifacts cannot reuse stale acceptance evidence | G08, G16; candidate, report and delivery bindings | Runtime must verify artifact contents |
 | I21 | Core stays independent of all harnesses; future model allocations do not become core dependencies | README, roles, AGENTS.md; no runtime/provider dependency | Harness adapters remain out of scope |
 | I22 | Ask decisions directly in active dialogue and record answers afterward | roles, workflow, AGENTS.md; direct questions answered in this audit | No file-based pending decision queue |
 
@@ -47,4 +47,4 @@ Removed redundant preservation approval; restored explicit teach-back, role safe
 
 ## Behavioral evidence (G19)
 
-The approved requirement supplies the meaning of each declared example. Replay checks the approval and report against the same snapshot, rejects duplicate or unknown IDs and prevents PASS with missing covered cases. Existing scoped gap and invariant rules still hold. The project must preserve trustworthy snapshots, check runner integrity and observe actual side effects. See [conformance cases](../tests/test_behavioral_examples.py).
+The approved requirement supplies the meaning of each declared example. Replay checks the approval and report against the same snapshot, rejects duplicate or unknown IDs and prevents PASS with missing covered cases. Existing scoped gap and invariant rules still hold. The project must preserve trustworthy snapshots, check runner integrity and observe actual side effects. See [behavioral examples](behavioral-testing.md).

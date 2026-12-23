@@ -62,17 +62,7 @@ Declaring `requirements[].examples` opts that revision into machine-checked case
 
 Run normal validation after recording evidence. The reference checker compares declarations. A party rewriting both the record and its digests can fabricate consistency. Keep authority and reviewed baselines outside the candidate's control. Replay cannot authenticate approval, inspect files or prove that assertions were effective.
 
-### Optional synthetic pilot
-
-From the AGAD root with Python 3.11 or later, run these commands.
-
-```sh
-python3 tools/validate.py examples/payment-retry.toml
-python3 examples/payment_retry.py
-python3 -m unittest discover -s tests -p test_behavioral_examples.py -v
-```
-
-The [fictional record](../examples/payment-retry.toml) illustrates declared decisions and evidence. The [small runner](../examples/payment_retry.py) reads the same examples and uses an in-memory ledger. The conformance suite injects an extra charge while keeping the response unchanged and checks that PAY-02 fails. This exercise covers serial retries only. It makes no provider calls and supplies no evidence about a deployed payment system.
+The [fictional payment record](../examples/payment-retry.toml) illustrates declared decisions and evidence for serial retries. `python3 tools/validate.py examples/payment-retry.toml` checks record consistency, not a deployed payment system.
 
 ## Evaluate before expanding
 

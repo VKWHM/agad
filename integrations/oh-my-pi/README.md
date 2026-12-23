@@ -61,8 +61,6 @@ For approvals, the human must explicitly select **Approve**. Free text such as â
 
 The consultation action and its pane are presentation-only: they never become a final answer. Mixed rich-dialog selections (multiple choices, or a choice combined with custom input) cannot approve; cancellation, timeout, returning from consultation or a Partner error leaves the question pending. Closing the pane cancels an active Partner request and discards no already-saved transcript turns. No consultation message, result or pane control grants approval.
 
-Run `python3 tests/smoke-ui.py` from this directory to exercise the real tmux pane lifecycle with a deterministic Partner fixture and no model calls. It requires installed `omp` and `tmux`.
-
 ### Review full checkpoint details
 
 Both rich checkpoint questions and fallback selectors include **Review full details**, alongside the original answer choices and Decision Partner action. Action labels receive numeric suffixes when necessary to avoid colliding with ordinary choices or each other. No details-view gate is required before answering.
@@ -126,23 +124,18 @@ The adapter stores snapshots under the namespaced OMP custom session entry `agad
 
 Use one independently scoped change per OMP session. Contracts must include only in-scope requirement records; keep excluded scenarios and questions in the rationale or human dialogue. Scope amendments require a new contract revision. Scopes must be nonempty for production and disjoint from test paths. Reserved `.git`, `.omp`, `node_modules` paths and symlink write paths are excluded. Edit dialects without one explicit `path` are rejected; the ordinary write tool remains available within approved scope.
 
-The adapter is local to this checkout and is not published to npm. This is a first technical implementation, not a claim that an entire production change has passed final human acceptance. Automated controller/dialog/permission tests and installed-host smoke scripts exist; their presence is not evidence that this UI change has passed them. A live model-driven coding and terminal-interaction acceptance session remains a developer responsibility.
+The adapter is local to this checkout and is not published to npm. A live model-driven coding and terminal-interaction acceptance session remains a developer responsibility.
 
 ## Validation
 
 ```sh
 bun run typecheck
-bun test
-python3 ../../tools/validate.py ../../examples/accepted.json
-python3 -m unittest discover -s ../../tests -v
-python3 scripts/smoke-rpc.py
+python3 ../../tools/validate.py ../../examples/accepted.toml
 ```
 
-`check-models.ts` checks exact registry/authentication availability without prompting a model. `smoke-rpc.py` loads the installed OMP host, verifies Architect mapping and command registration, and sends no model prompt. Session unit tests use SDK doubles so they verify isolation/delegation without spending model tokens. Dialog tests cover native chat routing, cancellation, timeout, free text and question identity; they do not claim physical terminal-key testing.
+The startup model check verifies exact registry/authentication availability without prompting a model. Static checks and record validation do not establish live model or terminal behavior.
 
-For the panel, explicit consultation action, readable checkpoint/details changes and SDK helper callback prerequisite repair, no tests or checks have been run during this implementation and no test files were changed. Verification is awaiting Test Engineer: migrate SDK doubles to the actual fifth-signal callback order, add consumer-visible regression coverage, and run `typecheck`, `adapter-tests`, `host-rpc-smoke` and `terminal-ui-smoke` (including narrow-width rendering, lifecycle refresh, action-label collisions, complete details/argv rendering, legacy pending questions, view/edit/cancel returning without approval and mixed-input fail-closed behavior). Source inspection is not a passing result, and no physical-terminal acceptance is claimed here.
-
-API references for the targeted upstream tag `v18.10.4`, commit `687892d1046ecaf18829b45f5b86928a308258f4`, are below. This UI implementation also read the installed host's widget, question/result and native text-wrapping APIs directly; source inspection is not runtime verification.
+API references for the targeted upstream tag `v18.10.4`, commit `687892d1046ecaf18829b45f5b86928a308258f4`:
 
 - [Extension API and tool execution signature](https://github.com/can1357/oh-my-pi/blob/v18.10.4/packages/coding-agent/src/extensibility/extensions/types.ts)
 - [Native ask dialog and Chat about this result](https://github.com/can1357/oh-my-pi/blob/v18.10.4/packages/tui/src/overlays/ask-dialog.ts)

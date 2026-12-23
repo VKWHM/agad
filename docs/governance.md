@@ -34,7 +34,7 @@ Changing files from JSON to TOML requires converting the contents. Preserve fiel
 
 Contracts contain intent, rationale, shared vocabulary, architecture boundaries, risk, change type, typed requirements, invariant IDs and required check IDs. Contract approval references Architect teach-back. Reports contain structured business findings and actual per-check results. Test gaps are authorized by a separate developer event before a PASS report cites them. A PASS label cannot override a failing or omitted mandatory check.
 
-The change event sequence, readable example and conformance tests specify the format together. Human transcript sources, artifact references and declared role identities are external evidence: the checker validates their consistency, not their truth. An arbitrary string is not authenticated approval; a future runtime must resolve and verify each source.
+The change event sequence and reservation record illustrate the format. Human transcript sources, artifact references and declared role identities are external evidence: the checker validates their consistency, not their truth. An arbitrary string is not authenticated approval; a future runtime must resolve and verify each source.
 
 Version 2 optionally supports [machine-checked case evidence](behavioral-testing.md#optional-version-2-record-fields). Discussing examples or protecting a critical outcome does not select this format. Agree on the need in the contract before declaring structured examples. New test infrastructure requires separate justification and explicit Developer-approved scope. The checker enforces declared evidence, not the choice of tooling or the authenticity of that decision.
 
