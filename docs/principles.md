@@ -23,6 +23,8 @@ Delegation identifies decision owner, allowed options/bounds, exclusions, and es
 
 Unknowns affecting in-scope observable outcomes block implementation authorization. Irrelevant possibilities can be excluded by the developer with a reason and revisit trigger. Discovering a scenario does not make it mandatory scope.
 
+External facts such as provider or library behavior carry an evidence level instead: `executed`, `primary` or `inferred`. A critical or protected outcome that rests on an `inferred` claim is `unknown`. See [external claims](external-claims.md).
+
 ## Govern outcomes, not execution
 
 AGAD is strict about **what** must be true: approved outcomes, architectural boundaries, role independence, scope, evidence, and human checkpoints. It does not prescribe **how** agents think or work within those boundaries. Agents choose their investigation, debugging, planning, tool sequence, context compaction, and use of optional assistance according to the task and native harness capabilities. Routine execution choices require no Developer approval; material changes to business meaning, scope, architecture, dependencies or acceptance still do.

@@ -30,7 +30,7 @@ fi
 
 # Name native search explicitly on platforms where Bash replaces Glob/Grep.
 # Preserve caller-selected tool sets and restricted sessions.
-search_tools=(--tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,AskUserQuestion")
+search_tools=(--tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,WebFetch,AskUserQuestion")
 for arg in "$@"; do
     case "$arg" in
         --tools|--tools=*|--restricted) search_tools=(); break ;;

@@ -19,6 +19,13 @@
 For delegated items: owner, bounds, exclusions and escalation trigger.
 For unknowns: question, impact, owner and blocked work.
 
+## External claims
+
+What must be true outside this repository for the outcomes to work? Write "None" if nothing. Levels: `executed`, `primary` (exact quote from the owner's source for the version in use) or `inferred`. See [external claims](../docs/external-claims.md).
+
+| ID | Claim | Level | Source, version and date read | Exact quote or observed result | Supports | Rechecked |
+| --- | --- | --- | --- | --- | --- | --- |
+
 Illustrate protected or ambiguous behavior in the requirement or teach-back: under what conditions does the answer change, and what must **not** happen? Cite existing native tests where useful. Don't duplicate them in a table or create a case inventory by default.
 
 Only if [machine-checked case evidence](../docs/behavioral-testing.md#optional-version-2-record-fields) is needed, explain why in the rationale. Justify and obtain explicit Developer scope for any new infrastructure separately.

@@ -47,6 +47,10 @@ A production change always creates a fresh candidate and repeats the existing do
 
 Record fresh alignment, applicable findings and the basis for the chosen depth in the existing review evidence for the exact new candidate. Old reports, waivers, finding dispositions, provisional approvals and passing test results cannot authorize the new candidate. Resolve current findings, obtain fresh test authorization, run every required check under the existing test policy and obtain fresh acceptance. Eligible standing policy can authorize these gates anew; otherwise use explicit Developer approval. Prior developer decisions about unchanged semantics remain valid; do not reopen them merely because a candidate changed. Changed business meaning or architectural authority still requires a revised approved contract. No new gate, waiver or mandatory review checklist is introduced; eligible policy applications have their own recorded events.
 
+## External claims before approval
+
+Before requesting contract approval, Architect records the external claims its outcomes depend on, has those behind critical or protected outcomes rechecked by someone who has not seen the draft, and names any remaining unverified claim in the request. See [external claims](external-claims.md). This adds no state, event or approval.
+
 ## Decisions across changes
 
 Before the first question of a change, Architect recovers earlier Developer decisions that affect it. Lasting decisions from the change are recorded as they are made and published in its pull request description. This adds no state, event or approval. See [decision record](decision-record.md).

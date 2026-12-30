@@ -7,7 +7,7 @@ Formal handoffs that communicate authorization for scoped work or submit governe
 | Handoff | Payload | Receiver must verify |
 | --- | --- | --- |
 | Architect → Scout | Question, repository snapshot, allowed read scope, desired evidence | Exploration is needed and read-only |
-| Scout → Architect | Facts with path/version, existing behavior, uncertainties | Observations are not approved semantics |
+| Scout → Architect | Facts with path/version, existing behavior, uncertainties; for external facts the source, version and exact quote | Observations are not approved semantics; the quote appears at the source and states the claim |
 | Architect → Implementer | Developer-approved contract, architecture and allowed paths, exclusions, delegated choices | Approval is current; outcomes are implementable; unknowns do not affect scope |
 | Implementer → Architect → Business Reviewer | Candidate ID, outcome mapping, changed paths, checks and deviations | Same contract/candidate; inspect business alignment independently |
 | Business Reviewer → Architect ↔ Developer | Findings, alignment status aligned/misaligned/uncertain; evidence, impact, questions | Each finding is a violation, new scenario, ambiguity, or risk; speculation is labeled |

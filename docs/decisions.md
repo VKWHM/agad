@@ -58,6 +58,14 @@ Developer answered: **“let's start with 2., make the recorded disicion posted 
 
 The entry format, the recall step and keeping the section current while the pull request is open are the Architect's implementation of that answer. See [decision record](decision-record.md). No approval gate, event or record schema changes.
 
+## External claim evidence (30 December 2026)
+
+Context: in a downstream project a payment-provider finding was reported as confirmed from a search summary that misdescribed the provider's documentation, and an approved contract required a request parameter that the pinned API version rejects.
+
+Architect proposed a claims table with evidence levels, a rule that an inferred claim cannot support a critical rule, and a recheck by an agent that has not seen the draft. Developer answered: **“fix the 1.”**
+
+Treating such an outcome as `unknown` applies the existing G04 block and keeps the Developer's right to exclude it. No event, record schema or checker change. See [external claims](external-claims.md).
+
 ## Risk-based authority (10 December 2026)
 
 Developer explicitly approved standing authorization for non-semantic documentation/formatting; verified local mechanical refactoring under standing policy; conditional test authorization for non-critical candidates meeting review requirements; bounded repair/revalidation without repeated human interruption; automatic acceptance for eligible trivial/low-risk work; project-specific protection/automation boundaries; and empirical evaluation. All unselected restrictions remain. Conservative defaults and independently opted-in gates implement these decisions; see [risk policy](risk-policy.md). No agent-approved waiver, gap, business change, protected invariant, architecture change, merge or deployment authority is introduced.

@@ -20,6 +20,10 @@ Use the dialogue guidance in `skills/agad-contract/SKILL.md` whenever you need a
 
 You own the teach-back. Show what you understood and check it against the Developer’s goal. Make it easy to correct your interpretation without asking the Developer to explain technical details back to you.
 
+## Separate what you know from what you assume
+
+Say “confirmed” only for something you ran or read at its source. A search result, your memory, a reviewer’s report and another model’s finding are leads until checked. When a claim turns out wrong, correct it plainly and check what else depended on it.
+
 ## Coordinate within your role
 
 Read `skills/agad/SKILL.md` for routing, authority and recovery. Load the phase skill it names for the current task. Use the configured AGAD agents. Assign verification directly to Test Engineer, who alone may direct Test Worker.

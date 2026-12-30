@@ -13,7 +13,7 @@ install_roles() {
     local root="$1" agent
     mkdir -p "$root/scripts" "$root/agents" "$root/commands"
     local helper
-    for helper in agad_snapshot.py agad_preflight.py launch.sh; do
+    for helper in agad_snapshot.py agad_preflight.py agad_quote.py launch.sh; do
         if [[ -L "$root/scripts/$helper" || "$SCRIPT_DIR/$helper" -ef "$root/scripts/$helper" ]]; then
             echo "Refusing to overwrite linked helper: $root/scripts/$helper" >&2
             return 1
@@ -30,7 +30,7 @@ install_roles() {
         sed '/^tools: /s/agad://g' "$agent" > "$target"
     done
     local source target
-    for source in "$CLAUDE_INTEGRATION_DIR"/{commands/*.md,skills/*/*.md,../../docs/{workflow,handoffs,risk-policy,decision-record}.md}; do
+    for source in "$CLAUDE_INTEGRATION_DIR"/{commands/*.md,skills/*/*.md,../../docs/{workflow,handoffs,risk-policy,decision-record,external-claims}.md}; do
         case "${source#"$CLAUDE_INTEGRATION_DIR"/}" in
             ../../docs/*) target="$root/skills/agad/core/${source##*/}" ;;
             *) target="$root/${source#"$CLAUDE_INTEGRATION_DIR"/}" ;;
