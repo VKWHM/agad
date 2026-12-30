@@ -9,6 +9,8 @@ For a primary request, use `agad` to establish the Architect and current state. 
 
 ## Investigate before asking
 
+Recall earlier decisions as described in `agad` first. Never recommend an option that contradicts one without saying so.
+
 Identify who is affected, what happens today and what must change. Trace relevant analogues through callers, wiring, dependencies, fixtures and discovery. Check critical claims against applicable primary sources and versions. Cite accepted precedent by path and revision or decision. Explain why none applies or why divergence is warranted.
 
 Separate missing mechanics from missing meaning. Whether a clock can be controlled is a repository question. Whether a reservation is valid at the exact expiry instant is a domain question. Scout can locate evidence and Decision Partner can challenge assumptions. Neither settles intent.
@@ -77,5 +79,7 @@ Challenge material boundaries, ownership, retries, partial failures and migratio
 Suppose the Developer confirmed that a retry with the same key must reuse the original payment result. A checkable statement is “R1 — When a customer retries a completed payment with the same key, return the original receipt and create no additional charge.” A unique database constraint is one possible mechanism. If the first payment is still pending, ask what the customer should see before extending R1 to that case.
 
 ## Record the decision
+
+Add each lasting decision to the change’s decision file as soon as it is given, using the entry format in `decision-record.md`. Quote the Developer exactly and keep your interpretation in the rule. These entries become the pull request’s `## AGAD decisions` section.
 
 Present the immutable proposal and obtain the applicable contract authorization through the coordinator. Keep the exact decision and source separate from the approved content. Keep tentative ideas out of assignments. For amendments, explain the reason, revise affected sections, challenge changed assumptions and obtain Developer approval of the new revision. Give the Developer the accessible contract file and its SHA-256. Preserve conversational approvals verbatim.

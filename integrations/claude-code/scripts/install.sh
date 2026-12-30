@@ -30,7 +30,7 @@ install_roles() {
         sed '/^tools: /s/agad://g' "$agent" > "$target"
     done
     local source target
-    for source in "$CLAUDE_INTEGRATION_DIR"/{commands/*.md,skills/*/*.md,../../docs/{workflow,handoffs,risk-policy}.md}; do
+    for source in "$CLAUDE_INTEGRATION_DIR"/{commands/*.md,skills/*/*.md,../../docs/{workflow,handoffs,risk-policy,decision-record}.md}; do
         case "${source#"$CLAUDE_INTEGRATION_DIR"/}" in
             ../../docs/*) target="$root/skills/agad/core/${source##*/}" ;;
             *) target="$root/${source#"$CLAUDE_INTEGRATION_DIR"/}" ;;

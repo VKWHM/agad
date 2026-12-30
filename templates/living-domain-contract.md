@@ -27,6 +27,8 @@ Only if [machine-checked case evidence](../docs/behavioral-testing.md#optional-v
 
 Decision ID, developer statement/source, rationale, affected IDs, revisit trigger. Escalation owner; stop when progress stalls or uncertainty appears. Ask unresolved material choices in the active conversation before proceeding; record the answer here afterward.
 
+Earlier decisions that apply (`#<pull request>/D<number>`), or what was searched if none do. Publish this change's lasting decisions using the [decision record template](decision-record.md).
+
 ## Authorization
 
 Developer decision reference, exact revision, approved scope and timestamp. Approval does not imply acceptance of implementation.

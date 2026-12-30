@@ -221,6 +221,7 @@ You do not need to have a complete solution to start a discussion. Questions, co
 
 - [Governance rules](docs/governance.md) and [source invariant audit](docs/invariants.md)
 - [Domain-driven design grounding](docs/ddd-grounding.md) and [recorded decisions](docs/decisions.md)
+- [Decision record](docs/decision-record.md): how decisions carry over between changes through pull requests
 - [Machine-readable worked example](examples/accepted.toml)
 - [Risk-based approval and evaluation](docs/risk-policy.md)
 - [Execution autonomy evaluation plan](docs/execution-autonomy-evaluation.md)
