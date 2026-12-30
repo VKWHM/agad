@@ -1,6 +1,6 @@
 # AGAD for Claude Code
 
-The [core workflow](../../docs/workflow.md), [role boundaries](../../docs/roles.md), [handoffs](../../docs/handoffs.md), [decision record](../../docs/decision-record.md) and [standing policy](../../docs/risk-policy.md) govern every entry point. A project supplies local conventions and constraints. [Agents](agents/) define ownership and tools; [commands](commands/) select procedures, not permissions. The Architect coordinates rather than implementing, reviewing or issuing the verification verdict.
+The [core workflow](../../docs/workflow.md), [role boundaries](../../docs/roles.md), [handoffs](../../docs/handoffs.md), [decision record](../../docs/decision-record.md), [external claims](../../docs/external-claims.md) and [standing policy](../../docs/risk-policy.md) govern every entry point. A project supplies local conventions and constraints. [Agents](agents/) define ownership and tools; [commands](commands/) select procedures, not permissions. The Architect coordinates rather than implementing, reviewing or issuing the verification verdict.
 
 | Entry | Load when needed |
 | --- | --- |
@@ -20,7 +20,7 @@ Use a trusted AGAD checkout and Claude Code. Choose one installation. The option
 # Plugin: register the local marketplace and install agad@agad
 ./integrations/claude-code/scripts/install.sh plugin
 # From the target project root:
-claude --tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,AskUserQuestion" --agent agad:architect
+claude --tools "Read,Glob,Grep,Edit,Write,Bash,Agent,WebSearch,WebFetch,AskUserQuestion" --agent agad:architect
 ```
 
 Plugin agents and commands use the `agad:` namespace. Keep the matching checkout’s `docs/` accessible for core references; the plugin marketplace root is `integrations/claude-code`, not the repository root.
@@ -44,6 +44,18 @@ When upgrading, refresh the plugin or rerun the standalone installer and start a
 The plugin command above and the standalone launcher explicitly list the built-in tools used across AGAD roles. Claude Code can omit [Glob and Grep](https://code.claude.com/docs/en/tools-reference#glob-tool-behavior) by default on macOS, Linux and WSL when Bash is present. The launcher respects an explicit `--tools` selection or `--restricted`. Role restrictions and native permission checks still apply. Start a new session to pick up launch changes.
 
 For a known location, Implementer reads the relevant lines directly. For broad discovery, Scout searches without shell access and returns source locations. Architect can supply those findings with the assignment if nested delegation is unavailable.
+
+## External facts
+
+Scout can open web pages with WebFetch when launched as an ordinary subagent. With [agent teams](https://code.claude.com/docs/en/agent-teams) enabled, an agent launched with a `name` becomes a teammate, which has no WebFetch in sessions that read pages through the built-in `web-fetch` subagent. Launch research Scouts without a name.
+
+`agad_quote.py` checks that a quote appears on an https page:
+
+```sh
+python3 -I .claude/scripts/agad_quote.py 'https://example.com/docs' 'at least four consecutive words'
+```
+
+It exits 0 when found, 1 when not found and 2 when the page could not be checked. It ignores spacing, backticks and quote style. It cannot read pages rendered by script, and it does not judge what a quote means.
 
 ## Execution and inspection
 

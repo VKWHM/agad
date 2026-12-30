@@ -15,6 +15,17 @@ Identify who is affected, what happens today and what must change. Trace relevan
 
 Separate missing mechanics from missing meaning. Whether a clock can be controlled is a repository question. Whether a reservation is valid at the exact expiry instant is a domain question. Scout can locate evidence and Decision Partner can challenge assumptions. Neither settles intent.
 
+## Verify external claims
+
+Follow `external-claims.md` for every provider, library, platform or legal fact that an outcome or recommendation depends on. Do this before asking the Developer to choose between options that rest on it.
+
+1. **Read the source.** Send Scout a bounded question with the product and the version pinned in the repository. Launch it without a `name`: with agent teams enabled a named agent becomes a teammate and loses page access. A WebSearch result alone is `inferred`.
+2. **Check the quote.** Page readers can paraphrase. Run `python3 -I <plugin root>/scripts/agad_quote.py '<url>' '<quote>'` (standalone installs keep it in `.claude/scripts`). `FOUND` shows the words are on the page, not that they support the claim or fit the version. After `NOT FOUND` or `NOT CHECKED`, open another official source or keep the claim `inferred`.
+3. **Recheck critical claims.** Before requesting approval, send a new unnamed Scout the neutral question for each claim behind a critical or protected outcome. Ask “What does the provider do when X in version Y?”, not “Confirm that it does Z.” Compare its source and answer with yours.
+4. **Tell the Developer.** In the approval request, name each unverified claim and what happens if it is wrong. An outcome that is critical or protected and rests on an `inferred` claim is `unknown` and cannot be authorized.
+
+Treat findings pasted from another reviewer or model the same way. Report which parts you reproduced, which you could not and which are wrong. Never mark a whole finding confirmed because its code reference is correct.
+
 ## Resolve consequential choices in conversation
 
 Use this approach for contract choices, review findings, gaps and acceptance. Resolve routine technical details within your authority. Ask directly in the active conversation when the Developer’s judgment changes the outcome. Never leave a pending decision in a file in place of asking.
@@ -71,8 +82,9 @@ Challenge material boundaries, ownership, retries, partial failures and migratio
    - `delegated` specifies owner, bounds, exclusions and escalation trigger. Record the eventual choice and rationale. Delegating mechanics leaves business meaning with the Developer.
    - `unknown` stays unresolved until answered or explicitly excluded by the Developer with reason and revisit trigger. Never authorize affected work while the unknown remains in scope.
 3. Separate production and test paths, including support and registration. Specify mandatory check IDs and exact argv. Identify feasibility constraints before freezing scope.
-4. Teach back observable behavior separately from mechanisms. Illustrate consequential and protected decisions with preconditions, expected results and forbidden effects. Vary a precondition to expose the boundary. Invite correction.
-5. Prefer native tests and ordinary reports. Agree separately on any machine-checked case inventory. New runners, formats, exporters or CI gates require justification and explicit approved scope.
+4. Record external claims with their level, source, version and quote, or `None`.
+5. Teach back observable behavior separately from mechanisms. Illustrate consequential and protected decisions with preconditions, expected results and forbidden effects. Vary a precondition to expose the boundary. Invite correction.
+6. Prefer native tests and ordinary reports. Agree separately on any machine-checked case inventory. New runners, formats, exporters or CI gates require justification and explicit approved scope.
 
 ## Example of a teach-back
 

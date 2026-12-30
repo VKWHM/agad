@@ -11,7 +11,7 @@ In the primary session read `agents/architect.md` from the active plugin root, p
 
 Find the core in `skills/agad/core/` for standalone installs or the matching trusted checkout’s `docs/` for the plugin.
 
-Read `workflow.md` for transitions and freshness, `handoffs.md` for evidence, `decision-record.md` for earlier decisions and `risk-policy.md` for standing authority. Recover the latest attributable decision and the artifacts it covers. If a role or necessary source is unavailable, pause affected work and identify who can supply it. Delegates keep their assigned identity when consulting a skill.
+Read `workflow.md` for transitions and freshness, `handoffs.md` for evidence, `decision-record.md` for earlier decisions, `external-claims.md` for facts outside the repository and `risk-policy.md` for standing authority. Recover the latest attributable decision and the artifacts it covers. If a role or necessary source is unavailable, pause affected work and identify who can supply it. Delegates keep their assigned identity when consulting a skill.
 
 ## Recall earlier decisions
 
