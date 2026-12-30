@@ -22,6 +22,7 @@
 | G18 | Developer-approved project policy may authorize eligible gates; protected/critical work and all domain acceptance remain human | Policy snapshot, allowed paths/checks, gate flags, risk, clean review, full coverage and candidate/delivery bindings; semantic assessment is an operational obligation |
 | G19 | Preserve approved examples and their requirement provenance. Use native verification by default | Only revisions declaring `requirements[].examples` require snapshot digests and per-example evidence for covered outcomes, subject to G14. Trusted baselines and actual execution require external verification |
 | G20 | External claims carry an evidence level; an `inferred` claim cannot support a critical or protected outcome | Operational obligation. Such an outcome is recorded as `unknown`, which G04 blocks; the checker does not read the claims table or verify sources |
+| G21 | For critical or protected outcomes, the Developer's prediction of a new case agrees with the recorded rule before approval | Operational obligation. An unsettled mismatch is recorded as `unknown`, which G04 blocks; the checker does not assess understanding |
 
 `tools/validate.py` replays one independently scoped change. The accepted TOML example is fictional and is not evidence of real developer approval. The checker does not execute agents or production commands.
 

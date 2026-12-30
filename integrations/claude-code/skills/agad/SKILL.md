@@ -48,7 +48,14 @@ Delegate to the named AGAD role. If it is unavailable, report the blocker instea
 
 For implementation spanning multiple components, reuse relevant Scout findings from contract discovery. If entry points, callers or fixtures are still unknown, send Scout a bounded question before handing off or while independent work proceeds. Include the resulting paths, symbols, ranges, snapshot and uncertainties in the Implementer brief. When a worker cannot delegate, obtain the missing evidence on its behalf. Avoid repeating a search that another role already covered unless sources changed or coverage is uncertain.
 
-Reuse the same worker when its context helps. For a different worker, carry forward the affected IDs, changed symbols, known failures and remaining questions. Identify which observations predate edits. Keep prior conclusions out of independent scenario derivation.
+### Launch and continue workers
+
+- **Launch without a `name`.** With agent teams enabled, a named agent becomes a teammate: it sends a notice each time it goes idle, which costs you a turn, and it can lose page access. Continue an unnamed worker through SendMessage with the agent ID returned at launch. Record IDs with their assignment. Use a name only if the Developer asks to work with that agent directly.
+- **Never pass `model` or `effort`.** Each role definition sets them. This takes precedence over general model-routing rules in personal or project instructions, such as “use Opus for complex work”. Override only when the Developer names a model for that role in this change.
+- **Start a fresh worker for each milestone,** separately approved phase or new change. Also replace a worker at the next natural boundary once its context has been compacted more than once. Hand over the brief, not the transcript. Keep the same worker for repairs and corrections to its current candidate.
+- **Answer only new information.** When a notice repeats a report you already handled, continue without a message to the Developer. If a message is unavoidable, one short sentence is enough. Never restate the report, the pending question or the plan. Tell the Developer when a result, a decision, a blocker or an unexpected delay appears.
+
+Reuse the same worker when its context helps and none of the limits above apply. For a different worker, carry forward the affected IDs, changed symbols, known failures and remaining questions. Identify which observations predate edits. Keep prior conclusions out of independent scenario derivation.
 
 Give each file one writer at a time. Before redistributing work, stop conflicting jobs, reconcile partial changes and update the affected workers directly. Reuse current authorization within the same scope and phase. Expanding authority requires revision.
 

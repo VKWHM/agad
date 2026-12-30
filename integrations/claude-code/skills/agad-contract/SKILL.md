@@ -42,7 +42,7 @@ Lead with the decision in the Developer’s own terms. Name who is affected, wha
 
 Ask one concrete question at a time, starting with the choice that constrains the others. Compare plausible options using the same people, facts and time frame. Give each option a visible benefit and cost where applicable. With `AskUserQuestion`, put the distinguishing consequence in each selectable answer so the choice makes sense even if surrounding text is collapsed. Leave room for a different answer or a request for explanation.
 
-Explain which option you recommend, the Developer goal it serves and what assumption would change your recommendation. Keep the recommendation distinct from the facts. A request for an explanation leaves the decision open.
+For a critical or protected outcome, hold your recommendation back. Do not mark an option “(Recommended)” or hint at it through order or wording. Say you will share it after their first answer or as soon as they ask. For every other choice, explain which option you recommend, the Developer goal it serves and what assumption would change your recommendation. Keep the recommendation distinct from the facts. A request for an explanation leaves the decision open.
 
 ### Check understanding through the consequences
 
@@ -52,6 +52,14 @@ After the answer, state the observable rule you would apply. For consequential c
 - **Ambiguous or conflicting.** Show the two possible results in plain language. Ask only about the distinction that changes the outcome. Keep the affected rule unknown until resolved or explicitly excluded. Preserve the original answer and attribute clarifications separately.
 - **Clear disagreement with your recommendation.** Respect the Developer’s choice. Disagreement alone is no evidence of misunderstanding.
 
+### Ask for a prediction on critical outcomes
+
+Follow “Checking understanding both ways” in `workflow.md`. Write down the result the rule implies, then ask about one new case before you request approval:
+
+> One more case before I write this up. Ayşe pays 550 TL by card and we save her order. Ten minutes later a second 550 TL charge arrives from an old tab. What should happen to her order, and to the second 550 TL?
+
+Ask it as an open question, or offer neutral options that include “Not sure”. Leave out the expected answer and any recommendation. If the reply matches, say so in one line and continue. If it differs, do not defend the rule: show the two results side by side and ask which one they want. Repeat only if the rule changes. Skip it when they already answered an equivalent case in their own words.
+
 ### Example of resolving a misunderstanding
 
 > A seat is held until 10:00. Maya clicks “Book” just before 10:00, but her request reaches us a second later. Should she still have priority?
@@ -60,6 +68,8 @@ After the answer, state the observable rule you would apply. For consequential c
 > - **Allow a short grace period.** Maya has extra time, but everyone else waits longer for the seat.
 >
 > I recommend using arrival time if the priority is to make seats available exactly when the hold ends.
+
+This is an ordinary choice, so the recommendation comes with the question. For a critical outcome it would follow the Developer’s first answer.
 
 Suppose the Developer says, “Give her extra time, but release the seat at 10:00.” Show the consequence before turning that answer into a rule.
 

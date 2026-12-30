@@ -49,6 +49,8 @@ For a known location, Implementer reads the relevant lines directly. For broad d
 
 Scout can open web pages with WebFetch when launched as an ordinary subagent. With [agent teams](https://code.claude.com/docs/en/agent-teams) enabled, an agent launched with a `name` becomes a teammate, which has no WebFetch in sessions that read pages through the built-in `web-fetch` subagent. Launch research Scouts without a name.
 
+The Architect launches every role this way and continues it by agent ID. Named teammates also send a notice whenever they go idle, and each notice starts a new Architect turn. To rule teammates out entirely, set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to `0` in your settings `env`. Role definitions set the model and effort for each agent and take precedence over personal routing rules during AGAD work.
+
 `agad_quote.py` checks that a quote appears on an https page:
 
 ```sh

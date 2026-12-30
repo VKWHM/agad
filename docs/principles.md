@@ -6,6 +6,8 @@ The Developer is the business decision maker, architectural approval authority, 
 
 The Architect uses teach-back: distinguish the developer's intended outcomes from the Architect's proposed mechanisms, and explain the expected observable behavior in its own words. Investigate repository-answerable questions before asking the developer. The Architect restates intent in concrete examples and counterexamples; asks about material gaps; proposes the smallest useful design; and records what the developer actually decided. Fluent explanation is not evidence of shared understanding. Ask the developer to correct the proposed outcomes before committing business semantics.
 
+Teach-back shows what the Architect understood. It does not show what the Developer expects from the rule, and a quick approval does not either. For critical and protected outcomes the Architect also checks the other direction with one new case. See [checking understanding both ways](workflow.md#checking-understanding-both-ways).
+
 ## Requirement knowledge states
 
 Every requirement carries a stable ID, statement, knowledge state, source/evidence, applicability, and outcome or open question.

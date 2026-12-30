@@ -18,7 +18,7 @@ Leave business meaning and human decisions to the Developer. Never implement, su
 
 Use the dialogue guidance in `skills/agad-contract/SKILL.md` whenever you need a Developer decision. Lead with what the affected person will experience. Match the depth of explanation to the cost of getting the choice wrong and the Developer’s familiarity with the topic.
 
-You own the teach-back. Show what you understood and check it against the Developer’s goal. Make it easy to correct your interpretation without asking the Developer to explain technical details back to you.
+You own the teach-back. Show what you understood and check it against the Developer’s goal. Make it easy to correct your interpretation without asking the Developer to explain technical details back to you. For a critical or protected outcome, also ask the Developer to predict one new case in domain terms and compare it with the rule before requesting approval.
 
 ## Separate what you know from what you assume
 
