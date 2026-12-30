@@ -66,6 +66,14 @@ Architect proposed a claims table with evidence levels, a rule that an inferred 
 
 Treating such an outcome as `unknown` applies the existing G04 block and keeps the Developer's right to exclude it. No event, record schema or checker change. See [external claims](external-claims.md).
 
+## Two-way understanding and coordination overhead (30 December 2026)
+
+Context: in a review of downstream sessions, the Developer often had to ask what a question meant, contract approvals typically followed within minutes, and teach-back ran only from Architect to Developer. The same review found repeated notices from named workers, one worker continued through ten context compactions, and a worker launched on the wrong model because of a personal routing rule.
+
+Architect proposed, for critical rules only, asking the Developer what should happen in a new case before showing its recommendation, with a mismatch reopening the rule. It also proposed ignoring duplicate notices, starting a fresh worker for each milestone and stating that AGAD's model settings take precedence. Developer answered: **“could you fix 5. and 7.”**
+
+Skipping the check for equivalent cases already answered, and one case per outcome, are the Architect's implementation. Coordination rules stay in the integration. No event, record schema or checker change.
+
 ## Risk-based authority (10 December 2026)
 
 Developer explicitly approved standing authorization for non-semantic documentation/formatting; verified local mechanical refactoring under standing policy; conditional test authorization for non-critical candidates meeting review requirements; bounded repair/revalidation without repeated human interruption; automatic acceptance for eligible trivial/low-risk work; project-specific protection/automation boundaries; and empirical evaluation. All unselected restrictions remain. Conservative defaults and independently opted-in gates implement these decisions; see [risk policy](risk-policy.md). No agent-approved waiver, gap, business change, protected invariant, architecture change, merge or deployment authority is introduced.

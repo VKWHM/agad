@@ -47,6 +47,16 @@ A production change always creates a fresh candidate and repeats the existing do
 
 Record fresh alignment, applicable findings and the basis for the chosen depth in the existing review evidence for the exact new candidate. Old reports, waivers, finding dispositions, provisional approvals and passing test results cannot authorize the new candidate. Resolve current findings, obtain fresh test authorization, run every required check under the existing test policy and obtain fresh acceptance. Eligible standing policy can authorize these gates anew; otherwise use explicit Developer approval. Prior developer decisions about unchanged semantics remain valid; do not reopen them merely because a candidate changed. Changed business meaning or architectural authority still requires a revised approved contract. No new gate, waiver or mandatory review checklist is introduced; eligible policy applications have their own recorded events.
 
+## Checking understanding both ways
+
+This applies only to critical or protected outcomes that the Developer decides in this change. Other choices keep the ordinary teach-back.
+
+1. **Decide before the recommendation.** Present the case, the options, their consequences and all material risks. Say that a recommendation exists and will follow the Developer's first answer, or immediately on request. If the answer differs from it, explain the consequence once and ask which should hold. The Developer's choice stands.
+2. **Predict one new case.** Before requesting contract approval, give a short case the discussion has not covered and ask what should happen. Choose one where a likely misunderstanding would lead to a different answer. Record the result the rule implies before asking, and do not hint at it.
+3. **Compare.** A match is recorded with the Developer's words. A mismatch means the rule, its wording or the explanation is wrong: show both results in plain language and settle which one is intended. The outcome is `unknown` until then. “Not sure” is a useful answer; explain with a different example and try again.
+
+Skip the prediction when the Developer has already stated the result of an equivalent case in their own words, or when the rule is an unchanged earlier decision. Ask about one case per outcome, in domain terms. It tests the rule, never the Developer. This adds no state, event or approval.
+
 ## External claims before approval
 
 Before requesting contract approval, Architect records the external claims its outcomes depend on, has those behind critical or protected outcomes rechecked by someone who has not seen the draft, and names any remaining unverified claim in the request. See [external claims](external-claims.md). This adds no state, event or approval.

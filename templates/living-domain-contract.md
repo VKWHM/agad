@@ -9,6 +9,7 @@
 - Risk and why (trivial / routine / standard / critical):
 - Change type: technical | business
 - Architect teach-back of intended observable behavior, separate from recommended mechanism:
+- For each critical or protected outcome decided here: new case, result the rule implies, Developer's answer in their words, match or how it was settled:
 - Architecture boundaries / allowed changes (for recurring patterns: accepted precedent + source, or no applicable precedent; justify deviations):
 - Invariants (stable IDs linked to required outcome checks):
 - Mandatory verification checks and rationale:

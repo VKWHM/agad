@@ -8,7 +8,7 @@ Architect may ask a Scout simply “Where is the reservation lifecycle implement
 
 Contract reservation-cancel revision 1 defines R1: cancelling a draft transitions it to cancelled. R2: attempts on sent reservations preserve the existing rejection. No outcome depends on a provider, library or other external behavior, so the contract records its external claims as “None”. The developer approves revision 1. Implementer submits candidate production-A.
 
-Business Reviewer finds F1: cancelling an already-cancelled reservation has unspecified semantics. It reports a newly discovered scenario, not a requirement violation. Architect presents the question. Developer chooses idempotent success, producing R3 and revision 2. Revision 1 authorization no longer applies.
+Business Reviewer finds F1: cancelling an already-cancelled reservation has unspecified semantics. It reports a newly discovered scenario, not a requirement violation. Architect presents the question. Developer chooses idempotent success, producing R3 and revision 2. Revision 1 authorization no longer applies. This outcome is neither critical nor protected, so the ordinary teach-back is enough. For a critical rule, Architect would also ask about a case not yet discussed, such as “The customer cancels twice at the same moment from two devices. What should each one see?”, and compare the answer with R3 before asking for approval.
 
 After explicit approval of revision 2, Implementer submits production-B. Business Reviewer reports alignment, with a non-blocking question about future notifications. Developer excludes notifications with a revisit trigger and provisionally approves production-B for testing.
 
