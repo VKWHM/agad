@@ -1,6 +1,6 @@
 # AGAD for Claude Code
 
-The [core workflow](../../docs/workflow.md), [role boundaries](../../docs/roles.md), [handoffs](../../docs/handoffs.md) and [standing policy](../../docs/risk-policy.md) govern every entry point. A project supplies local conventions and constraints. [Agents](agents/) define ownership and tools; [commands](commands/) select procedures, not permissions. The Architect coordinates rather than implementing, reviewing or issuing the verification verdict.
+The [core workflow](../../docs/workflow.md), [role boundaries](../../docs/roles.md), [handoffs](../../docs/handoffs.md), [decision record](../../docs/decision-record.md) and [standing policy](../../docs/risk-policy.md) govern every entry point. A project supplies local conventions and constraints. [Agents](agents/) define ownership and tools; [commands](commands/) select procedures, not permissions. The Architect coordinates rather than implementing, reviewing or issuing the verification verdict.
 
 | Entry | Load when needed |
 | --- | --- |

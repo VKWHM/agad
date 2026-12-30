@@ -48,6 +48,16 @@ Developer also requested durable inspection of spawned workers: history, recorde
 
 Harness concerns remain outside the core. The developer subsequently requested a first modular OMP plugin inside `integrations/oh-my-pi`, with strict role mapping and native option/free-text questions. For its separate Decision Partner, the developer directly chose **Sol Medium, read-only, able to spawn/contact research Scouts**. This auxiliary advisor cannot approve work or change the six-role core model. The adapter implements those technical concerns separately; it is not a core dependency. The private repository has no distribution license selected; licensing is not a dependency of this private abstraction work. Ask the owner directly if publication or distribution is proposed.
 
+## Decision record in pull requests (30 December 2026)
+
+Context: in a downstream project, a scope decision recorded only in ignored planning files and an issue comment was missed four days later, and a new session recommended the opposite.
+
+Asked: whether to keep a decision register that Architect reads before its first question. Architect proposed a committed file.
+
+Developer answered: **“let's start with 2., make the recorded disicion posted in the PR desc.”** Lasting decisions are published in the pull request description instead of a committed file.
+
+The entry format, the recall step and keeping the section current while the pull request is open are the Architect's implementation of that answer. See [decision record](decision-record.md). No approval gate, event or record schema changes.
+
 ## Risk-based authority (10 December 2026)
 
 Developer explicitly approved standing authorization for non-semantic documentation/formatting; verified local mechanical refactoring under standing policy; conditional test authorization for non-critical candidates meeting review requirements; bounded repair/revalidation without repeated human interruption; automatic acceptance for eligible trivial/low-risk work; project-specific protection/automation boundaries; and empirical evaluation. All unselected restrictions remain. Conservative defaults and independently opted-in gates implement these decisions; see [risk policy](risk-policy.md). No agent-approved waiver, gap, business change, protected invariant, architecture change, merge or deployment authority is introduced.
